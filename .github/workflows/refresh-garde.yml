@@ -1,0 +1,44 @@
+name: Refresh Casablanca Pharmacies de Garde
+
+on:
+  schedule:
+    # 08:05 Africa/Casablanca (UTC+1) — morning daily rotation update
+    - cron: "5 7 * * *"
+    # 22:45 Africa/Casablanca (UTC+1) — pre-night-shift update before 23:00
+    - cron: "45 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-garde
+  cancel-in-progress: false
+
+jobs:
+  refresh-garde:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch today's Casablanca Pharmacies de Garde & verify invariants
+        run: python3 refresh_garde.py
+
+      - name: Commit and push updated schedule (triggers Vercel auto-deploy)
+        run: |
+          if git diff --quiet public/data/casablanca_pharmacies.json output/; then
+            echo "No schedule changes detected."
+            exit 0
+          fi
+          DATE_MA=$(TZ="Africa/Casablanca" date +%Y-%m-%d)
+          git config user.name "saydalia-casa-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/casablanca_pharmacies.json output/casablanca_pharmacies_all.json output/casablanca_pharmacies_all.csv output/casablanca_pharmacies_de_garde_today.csv output/casablanca_pharmacies.csv output/casablanca_parapharmacies.csv output/verify_report.json
+          git commit -m "chore(data): update Casablanca pharmacies de garde for ${DATE_MA}"
+          git push origin main

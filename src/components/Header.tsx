@@ -23,6 +23,19 @@ interface HeaderProps {
   onToggleTheme: () => void;
 }
 
+function getTodayCasablancaIso(): string {
+  try {
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Africa/Casablanca",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+  } catch {
+    return "";
+  }
+}
+
 function formatFrenchDate(iso: string): string {
   if (!iso) return "";
   try {
@@ -112,14 +125,38 @@ export function Header({
                 صيدلية كازا
               </span>
             </div>
-            {gardeDate && (
-              <p
-                className="text-[0.73rem] font-medium"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                Garde du {formatFrenchDate(gardeDate)}
-              </p>
-            )}
+            {gardeDate && (() => {
+              const todayCasa = getTodayCasablancaIso();
+              const isFresh = !todayCasa || gardeDate === todayCasa;
+              return (
+                <p
+                  className="flex items-center gap-1.5 text-[0.72rem] font-medium"
+                  style={{
+                    color: isFresh ? "var(--ink-muted)" : "var(--shift-day)",
+                  }}
+                  title={
+                    isFresh
+                      ? "Planning des pharmacies de garde synchronisé pour aujourd'hui"
+                      : `Dernier planning synchronisé : ${gardeDate}. Appelez pour confirmer.`
+                  }
+                >
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{
+                      background: isFresh
+                        ? "var(--pharmacy)"
+                        : "var(--shift-day)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span>
+                    {isFresh
+                      ? `Garde du ${formatFrenchDate(gardeDate)}`
+                      : `Planning du ${formatFrenchDate(gardeDate)} (à confirmer)`}
+                  </span>
+                </p>
+              );
+            })()}
           </div>
         </div>
 

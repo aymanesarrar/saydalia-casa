@@ -10,6 +10,7 @@
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "refresh-garde": "python3 refresh_garde.py",
     "refresh-data": "python3 collect_casablanca_pharmacies.py && python3 build_dataset.py && mkdir -p public/data && cp output/casablanca_pharmacies_all.json public/data/casablanca_pharmacies.json"
   },
   "dependencies": {

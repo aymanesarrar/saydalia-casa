@@ -17,7 +17,12 @@ bun run dev        # starts Vite dev server on http://localhost:5173
 | `bun run build` | Type-check (`tsc -b`) and build optimized production bundle |
 | `bun run typecheck` | Run strict TypeScript check without emitting files |
 | `bun run test` | Run Vitest unit test suite (`src/lib/filters.test.ts`) |
-| `bun run refresh-data` | Re-fetch live Casablanca Pharmacies de Garde, Parapharmacies & OSM data via Python pipeline and update `public/data/casablanca_pharmacies.json` |
+| `bun run refresh-garde` | Fast (~4s) daily update of today's live Casablanca Pharmacies de Garde |
+| `bun run refresh-data` | Full multi-source rebuild (all regular pharmacies, parapharmacies, OSM & garde) |
+
+## Automatic Daily Garde Updates
+
+`.github/workflows/refresh-garde.yml` runs `python3 refresh_garde.py` automatically twice daily (08:05 & 22:45 `Africa/Casablanca`) and supports manual runs via **Actions → Refresh Casablanca Pharmacies de Garde → Run workflow**. Whenever Casablanca's on-duty list changes, it commits the verified JSON/CSV outputs to `main`, triggering an automatic Vercel production deploy (~20s).
 
 ## Architecture
 
