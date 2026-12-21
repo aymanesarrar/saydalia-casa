@@ -1,0 +1,118 @@
+{
+  "generated_at_utc": "2026-12-21T21:49:26.051077+00:00",
+  "garde_date": "2026-12-21",
+  "city": "Casablanca, Morocco",
+  "total_records": 1702,
+  "by_category": {
+    "pharmacy_de_garde": 98,
+    "parapharmacy": 144,
+    "pharmacy": 1460
+  },
+  "garde_shifts_today": {
+    "24h/24": 44,
+    "Nuit": 16,
+    "Jour (9h-23h)": 35,
+    "Garde": 3
+  },
+  "with_exact_gps": {
+    "total": 525,
+    "by_category": {
+      "pharmacy_de_garde": 98,
+      "parapharmacy": 24,
+      "pharmacy": 403
+    }
+  },
+  "with_phone": 1309,
+  "with_street_or_quartier_address": 1693,
+  "with_google_maps_url": 1702,
+  "top_20_quartiers": [
+    {
+      "quartier": "Casablanca",
+      "count": 154
+    },
+    {
+      "quartier": "Bourgogne",
+      "count": 133
+    },
+    {
+      "quartier": "Aïn Chock",
+      "count": 115
+    },
+    {
+      "quartier": "Sidi Moumen",
+      "count": 97
+    },
+    {
+      "quartier": "Hay Mohammadi",
+      "count": 88
+    },
+    {
+      "quartier": "Sidi Othmane",
+      "count": 81
+    },
+    {
+      "quartier": "Oulfa",
+      "count": 79
+    },
+    {
+      "quartier": "Sidi Maârouf",
+      "count": 75
+    },
+    {
+      "quartier": "Hay Hassani",
+      "count": 71
+    },
+    {
+      "quartier": "Sidi Bernoussi",
+      "count": 69
+    },
+    {
+      "quartier": "Lissasfa",
+      "count": 65
+    },
+    {
+      "quartier": "Aïn Sebaâ",
+      "count": 61
+    },
+    {
+      "quartier": "Maârif",
+      "count": 56
+    },
+    {
+      "quartier": "Al Fida",
+      "count": 44
+    },
+    {
+      "quartier": "Moulay Rachid",
+      "count": 39
+    },
+    {
+      "quartier": "Mers Sultan",
+      "count": 32
+    },
+    {
+      "quartier": "Cité Djemaa / Jamila",
+      "count": 31
+    },
+    {
+      "quartier": "Anassi",
+      "count": 30
+    },
+    {
+      "quartier": "Ben M'Sick",
+      "count": 30
+    },
+    {
+      "quartier": "Belvédère",
+      "count": 27
+    }
+  ],
+  "sources_used": [
+    "Annuaire-Gratuit.ma (Casablanca Pharmacies, Garde Jour/Nuit/24h, Santé & Beauté)",
+    "Telecontact.ma (Casablanca Pharmacies de Garde & Parapharmacies)",
+    "PharmacieGarde24.ma (Casablanca Garde Semaine du 2026-12-21 & Annuaire)",
+    "Pharmap.ma (Casablanca Garde Jour/Nuit/24h)",
+    "OpenStreetMap Overpass API (Casablanca Geolocated POIs)",
+    "MarocAnnuaire.org (Casablanca Parapharmacies)"
+  ]
+}

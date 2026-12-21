@@ -1,0 +1,395 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { List, Map as MapIcon } from "lucide-react";
+import { Header } from "./components/Header";
+import { CategoryBar } from "./components/CategoryBar";
+import { QuartierFilter } from "./components/QuartierFilter";
+import { PharmacyList } from "./components/PharmacyList";
+import { PharmacyMap } from "./components/PharmacyMap";
+import { PharmacyDetailSheet } from "./components/PharmacyDetailSheet";
+import { Toast } from "./components/Toast";
+import { usePharmacies } from "./hooks/usePharmacies";
+import { useFavorites } from "./hooks/useFavorites";
+import { useGeolocation } from "./hooks/useGeolocation";
+import { useTheme } from "./hooks/useTheme";
+import {
+  computeCategoryCounts,
+  computeQuartierCounts,
+  filterAndSortPharmacies,
+  recordsToCsv,
+} from "./lib/filters";
+import type {
+  CategoryFilter,
+  EnrichedPharmacy,
+  FilterState,
+  ShiftFilter,
+  SortMode,
+} from "./types/pharmacy";
+
+function readInitialFilters(): FilterState {
+  const params = new URLSearchParams(window.location.search);
+  const rawCat = params.get("cat");
+  const category: CategoryFilter =
+    rawCat === "pharmacy_de_garde" ||
+    rawCat === "parapharmacy" ||
+    rawCat === "pharmacy"
+      ? rawCat
+      : "all";
+  const rawShift = params.get("shift");
+  const shift: ShiftFilter =
+    rawShift === "24h/24" ||
+    rawShift === "Nuit" ||
+    rawShift === "Jour (9h-23h)" ||
+    rawShift === "Garde"
+      ? rawShift
+      : "all";
+  const rawQuartiers = params.get("quartiers");
+  const quartiers = rawQuartiers
+    ? rawQuartiers
+        .split(",")
+        .map((q) => q.trim())
+        .filter(Boolean)
+    : [];
+
+  return {
+    search: params.get("q") ?? "",
+    category,
+    shift,
+    quartiers,
+    gpsOnly: params.get("gps") === "1",
+    favoritesOnly: false,
+    sort: "relevance",
+  };
+}
+
+export function App() {
+  const { data, loading, error } = usePharmacies();
+  const { favorites, toggleFavorite } = useFavorites();
+  const {
+    coords: userCoords,
+    locating,
+    error: geoError,
+    requestLocation,
+    clearLocation,
+  } = useGeolocation();
+  const { theme, toggleTheme } = useTheme();
+
+  const [filters, setFilters] = useState<FilterState>(readInitialFilters);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [mobileView, setMobileView] = useState<"list" | "map">("list");
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 2400);
+  }, []);
+
+  useEffect(() => {
+    if (geoError) showToast(geoError);
+  }, [geoError, showToast]);
+
+  // Sync shareable filters to URL cleanly without polluting history
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (filters.category !== "all") params.set("cat", filters.category);
+    if (filters.shift !== "all") params.set("shift", filters.shift);
+    if (filters.quartiers.length > 0)
+      params.set("quartiers", filters.quartiers.join(","));
+    if (filters.search.trim()) params.set("q", filters.search.trim());
+    if (filters.gpsOnly) params.set("gps", "1");
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [filters]);
+
+  const records = data?.records ?? [];
+
+  const allQuartiers = useMemo(() => {
+    const set = new Set<string>();
+    records.forEach((r) => set.add(r.quartier));
+    return [...set].sort((a, b) => a.localeCompare(b, "fr"));
+  }, [records]);
+
+  const filtered = useMemo(
+    () => filterAndSortPharmacies(records, filters, favorites, userCoords),
+    [records, filters, favorites, userCoords]
+  );
+
+  const quartierCounts = useMemo(
+    () => computeQuartierCounts(records, filters, favorites),
+    [records, filters, favorites]
+  );
+
+  const categoryCounts = useMemo(
+    () => computeCategoryCounts(records, filters, favorites),
+    [records, filters, favorites]
+  );
+
+  const shiftCounts = useMemo(() => {
+    const quartierSet =
+      filters.quartiers.length > 0 ? new Set(filters.quartiers) : null;
+    const map: Record<string, number> = {};
+    for (const r of records) {
+      if (r.category !== "pharmacy_de_garde") continue;
+      if (quartierSet && !quartierSet.has(r.quartier)) continue;
+      if (filters.gpsOnly && !r.has_exact_gps) continue;
+      if (filters.favoritesOnly && !favorites.has(r.id)) continue;
+      map[r.garde_shift] = (map[r.garde_shift] ?? 0) + 1;
+    }
+    return map;
+  }, [records, filters.quartiers, filters.gpsOnly, filters.favoritesOnly, favorites]);
+
+  const selectedRecord: EnrichedPharmacy | null = useMemo(
+    () => filtered.find((r) => r.id === selectedId) ?? null,
+    [filtered, selectedId]
+  );
+
+  const handleLocate = () => {
+    requestLocation(() => {
+      setFilters((f) => ({ ...f, sort: "distance" }));
+      showToast("Trié par distance depuis votre position");
+    });
+  };
+
+  const handleClearLocation = () => {
+    clearLocation();
+    setFilters((f) => ({
+      ...f,
+      sort: f.sort === "distance" ? "relevance" : f.sort,
+    }));
+    showToast("Localisation désactivée");
+  };
+
+  const handleToggleFavorite = (id: string) => {
+    const added = toggleFavorite(id);
+    showToast(added ? "Ajouté aux favoris" : "Retiré des favoris");
+  };
+
+  const handleCopyAddress = (r: EnrichedPharmacy) => {
+    const text = `${r.name} — ${r.address}, ${r.quartier}, Casablanca${
+      r.phone ? ` (${r.phone})` : ""
+    }`;
+    navigator.clipboard
+      ?.writeText(text)
+      .then(() => {
+        setCopiedId(r.id);
+        showToast("Adresse copiée");
+        window.setTimeout(() => setCopiedId((cur) => (cur === r.id ? null : cur)), 1800);
+      })
+      .catch(() => showToast("Impossible de copier l'adresse"));
+  };
+
+  const handleExportCsv = () => {
+    const csv = recordsToCsv(filtered);
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const qSlug =
+      filters.quartiers.length === 1
+        ? `_${filters.quartiers[0].toLowerCase().replace(/\s+/g, "-")}`
+        : "";
+    a.href = url;
+    a.download = `saydalia_casa_${filters.category}${qSlug}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`${filtered.length} entrées exportées en CSV`);
+  };
+
+  const handleResetFilters = () => {
+    setFilters({
+      search: "",
+      category: "all",
+      shift: "all",
+      quartiers: [],
+      gpsOnly: false,
+      favoritesOnly: false,
+      sort: userCoords ? "distance" : "relevance",
+    });
+    setSelectedId(null);
+  };
+
+  const hasActiveFilters =
+    filters.search !== "" ||
+    filters.category !== "all" ||
+    filters.shift !== "all" ||
+    filters.quartiers.length > 0 ||
+    filters.gpsOnly ||
+    filters.favoritesOnly;
+
+  return (
+    <div className="flex h-full flex-col overflow-hidden">
+      <Header
+        search={filters.search}
+        onSearchChange={(search) => setFilters((f) => ({ ...f, search }))}
+        gardeDate={data?.metadata.garde_date ?? ""}
+        locating={locating}
+        hasLocation={Boolean(userCoords)}
+        onLocate={handleLocate}
+        onClearLocation={handleClearLocation}
+        favoritesCount={favorites.size}
+        favoritesOnly={filters.favoritesOnly}
+        onToggleFavoritesOnly={() =>
+          setFilters((f) => ({ ...f, favoritesOnly: !f.favoritesOnly }))
+        }
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+
+      <CategoryBar
+        category={filters.category}
+        onCategoryChange={(category) =>
+          setFilters((f) => ({ ...f, category }))
+        }
+        counts={categoryCounts}
+        shift={filters.shift}
+        onShiftChange={(shift) => setFilters((f) => ({ ...f, shift }))}
+        shiftCounts={shiftCounts}
+      />
+
+      <QuartierFilter
+        selected={filters.quartiers}
+        onChange={(quartiers) => setFilters((f) => ({ ...f, quartiers }))}
+        counts={quartierCounts}
+        allQuartiers={allQuartiers}
+      />
+
+      {/* Main Split-Pane Workspace */}
+      <main className="relative flex min-h-0 flex-1 overflow-hidden">
+        {loading ? (
+          <div className="flex flex-1 items-center justify-center p-8">
+            <div className="text-center">
+              <div
+                className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-t-transparent"
+                style={{ borderColor: "var(--pharmacy)", borderTopColor: "transparent" }}
+              />
+              <p
+                className="mt-3 text-sm font-medium"
+                style={{ color: "var(--ink-secondary)" }}
+              >
+                Chargement des pharmacies de Casablanca...
+              </p>
+            </div>
+          </div>
+        ) : error ? (
+          <div className="flex flex-1 items-center justify-center p-8">
+            <div
+              className="max-w-md rounded-2xl border p-6 text-center"
+              style={{
+                background: "var(--surface)",
+                borderColor: "var(--garde-border)",
+              }}
+            >
+              <h2
+                className="font-display text-base font-bold"
+                style={{ color: "var(--garde)" }}
+              >
+                Erreur de chargement
+              </h2>
+              <p
+                className="mt-1.5 text-sm"
+                style={{ color: "var(--ink-secondary)" }}
+              >
+                {error}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Left List Panel (440px desktop, toggleable on mobile) */}
+            <div
+              className={`h-full w-full shrink-0 border-r lg:block lg:w-[430px] xl:w-[460px] ${
+                mobileView === "list" ? "block" : "hidden"
+              }`}
+              style={{ borderColor: "var(--border)" }}
+            >
+              <PharmacyList
+                records={filtered}
+                selectedId={selectedId}
+                onSelect={(r) => {
+                  setSelectedId(r.id);
+                  if (window.innerWidth < 1024) setMobileView("map");
+                }}
+                favorites={favorites}
+                onToggleFavorite={handleToggleFavorite}
+                sort={filters.sort}
+                onSortChange={(sort: SortMode) =>
+                  setFilters((f) => ({ ...f, sort }))
+                }
+                hasUserLocation={Boolean(userCoords)}
+                gpsOnly={filters.gpsOnly}
+                onToggleGpsOnly={() =>
+                  setFilters((f) => ({ ...f, gpsOnly: !f.gpsOnly }))
+                }
+                onExportCsv={handleExportCsv}
+                onResetFilters={handleResetFilters}
+                hasActiveFilters={hasActiveFilters}
+              />
+            </div>
+
+            {/* Right Live Map Canvas */}
+            <div
+              className={`relative h-full flex-1 lg:block ${
+                mobileView === "map" ? "block" : "hidden"
+              }`}
+            >
+              <PharmacyMap
+                records={filtered}
+                selected={selectedRecord}
+                onSelect={(r) => setSelectedId(r.id)}
+                selectedQuartiers={filters.quartiers}
+                userCoords={userCoords}
+              />
+
+              <PharmacyDetailSheet
+                record={selectedRecord}
+                onClose={() => setSelectedId(null)}
+                isSaved={selectedRecord ? favorites.has(selectedRecord.id) : false}
+                onToggleFavorite={handleToggleFavorite}
+                onCopyAddress={handleCopyAddress}
+                copiedId={copiedId}
+                onFilterByQuartier={(q) => {
+                  setFilters((f) => ({ ...f, quartiers: [q] }));
+                  showToast(`Filtré sur le quartier ${q}`);
+                }}
+              />
+            </div>
+
+            {/* Mobile Floating List / Map Toggle */}
+            <div className="fixed bottom-4 left-1/2 z-[500] -translate-x-1/2 lg:hidden">
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileView((v) => (v === "list" ? "map" : "list"))
+                }
+                className="pressable inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold"
+                style={{
+                  background: "var(--ink)",
+                  color: "var(--surface)",
+                  boxShadow: "var(--shadow-lg)",
+                }}
+              >
+                {mobileView === "list" ? (
+                  <>
+                    <MapIcon className="h-4 w-4" />
+                    Voir la carte
+                  </>
+                ) : (
+                  <>
+                    <List className="h-4 w-4" />
+                    Voir la liste ({filtered.length})
+                  </>
+                )}
+              </button>
+            </div>
+          </>
+        )}
+      </main>
+
+      <Toast message={toastMsg} />
+    </div>
+  );
+}
+
+export default App;

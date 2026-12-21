@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Raw scrape cache (regenerable via `bun run refresh-data`)
+raw/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS / editor artifacts
+.DS_Store
+*.log

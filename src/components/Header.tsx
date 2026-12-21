@@ -1,0 +1,277 @@
+import { useEffect, useRef } from "react";
+import {
+  Bookmark,
+  LocateFixed,
+  Moon,
+  Search,
+  Sun,
+  X,
+} from "lucide-react";
+
+interface HeaderProps {
+  search: string;
+  onSearchChange: (value: string) => void;
+  gardeDate: string;
+  locating: boolean;
+  hasLocation: boolean;
+  onLocate: () => void;
+  onClearLocation: () => void;
+  favoritesCount: number;
+  favoritesOnly: boolean;
+  onToggleFavoritesOnly: () => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+}
+
+function formatFrenchDate(iso: string): string {
+  if (!iso) return "";
+  try {
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return new Intl.DateTimeFormat("fr-FR", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    }).format(dt);
+  } catch {
+    return iso;
+  }
+}
+
+export function Header({
+  search,
+  onSearchChange,
+  gardeDate,
+  locating,
+  hasLocation,
+  onLocate,
+  onClearLocation,
+  favoritesCount,
+  favoritesOnly,
+  onToggleFavoritesOnly,
+  theme,
+  onToggleTheme,
+}: HeaderProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // Instant keyboard shortcut '/' to focus search — zero animation per emil-design-eng
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "/" &&
+        document.activeElement?.tagName !== "INPUT" &&
+        document.activeElement?.tagName !== "TEXTAREA"
+      ) {
+        e.preventDefault();
+        inputRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <header
+      className="glass-surface sticky top-0 z-30 border-b"
+      style={{ borderColor: "var(--border)" }}
+    >
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2.5 sm:px-5">
+        {/* Brand mark — iconic Moroccan pharmacy cross */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div
+            className="flex h-9 w-9 items-center justify-center rounded-xl"
+            style={{
+              background: "var(--pharmacy)",
+              color: "var(--pharmacy-on)",
+              boxShadow: "var(--shadow-sm)",
+            }}
+            aria-hidden="true"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6v-6Z"
+                fill="currentColor"
+                rx="1.5"
+              />
+            </svg>
+          </div>
+          <div className="leading-tight">
+            <div className="flex items-baseline gap-2">
+              <h1
+                className="font-display text-[1.06rem] font-extrabold tracking-[-0.025em]"
+                style={{ color: "var(--ink)" }}
+              >
+                Saydalia Casa
+              </h1>
+              <span
+                className="hidden text-xs font-medium sm:inline"
+                style={{ color: "var(--ink-muted)" }}
+                dir="rtl"
+              >
+                صيدلية كازا
+              </span>
+            </div>
+            {gardeDate && (
+              <p
+                className="text-[0.73rem] font-medium"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                Garde du {formatFrenchDate(gardeDate)}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Search Input */}
+        <div className="relative order-3 w-full flex-1 sm:order-2 sm:w-auto sm:min-w-[260px] sm:max-w-lg">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+            style={{ color: "var(--ink-muted)" }}
+            aria-hidden="true"
+          />
+          <input
+            ref={inputRef}
+            type="search"
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Rechercher une pharmacie, rue, quartier ou tél..."
+            aria-label="Rechercher une pharmacie, rue, quartier ou numéro de téléphone"
+            className="w-full rounded-xl border py-2 pl-9 pr-14 text-sm transition-colors"
+            style={{
+              background: "var(--surface)",
+              borderColor: "var(--border)",
+              color: "var(--ink)",
+            }}
+          />
+          {search ? (
+            <button
+              type="button"
+              onClick={() => onSearchChange("")}
+              aria-label="Effacer la recherche"
+              className="pressable absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md"
+              style={{ color: "var(--ink-muted)" }}
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <kbd
+              className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 py-0.5 text-[0.7rem] font-medium sm:inline"
+              style={{
+                borderColor: "var(--border)",
+                color: "var(--ink-muted)",
+                background: "var(--surface-subtle)",
+              }}
+            >
+              /
+            </kbd>
+          )}
+        </div>
+
+        {/* Right Utilities */}
+        <div className="order-2 ml-auto flex items-center gap-2 sm:order-3">
+          {/* Primary Action: Near Me */}
+          <button
+            type="button"
+            onClick={hasLocation ? onClearLocation : onLocate}
+            disabled={locating}
+            className="pressable inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold sm:text-[0.82rem]"
+            style={
+              hasLocation
+                ? {
+                    background: "var(--pharmacy)",
+                    borderColor: "var(--pharmacy)",
+                    color: "var(--pharmacy-on)",
+                  }
+                : {
+                    background: "var(--surface)",
+                    borderColor: "var(--border)",
+                    color: "var(--ink)",
+                  }
+            }
+            title={
+              hasLocation
+                ? "Position active — cliquer pour désactiver"
+                : "Trouver les pharmacies les plus proches"
+            }
+          >
+            <LocateFixed
+              className={`h-4 w-4 ${locating ? "animate-spin" : ""}`}
+              aria-hidden="true"
+            />
+            <span className="hidden md:inline">
+              {locating
+                ? "Localisation..."
+                : hasLocation
+                ? "Position active"
+                : "Autour de moi"}
+            </span>
+          </button>
+
+          {/* Favorites Filter */}
+          <button
+            type="button"
+            onClick={onToggleFavoritesOnly}
+            aria-pressed={favoritesOnly}
+            className="pressable inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold sm:text-[0.82rem]"
+            style={
+              favoritesOnly
+                ? {
+                    background: "var(--shift-day-soft)",
+                    borderColor: "var(--shift-day-border)",
+                    color: "var(--shift-day)",
+                  }
+                : {
+                    background: "var(--surface)",
+                    borderColor: "var(--border)",
+                    color: "var(--ink-secondary)",
+                  }
+            }
+            title="Afficher vos pharmacies enregistrées"
+          >
+            <Bookmark
+              className="h-4 w-4"
+              fill={favoritesOnly ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
+            <span className="hidden lg:inline">Favoris</span>
+            {favoritesCount > 0 && (
+              <span
+                className="tabular-nums rounded-full px-1.5 py-0.2 text-[0.72rem] font-bold"
+                style={{
+                  background: favoritesOnly
+                    ? "var(--shift-day)"
+                    : "var(--surface-subtle)",
+                  color: favoritesOnly ? "#fff" : "var(--ink)",
+                }}
+              >
+                {favoritesCount}
+              </span>
+            )}
+          </button>
+
+          {/* Theme Toggle */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={
+              theme === "light" ? "Activer le mode nuit" : "Activer le mode jour"
+            }
+            className="pressable flex h-9 w-9 items-center justify-center rounded-xl border"
+            style={{
+              background: "var(--surface)",
+              borderColor: "var(--border)",
+              color: "var(--ink-secondary)",
+            }}
+          >
+            {theme === "light" ? (
+              <Moon className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Sun className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}

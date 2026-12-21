@@ -1,0 +1,32 @@
+{
+  "name": "saydalia-casa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Casablanca Pharmacies, Pharmacies de Garde & Parapharmacies interactive map and quartier directory.",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "refresh-data": "python3 collect_casablanca_pharmacies.py && python3 build_dataset.py && mkdir -p public/data && cp output/casablanca_pharmacies_all.json public/data/casablanca_pharmacies.json"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/leaflet": "^1.9.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}

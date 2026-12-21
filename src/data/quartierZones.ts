@@ -1,0 +1,202 @@
+export interface QuartierZone {
+  id: string;
+  label: string;
+  quartiers: string[];
+}
+
+/**
+ * Authentic Casablanca neighborhood groupings by geographic zone / arrondissement.
+ * Used in the multi-quartier filter drawer so users can browse either by popular
+ * quartier chips, instant search, or geographical zone of Casablanca.
+ */
+export const CASABLANCA_ZONES: QuartierZone[] = [
+  {
+    id: "anfa-centre",
+    label: "Anfa, Bourgogne & Centre",
+    quartiers: [
+      "Bourgogne",
+      "Anfa",
+      "Aïn Diab",
+      "Racine",
+      "Gauthier",
+      "Centre-Ville",
+      "Ancienne Médina",
+      "Sidi Belyout",
+      "Derb Omar",
+      "Benjdia",
+    ],
+  },
+  {
+    id: "maarif-ouest",
+    label: "Maârif, Oasis & Californie",
+    quartiers: [
+      "Maârif",
+      "Palmier",
+      "Quartier des Hôpitaux",
+      "Derb Ghallef",
+      "2 Mars",
+      "Beauséjour",
+      "CIL",
+      "Val Fleuri",
+      "Riviera",
+      "Ferme Bretonne",
+      "Franceville",
+      "Oasis",
+      "Californie",
+      "Polo",
+    ],
+  },
+  {
+    id: "hay-hassani-oulfa",
+    label: "Hay Hassani, Oulfa & Lissasfa",
+    quartiers: [
+      "Oulfa",
+      "Hay Hassani",
+      "Lissasfa",
+      "Errahma",
+      "Dar Bouazza",
+    ],
+  },
+  {
+    id: "ain-chock-sud",
+    label: "Aïn Chock, Sidi Maârouf & Sud",
+    quartiers: [
+      "Aïn Chock",
+      "Sidi Maârouf",
+      "Bouskoura",
+      "Médiouna",
+    ],
+  },
+  {
+    id: "mers-sultan-fida",
+    label: "Al Fida, Mers Sultan & Habous",
+    quartiers: [
+      "Al Fida",
+      "Mers Sultan",
+      "Derb Sultan",
+      "Habous",
+      "Derb El Kabir",
+      "Hay Farah",
+    ],
+  },
+  {
+    id: "ain-sebaa-mohammadi",
+    label: "Aïn Sebaâ, Belvédère & Hay Mohammadi",
+    quartiers: [
+      "Hay Mohammadi",
+      "Aïn Sebaâ",
+      "Belvédère",
+      "Roches Noires",
+      "Aïn Borja",
+    ],
+  },
+  {
+    id: "bernoussi-moumen",
+    label: "Sidi Bernoussi, Sidi Moumen & Est",
+    quartiers: [
+      "Sidi Moumen",
+      "Sidi Bernoussi",
+      "Anassi",
+      "Al Azhar",
+    ],
+  },
+  {
+    id: "othmane-benmsick",
+    label: "Sidi Othmane, Moulay Rachid & Ben M'Sick",
+    quartiers: [
+      "Sidi Othmane",
+      "Moulay Rachid",
+      "Cité Djemaa / Jamila",
+      "Ben M'Sick",
+      "Sbata",
+      "Salmia",
+      "Mabrouka",
+      "Hay Moulay Abdellah",
+    ],
+  },
+];
+
+/** Top quick-pick quartiers shown above the list & map for 1-tap filtering */
+export const QUICK_QUARTIERS: string[] = [
+  "Maârif",
+  "Bourgogne",
+  "Aïn Chock",
+  "Oulfa",
+  "Hay Hassani",
+  "Sidi Maârouf",
+  "Hay Mohammadi",
+  "Aïn Sebaâ",
+  "Sidi Bernoussi",
+  "Sidi Moumen",
+  "Sidi Othmane",
+  "Lissasfa",
+  "Al Fida",
+  "Mers Sultan",
+  "Belvédère",
+  "Gauthier",
+  "Anfa",
+  "Aïn Diab",
+];
+
+/** Approximate [lat, lon] centers for smooth map flyTo when filtering a quartier */
+export const QUARTIER_CENTERS: Record<string, [number, number]> = {
+  "Aïn Diab": [33.588, -7.678],
+  Anfa: [33.5895, -7.651],
+  Bourgogne: [33.597, -7.638],
+  Racine: [33.5885, -7.638],
+  Gauthier: [33.588, -7.6285],
+  "Maârif": [33.5795, -7.6335],
+  Palmier: [33.575, -7.6265],
+  "Quartier des Hôpitaux": [33.572, -7.62],
+  "Derb Ghallef": [33.5725, -7.633],
+  Beauséjour: [33.569, -7.648],
+  CIL: [33.5685, -7.66],
+  "Val Fleuri": [33.5695, -7.641],
+  Riviera: [33.5625, -7.6375],
+  "Ferme Bretonne": [33.564, -7.652],
+  Franceville: [33.5665, -7.6225],
+  Oasis: [33.557, -7.632],
+  Californie: [33.538, -7.622],
+  Polo: [33.5495, -7.614],
+  "2 Mars": [33.5645, -7.6135],
+  "Mers Sultan": [33.5785, -7.612],
+  Habous: [33.5765, -7.6035],
+  "Centre-Ville": [33.592, -7.616],
+  "Ancienne Médina": [33.6005, -7.6185],
+  "Sidi Belyout": [33.5945, -7.6095],
+  "Derb Omar": [33.589, -7.6095],
+  Benjdia: [33.5855, -7.6125],
+  "Al Fida": [33.5665, -7.596],
+  "Derb Sultan": [33.5715, -7.599],
+  "Derb El Kabir": [33.5735, -7.591],
+  "Hay Farah": [33.568, -7.581],
+  "Belvédère": [33.5905, -7.5955],
+  "Roches Noires": [33.5975, -7.5845],
+  "Aïn Borja": [33.5885, -7.5825],
+  "Hay Mohammadi": [33.584, -7.562],
+  "Aïn Sebaâ": [33.6115, -7.535],
+  "Sidi Bernoussi": [33.6145, -7.5035],
+  Anassi: [33.5925, -7.4995],
+  "Al Azhar": [33.6045, -7.4935],
+  "Sidi Moumen": [33.5885, -7.529],
+  "Sidi Othmane": [33.564, -7.552],
+  "Moulay Rachid": [33.5535, -7.5425],
+  "Cité Djemaa / Jamila": [33.552, -7.573],
+  "Ben M'Sick": [33.5585, -7.5715],
+  Sbata: [33.5485, -7.57],
+  Salmia: [33.5465, -7.562],
+  Mabrouka: [33.5575, -7.559],
+  "Hay Moulay Abdellah": [33.5425, -7.588],
+  "Aïn Chock": [33.539, -7.5945],
+  "Sidi Maârouf": [33.529, -7.6425],
+  Lissasfa: [33.5245, -7.6695],
+  Oulfa: [33.5525, -7.6745],
+  "Hay Hassani": [33.5605, -7.6645],
+  Errahma: [33.5345, -7.704],
+  "Dar Bouazza": [33.528, -7.795],
+  Bouskoura: [33.452, -7.648],
+  "Médiouna": [33.453, -7.517],
+  Casablanca: [33.5731, -7.5898],
+};
+
+export const CASABLANCA_DEFAULT_CENTER: [number, number] = [33.5731, -7.5898];
