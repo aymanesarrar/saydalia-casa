@@ -122,7 +122,7 @@ export function QuartierFilter({
 
   return (
     <div
-      className="border-b px-4 py-2 sm:px-5"
+      className="border-b px-3 py-1.5 sm:px-5 sm:py-2"
       style={{
         background: "var(--bg)",
         borderColor: "var(--border)",
@@ -161,12 +161,12 @@ export function QuartierFilter({
             />
           </button>
 
-          {/* Origin-Aware Multi-Quartier Popover */}
+          {/* Origin-Aware Multi-Quartier Popover (z-[600] sits cleanly above mobile toggle) */}
           {open && (
             <div
               role="dialog"
               aria-label="Choisir un ou plusieurs quartiers de Casablanca"
-              className="popover-surface absolute left-0 top-full z-50 mt-2 w-[min(92vw,420px)] overflow-hidden rounded-2xl border"
+              className="popover-surface absolute left-0 top-full z-[600] mt-2 w-[min(92vw,420px)] overflow-hidden rounded-2xl border"
               style={{
                 background: "var(--surface)",
                 borderColor: "var(--border)",
@@ -239,7 +239,7 @@ export function QuartierFilter({
               )}
 
               {/* Grouped Casablanca Zones */}
-              <div className="thin-scroll max-h-[360px] overflow-y-auto p-2">
+              <div className="thin-scroll max-h-[min(52vh,340px)] overflow-y-auto p-2">
                 {groupedZones.length === 0 ? (
                   <p
                     className="px-3 py-6 text-center text-xs"
@@ -273,7 +273,7 @@ export function QuartierFilter({
                           </button>
                         </div>
 
-                        <div className="mt-0.5 grid grid-cols-2 gap-1">
+                        <div className="mt-0.5 grid grid-cols-1 gap-0.5 sm:grid-cols-2 sm:gap-1">
                           {zone.items.map((q) => {
                             const isChecked = selectedSet.has(q);
                             const cnt = counts.get(q) ?? 0;

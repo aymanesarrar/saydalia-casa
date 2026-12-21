@@ -76,7 +76,7 @@ export function Header({
       className="glass-surface sticky top-0 z-30 border-b"
       style={{ borderColor: "var(--border)" }}
     >
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-3 px-4 py-2.5 sm:px-5">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-3 py-2 sm:gap-3 sm:px-5 sm:py-2.5 md:flex-nowrap">
         {/* Brand mark — iconic Moroccan pharmacy cross */}
         <div className="flex items-center gap-2.5 shrink-0">
           <div
@@ -124,7 +124,7 @@ export function Header({
         </div>
 
         {/* Search Input */}
-        <div className="relative order-3 w-full flex-1 sm:order-2 sm:w-auto sm:min-w-[260px] sm:max-w-lg">
+        <div className="relative order-3 w-full flex-1 md:order-2 md:w-auto md:min-w-[220px] md:max-w-lg">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
             style={{ color: "var(--ink-muted)" }}
@@ -135,9 +135,9 @@ export function Header({
             type="search"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Rechercher une pharmacie, rue, quartier ou tél..."
+            placeholder="Pharmacie, rue, quartier ou tél..."
             aria-label="Rechercher une pharmacie, rue, quartier ou numéro de téléphone"
-            className="w-full rounded-xl border py-2 pl-9 pr-14 text-sm transition-colors"
+            className="w-full rounded-xl border py-1.5 pl-9 pr-11 text-sm transition-colors sm:py-2 sm:pr-14"
             style={{
               background: "var(--surface)",
               borderColor: "var(--border)",
@@ -169,7 +169,7 @@ export function Header({
         </div>
 
         {/* Right Utilities */}
-        <div className="order-2 ml-auto flex items-center gap-2 sm:order-3">
+        <div className="order-2 ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2 md:order-3">
           {/* Primary Action: Near Me */}
           <button
             type="button"

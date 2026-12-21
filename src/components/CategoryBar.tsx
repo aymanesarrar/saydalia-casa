@@ -81,18 +81,18 @@ export function CategoryBar({
 
   return (
     <div
-      className="border-b px-4 py-2.5 sm:px-5"
+      className="border-b px-3 py-1.5 sm:px-5 sm:py-2"
       style={{
         background: "var(--surface)",
         borderColor: "var(--border)",
       }}
     >
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2.5">
-        {/* Primary Category Segmented Control */}
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-1.5 xl:flex-row xl:items-center xl:justify-between xl:gap-2.5">
+        {/* Primary Category Segmented Control — single horizontal row on mobile/tablet */}
         <div
           role="tablist"
           aria-label="Catégories d'établissements"
-          className="flex flex-wrap items-center gap-1.5"
+          className="chip-scroll flex items-center gap-1.5 overflow-x-auto pr-5 xl:overflow-visible xl:pr-0"
         >
           {CATEGORIES.map((item) => {
             const active = category === item.id;
@@ -109,7 +109,7 @@ export function CategoryBar({
                     onShiftChange("all");
                   }
                 }}
-                className="pressable inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-[0.83rem] font-semibold"
+                className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[0.83rem]"
                 style={
                   active
                     ? {
@@ -148,7 +148,7 @@ export function CategoryBar({
                 <span className="hidden sm:inline">{item.label}</span>
                 <span className="sm:hidden">{item.shortLabel}</span>
                 <span
-                  className="tabular-nums rounded-md px-1.5 py-0.5 text-[0.74rem] font-bold"
+                  className="tabular-nums rounded-md px-1.5 py-0.5 text-[0.72rem] font-bold"
                   style={{
                     background: active
                       ? "var(--surface)"
@@ -163,10 +163,10 @@ export function CategoryBar({
           })}
         </div>
 
-        {/* Contextual Garde Shift Selector */}
+        {/* Contextual Garde Shift Selector — single horizontal row on mobile/tablet */}
         {showShifts && (
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="chip-scroll flex items-center gap-1.5 overflow-x-auto pr-5 xl:overflow-visible xl:pr-0"
             aria-label="Filtrer par horaire de garde"
           >
             {SHIFTS.filter((s) => s.id !== "Garde" || (shiftCounts["Garde"] ?? 0) > 0 || shift === "Garde").map((s) => {
@@ -181,7 +181,7 @@ export function CategoryBar({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onShiftChange(s.id)}
-                  className="pressable inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+                  className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
                   style={
                     active
                       ? {

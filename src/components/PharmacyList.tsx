@@ -130,8 +130,8 @@ export function PharmacyList({
         </div>
       </div>
 
-      {/* Results List */}
-      <div className="thin-scroll flex-1 overflow-y-auto">
+      {/* Results List (pb-20 on mobile so floating map pill never covers last row) */}
+      <div className="thin-scroll flex-1 overflow-y-auto pb-20 md:pb-0">
         {records.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
             <div

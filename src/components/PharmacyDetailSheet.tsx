@@ -52,7 +52,7 @@ export function PharmacyDetailSheet({
     <aside
       role="dialog"
       aria-label={`Détails de ${record.name}`}
-      className="detail-sheet absolute bottom-3 left-3 right-3 z-[450] max-h-[75vh] overflow-y-auto rounded-2xl border p-4 sm:bottom-4 sm:left-4 sm:right-auto sm:w-[400px]"
+      className="detail-sheet absolute bottom-2.5 left-2.5 right-2.5 z-[450] max-h-[56vh] overflow-y-auto rounded-2xl border p-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-h-[75vh] sm:w-[370px] sm:p-4 lg:w-[400px]"
       style={{
         background: "var(--surface)",
         borderColor: "var(--border)",
@@ -155,7 +155,7 @@ export function PharmacyDetailSheet({
 
       {/* Title */}
       <h2
-        className="mt-2.5 font-display text-lg font-extrabold leading-snug tracking-[-0.02em]"
+        className="mt-2 font-display text-base font-extrabold leading-snug tracking-[-0.02em] sm:mt-2.5 sm:text-lg"
         style={{ color: "var(--ink)" }}
       >
         {record.name}
@@ -172,7 +172,7 @@ export function PharmacyDetailSheet({
 
       {/* Location Details */}
       <div
-        className="mt-3 space-y-2 rounded-xl border p-3 text-xs"
+        className="mt-2 space-y-1.5 rounded-xl border p-2.5 text-xs sm:mt-3 sm:space-y-2 sm:p-3"
         style={{
           background: "var(--surface-subtle)",
           borderColor: "var(--border)",
@@ -243,7 +243,7 @@ export function PharmacyDetailSheet({
       {/* Garde Confirmation Note */}
       {isGarde && (
         <div
-          className="mt-3 flex items-start gap-2 rounded-xl border px-3 py-2 text-[0.74rem]"
+          className="mt-2 flex items-start gap-2 rounded-xl border px-2.5 py-1.5 text-[0.72rem] sm:mt-3 sm:px-3 sm:py-2 sm:text-[0.74rem]"
           style={{
             background: "var(--garde-soft)",
             borderColor: "var(--garde-border)",
@@ -251,16 +251,15 @@ export function PharmacyDetailSheet({
           }}
         >
           <ShieldAlert
-            className="mt-0.5 h-4 w-4 shrink-0"
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
             style={{ color: "var(--garde)" }}
           />
           <div>
             <p style={{ color: "var(--ink)" }}>
-              Appelez avant de vous déplacer la nuit pour confirmer la
-              permanence.
+              Appelez avant de vous déplacer la nuit pour confirmer.
             </p>
             {record.garde_sources && (
-              <p className="mt-0.5" style={{ color: "var(--ink-muted)" }}>
+              <p className="mt-0.5 hidden sm:block" style={{ color: "var(--ink-muted)" }}>
                 Planning {record.garde_date} ({record.garde_sources})
               </p>
             )}
@@ -269,12 +268,12 @@ export function PharmacyDetailSheet({
       )}
 
       {/* Primary Action Row — Single filled primary action per better-colors */}
-      <div className="mt-3.5 grid grid-cols-2 gap-2">
+      <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-3.5">
         <a
           href={record.google_maps_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold"
+          className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold sm:py-2.5"
           style={{
             background: isGarde ? "var(--garde)" : "var(--pharmacy)",
             color: isGarde ? "var(--garde-on)" : "var(--pharmacy-on)",
@@ -289,7 +288,7 @@ export function PharmacyDetailSheet({
           href={buildWazeUrl(record)}
           target="_blank"
           rel="noopener noreferrer"
-          className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-semibold"
+          className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold sm:py-2.5"
           style={{
             background: "var(--surface)",
             borderColor: "var(--border-strong)",
@@ -304,7 +303,7 @@ export function PharmacyDetailSheet({
       {record.phone && (
         <a
           href={`tel:${record.phone.replace(/\s+/g, "")}`}
-          className="pressable tabular-nums mt-2 flex w-full items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-bold"
+          className="pressable tabular-nums mt-2 flex w-full items-center justify-center gap-2 rounded-xl border py-2 text-xs font-bold sm:py-2.5 sm:text-sm"
           style={{
             background: "var(--surface-subtle)",
             borderColor: "var(--border)",

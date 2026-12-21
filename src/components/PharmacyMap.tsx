@@ -13,6 +13,7 @@ interface PharmacyMapProps {
   onSelect: (record: EnrichedPharmacy) => void;
   selectedQuartiers: string[];
   userCoords: UserCoordinates | null;
+  isVisible?: boolean;
 }
 
 function createPinIcon(record: EnrichedPharmacy, isSelected: boolean): L.DivIcon {
@@ -39,6 +40,7 @@ export function PharmacyMap({
   onSelect,
   selectedQuartiers,
   userCoords,
+  isVisible = true,
 }: PharmacyMapProps) {
   const mapElRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -58,7 +60,7 @@ export function PharmacyMap({
       zoomControl: false,
     });
 
-    L.control.zoom({ position: "bottomright" }).addTo(map);
+    L.control.zoom({ position: "topright" }).addTo(map);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
@@ -134,66 +136,99 @@ export function PharmacyMap({
     }
   }, [records, selected?.id]);
 
-  // Fly to selected pharmacy with smart viewport offset so the floating Detail Sheet never occludes the pin
+  // Keep Leaflet viewport dimensions synced when toggled visible on mobile
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !selected) return;
+    if (!map || !isVisible) return;
+    const id = requestAnimationFrame(() => {
+      map.invalidateSize({ animate: false });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [isVisible]);
+
+  // Fly to selected pharmacy with safe viewport offset so the floating Detail Sheet never occludes the pin
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !selected || !isVisible) return;
 
     const flyWithSheetOffset = (lat: number, lon: number, targetZoom: number) => {
+      map.invalidateSize({ animate: false });
       const size = map.getSize();
+      // Guard against hidden/0x0 containers (prevents Leaflet NaN LatLng crash!)
+      if (!Number.isFinite(size.x) || !Number.isFinite(size.y) || size.x < 80 || size.y < 80) {
+        map.setView([lat, lon], targetZoom, { animate: false });
+        return;
+      }
       const projected = map.project([lat, lon], targetZoom);
-      // Desktop: Detail Sheet is 400px wide on bottom-left -> shift map center left so pin lands cleanly to its right
-      // Mobile: Detail Sheet sits on bottom -> shift map center down so pin lands cleanly in the upper half
+      if (!Number.isFinite(projected.x) || !Number.isFinite(projected.y)) {
+        map.setView([lat, lon], targetZoom, { animate: false });
+        return;
+      }
+      // Wide map (>= 680px): Detail Sheet sits bottom-left (400px wide) -> shift map center left so pin lands to its right
+      // Compact map (< 680px, mobile/narrow split): Detail Sheet sits on bottom -> shift center down so pin sits cleanly above sheet
       const offsetPoint =
         size.x >= 680
           ? L.point(projected.x - 195, projected.y)
-          : L.point(projected.x, projected.y + Math.min(130, size.y * 0.24));
+          : L.point(projected.x, projected.y + Math.min(135, size.y * 0.23));
       const targetLatLng = map.unproject(offsetPoint, targetZoom);
-      map.flyTo(targetLatLng, targetZoom, { duration: 0.55 });
+      if (!Number.isFinite(targetLatLng.lat) || !Number.isFinite(targetLatLng.lng)) {
+        map.setView([lat, lon], targetZoom, { animate: false });
+        return;
+      }
+      map.flyTo(targetLatLng, targetZoom, { duration: 0.5 });
     };
 
-    if (selected.lat != null && selected.lon != null) {
-      flyWithSheetOffset(selected.lat, selected.lon, Math.max(map.getZoom(), 15));
-    } else if (selected.quartier && QUARTIER_CENTERS[selected.quartier]) {
-      const [qlat, qlon] = QUARTIER_CENTERS[selected.quartier];
-      flyWithSheetOffset(qlat, qlon, 14);
-    }
-  }, [selected]);
+    const raf = requestAnimationFrame(() => {
+      if (selected.lat != null && selected.lon != null) {
+        flyWithSheetOffset(selected.lat, selected.lon, Math.max(map.getZoom(), 15));
+      } else if (selected.quartier && QUARTIER_CENTERS[selected.quartier]) {
+        const [qlat, qlon] = QUARTIER_CENTERS[selected.quartier];
+        flyWithSheetOffset(qlat, qlon, 14);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [selected, isVisible]);
 
   // Fit bounds automatically when user filters by specific quartier(s)
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || !isVisible) return;
 
     if (selectedQuartiers.length === 0) return;
 
-    const coords: [number, number][] = [];
-    for (const r of records) {
-      if (r.lat != null && r.lon != null) {
-        coords.push([r.lat, r.lon]);
-      }
-    }
+    const raf = requestAnimationFrame(() => {
+      map.invalidateSize({ animate: false });
+      const size = map.getSize();
+      if (size.x < 80 || size.y < 80) return;
 
-    if (coords.length >= 2) {
-      const bounds = L.latLngBounds(coords);
-      map.flyToBounds(bounds.pad(0.18), { maxZoom: 15, duration: 0.6 });
-    } else if (coords.length === 1) {
-      map.flyTo(coords[0], 15, { duration: 0.55 });
-    } else {
-      // Fallback to known Casablanca quartier center(s)
-      const qCenters = selectedQuartiers
-        .map((q) => QUARTIER_CENTERS[q])
-        .filter((c): c is [number, number] => Boolean(c));
-      if (qCenters.length === 1) {
-        map.flyTo(qCenters[0], 14, { duration: 0.55 });
-      } else if (qCenters.length > 1) {
-        map.flyToBounds(L.latLngBounds(qCenters).pad(0.25), {
-          maxZoom: 14,
-          duration: 0.6,
-        });
+      const coords: [number, number][] = [];
+      for (const r of records) {
+        if (r.lat != null && r.lon != null) {
+          coords.push([r.lat, r.lon]);
+        }
       }
-    }
-  }, [selectedQuartiers, records]);
+
+      if (coords.length >= 2) {
+        const bounds = L.latLngBounds(coords);
+        map.flyToBounds(bounds.pad(0.18), { maxZoom: 15, duration: 0.6 });
+      } else if (coords.length === 1) {
+        map.flyTo(coords[0], 15, { duration: 0.55 });
+      } else {
+        const qCenters = selectedQuartiers
+          .map((q) => QUARTIER_CENTERS[q])
+          .filter((c): c is [number, number] => Boolean(c));
+        if (qCenters.length === 1) {
+          map.flyTo(qCenters[0], 14, { duration: 0.55 });
+        } else if (qCenters.length > 1) {
+          map.flyToBounds(L.latLngBounds(qCenters).pad(0.25), {
+            maxZoom: 14,
+            duration: 0.6,
+          });
+        }
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [selectedQuartiers, records, isVisible]);
 
   // Render User Geolocation Marker
   useEffect(() => {
@@ -277,13 +312,13 @@ export function PharmacyMap({
         </span>
       </div>
 
-      {/* Floating Recenter Button */}
+      {/* Floating Recenter Button — sits beside top-right zoom controls so bottom sheet never overlaps */}
       <button
         type="button"
         onClick={handleRecenter}
         title="Recentrer sur Casablanca"
         aria-label="Recentrer la carte sur Casablanca"
-        className="glass-surface pressable absolute right-3 top-3 z-[400] flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold"
+        className="glass-surface pressable absolute right-14 top-2.5 z-[400] flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold sm:px-3"
         style={{
           borderColor: "var(--border)",
           boxShadow: "var(--shadow-md)",
@@ -291,7 +326,7 @@ export function PharmacyMap({
         }}
       >
         <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
-        <span className="hidden sm:inline">Recentrer</span>
+        <span className="hidden lg:inline">Recentrer</span>
       </button>
     </div>
   );

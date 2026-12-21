@@ -76,9 +76,20 @@ export function App() {
   const [filters, setFilters] = useState<FilterState>(readInitialFilters);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
+  const [isSplitPane, setIsSplitPane] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 768px)").matches : true
+  );
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const onChange = (e: MediaQueryListEvent) => setIsSplitPane(e.matches);
+    setIsSplitPane(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -297,9 +308,9 @@ export function App() {
           </div>
         ) : (
           <>
-            {/* Left List Panel (440px desktop, toggleable on mobile) */}
+            {/* Left List Panel (split-pane from 768px tablet+, toggleable on mobile < 768px) */}
             <div
-              className={`h-full w-full shrink-0 border-r lg:block lg:w-[430px] xl:w-[460px] ${
+              className={`h-full w-full shrink-0 border-r md:block md:w-[340px] lg:w-[420px] xl:w-[460px] ${
                 mobileView === "list" ? "block" : "hidden"
               }`}
               style={{ borderColor: "var(--border)" }}
@@ -309,7 +320,7 @@ export function App() {
                 selectedId={selectedId}
                 onSelect={(r) => {
                   setSelectedId(r.id);
-                  if (window.innerWidth < 1024) setMobileView("map");
+                  if (!isSplitPane) setMobileView("map");
                 }}
                 favorites={favorites}
                 onToggleFavorite={handleToggleFavorite}
@@ -330,7 +341,7 @@ export function App() {
 
             {/* Right Live Map Canvas */}
             <div
-              className={`relative h-full flex-1 lg:block ${
+              className={`relative h-full flex-1 md:block ${
                 mobileView === "map" ? "block" : "hidden"
               }`}
             >
@@ -340,6 +351,7 @@ export function App() {
                 onSelect={(r) => setSelectedId(r.id)}
                 selectedQuartiers={filters.quartiers}
                 userCoords={userCoords}
+                isVisible={mobileView === "map" || isSplitPane}
               />
 
               <PharmacyDetailSheet
@@ -356,33 +368,35 @@ export function App() {
               />
             </div>
 
-            {/* Mobile Floating List / Map Toggle */}
-            <div className="fixed bottom-4 left-1/2 z-[500] -translate-x-1/2 lg:hidden">
-              <button
-                type="button"
-                onClick={() =>
-                  setMobileView((v) => (v === "list" ? "map" : "list"))
-                }
-                className="pressable inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold"
-                style={{
-                  background: "var(--ink)",
-                  color: "var(--surface)",
-                  boxShadow: "var(--shadow-lg)",
-                }}
-              >
-                {mobileView === "list" ? (
-                  <>
-                    <MapIcon className="h-4 w-4" />
-                    Voir la carte
-                  </>
-                ) : (
-                  <>
-                    <List className="h-4 w-4" />
-                    Voir la liste ({filtered.length})
-                  </>
-                )}
-              </button>
-            </div>
+            {/* Mobile Floating List / Map Toggle — hidden when Detail Sheet is open on Map so buttons never collide */}
+            {!(mobileView === "map" && selectedRecord) && (
+              <div className="fixed bottom-4 left-1/2 z-[500] -translate-x-1/2 md:hidden">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobileView((v) => (v === "list" ? "map" : "list"))
+                  }
+                  className="pressable inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold"
+                  style={{
+                    background: "var(--ink)",
+                    color: "var(--surface)",
+                    boxShadow: "var(--shadow-lg)",
+                  }}
+                >
+                  {mobileView === "list" ? (
+                    <>
+                      <MapIcon className="h-4 w-4" />
+                      Voir la carte
+                    </>
+                  ) : (
+                    <>
+                      <List className="h-4 w-4" />
+                      Voir la liste ({filtered.length})
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </>
         )}
       </main>
