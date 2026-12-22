@@ -1,34 +1,34 @@
 {
-  "generated_at_utc": "2026-12-21T21:49:26.051077+00:00",
-  "garde_date": "2026-12-21",
+  "generated_at_utc": "2026-12-22T00:38:11.713048+00:00",
+  "garde_date": "2026-12-22",
   "city": "Casablanca, Morocco",
-  "total_records": 1702,
+  "total_records": 1703,
   "by_category": {
-    "pharmacy_de_garde": 98,
-    "parapharmacy": 144,
-    "pharmacy": 1460
+    "pharmacy_de_garde": 94,
+    "parapharmacy": 145,
+    "pharmacy": 1464
   },
   "garde_shifts_today": {
-    "24h/24": 44,
-    "Nuit": 16,
-    "Jour (9h-23h)": 35,
-    "Garde": 3
+    "24h/24": 38,
+    "Nuit": 22,
+    "Jour (9h-23h)": 33,
+    "Garde": 1
   },
   "with_exact_gps": {
-    "total": 525,
+    "total": 526,
     "by_category": {
-      "pharmacy_de_garde": 98,
+      "pharmacy_de_garde": 94,
       "parapharmacy": 24,
-      "pharmacy": 403
+      "pharmacy": 408
     }
   },
   "with_phone": 1309,
-  "with_street_or_quartier_address": 1693,
-  "with_google_maps_url": 1702,
+  "with_street_or_quartier_address": 1694,
+  "with_google_maps_url": 1703,
   "top_20_quartiers": [
     {
       "quartier": "Casablanca",
-      "count": 154
+      "count": 146
     },
     {
       "quartier": "Bourgogne",
@@ -36,27 +36,27 @@
     },
     {
       "quartier": "Aïn Chock",
-      "count": 115
+      "count": 114
     },
     {
       "quartier": "Sidi Moumen",
-      "count": 97
+      "count": 96
     },
     {
       "quartier": "Hay Mohammadi",
-      "count": 88
+      "count": 87
     },
     {
       "quartier": "Sidi Othmane",
-      "count": 81
+      "count": 82
     },
     {
       "quartier": "Oulfa",
-      "count": 79
+      "count": 81
     },
     {
       "quartier": "Sidi Maârouf",
-      "count": 75
+      "count": 77
     },
     {
       "quartier": "Hay Hassani",
@@ -68,7 +68,7 @@
     },
     {
       "quartier": "Lissasfa",
-      "count": 65
+      "count": 64
     },
     {
       "quartier": "Aïn Sebaâ",
@@ -76,7 +76,7 @@
     },
     {
       "quartier": "Maârif",
-      "count": 56
+      "count": 57
     },
     {
       "quartier": "Al Fida",
@@ -88,18 +88,18 @@
     },
     {
       "quartier": "Mers Sultan",
-      "count": 32
+      "count": 34
     },
     {
       "quartier": "Cité Djemaa / Jamila",
-      "count": 31
-    },
-    {
-      "quartier": "Anassi",
       "count": 30
     },
     {
       "quartier": "Ben M'Sick",
+      "count": 30
+    },
+    {
+      "quartier": "Anassi",
       "count": 30
     },
     {

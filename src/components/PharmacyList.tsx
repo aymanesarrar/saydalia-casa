@@ -361,6 +361,37 @@ export function PharmacyList({
             </button>
           </div>
         )}
+
+        {/* Crawlable SEO & Emergency Utility Footer Links */}
+        <footer
+          className="border-t px-4 py-3 text-[0.74rem]"
+          style={{
+            borderColor: "var(--border)",
+            background: "var(--surface-subtle)",
+            color: "var(--ink-muted)",
+          }}
+        >
+          <nav
+            aria-label="Pages par quartier et urgences"
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-medium"
+          >
+            <a href="/pharmacies-de-garde/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+              Annuaire Garde
+            </a>
+            <a href="/ar/pharmacies-de-garde/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+              العربية
+            </a>
+            <a href="/parapharmacies/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+              Parapharmacies
+            </a>
+            <a href="/urgences-casablanca/" className="hover:underline" style={{ color: "var(--garde)" }}>
+              Urgences 141
+            </a>
+            <a href="/partenaires-parapharmacie/" className="hover:underline" style={{ color: "var(--para)" }}>
+              Espace Parapharmacies
+            </a>
+          </nav>
+        </footer>
       </div>
     </section>
   );

@@ -6,7 +6,7 @@
   "description": "Casablanca Pharmacies, Pharmacies de Garde & Parapharmacies interactive map and quartier directory.",
   "scripts": {
     "dev": "vite --port 5173",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/generate_seo_pages.mjs",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

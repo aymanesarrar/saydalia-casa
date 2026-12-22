@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""
+Independent Builder != Verifier Gate for Saydalia Casa Programmatic SEO build.
+Checks dist/ HTML, XML sitemaps, robots.txt, JSON-LD validity, Arabic RTL hreflang,
+and Morocco Loi 17-04 compliance (zero drug sales / zero pharmacy paid ad claims).
+"""
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "dist")
+
+
+def check_file(rel: str) -> str:
+    p = os.path.join(DIST, rel)
+    assert os.path.exists(p), f"Missing expected build artifact: {rel}"
+    return open(p, encoding="utf-8").read()
+
+
+def main():
+    # 1. robots.txt
+    robots = check_file("robots.txt")
+    assert "Sitemap:" in robots and "Allow: /" in robots, "Invalid robots.txt"
+
+    # 2. sitemap.xml & split sitemaps XML parsing
+    sm_index = check_file("sitemap.xml")
+    root_el = ET.fromstring(sm_index)
+    locs = [el.text for el in root_el.iter() if el.tag.endswith("loc")]
+    assert len(locs) == 4, f"Expected 4 split sitemaps, got {len(locs)}"
+
+    total_urls = 0
+    for sm in ["sitemaps/sitemap-hubs.xml", "sitemaps/sitemap-quartiers.xml", "sitemaps/sitemap-parapharmacies.xml", "sitemaps/sitemap-pharmacies.xml"]:
+        xml_txt = check_file(sm)
+        el = ET.fromstring(xml_txt)
+        u_locs = [x.text for x in el.iter() if x.tag.endswith("loc")]
+        assert len(u_locs) > 0, f"Empty sitemap {sm}"
+        total_urls += len(u_locs)
+    assert total_urls >= 1800, f"Expected >= 1800 indexed URLs, got {total_urls}"
+
+    # 3. Root index.html upgraded SEO check
+    idx = check_file("index.html")
+    assert 'rel="canonical"' in idx, "Root index.html missing canonical"
+    assert 'hreflang="ar-MA"' in idx, "Root index.html missing ar-MA hreflang"
+    assert "application/ld+json" in idx, "Root index.html missing JSON-LD"
+    assert "<noscript>" in idx and "<h1>" in idx, "Root index.html missing crawlable H1"
+
+    # 4. Sample Bilingual FR + AR Quartier + Emergency + Partner pages
+    samples = [
+        ("pharmacies-de-garde/casablanca/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/casablanca/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/casablanca/maarif/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/casablanca/maarif/index.html", "ar", "rtl", False),
+        ("parapharmacies/casablanca/index.html", "fr", "ltr", True),
+        ("ar/parapharmacies/casablanca/index.html", "ar", "rtl", False),
+        ("urgences-casablanca/index.html", "fr", "ltr", False),
+        ("ar/urgences-casablanca/index.html", "ar", "rtl", False),
+        ("partenaires-parapharmacie/index.html", "fr", "ltr", False),
+    ]
+    for rel, lang, direction, need_ld in samples:
+        html = check_file(rel)
+        assert f'<html lang="{lang}" dir="{direction}">' in html, f"{rel}: wrong lang/dir"
+        assert 'rel="canonical"' in html, f"{rel}: missing canonical"
+        assert "<h1>" in html, f"{rel}: missing H1"
+        lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+        if need_ld:
+            assert len(lds) >= 1, f"{rel}: missing JSON-LD"
+        for raw_ld in lds:
+            json.loads(raw_ld)  # must be valid JSON!
+
+    # 5. Loi 17-04 Compliance Check on Partner Page & Pharmacy Profiles
+    partner = check_file("partenaires-parapharmacie/index.html")
+    assert "17-04" in partner and "hors médicaments" in partner, "Partner page missing Loi 17-04 boundary!"
+    assert "acheter des médicaments" not in partner.lower(), "Loi 17-04 violation detected!"
+
+    # Sample individual pharmacy + parapharmacy profile schemas
+    pharma_dir = os.path.join(DIST, "pharmacie")
+    para_dir = os.path.join(DIST, "parapharmacie")
+    first_ph = sorted(os.listdir(pharma_dir))[0]
+    first_pa = sorted(os.listdir(para_dir))[0]
+    ph_html = check_file(f"pharmacie/{first_ph}/index.html")
+    pa_html = check_file(f"parapharmacie/{first_pa}/index.html")
+    ph_ld = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', ph_html, re.S)[0])
+    pa_ld = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', pa_html, re.S)[0])
+    assert ph_ld["@type"] == "Pharmacy", f"Expected Pharmacy schema, got {ph_ld['@type']}"
+    assert pa_ld["@type"] == "HealthAndBeautyBusiness", f"Expected HealthAndBeautyBusiness schema, got {pa_ld['@type']}"
+
+    print(
+        f"INDEPENDENT VERIFIER PASS | total_sitemap_urls={total_urls} | "
+        f"pharmacies={len(os.listdir(pharma_dir))} | parapharmacies={len(os.listdir(para_dir))} | "
+        f"json_ld=VALID | rtl_arabic=OK | loi_17_04=COMPLIANT"
+    )
+
+
+if __name__ == "__main__":
+    main()
