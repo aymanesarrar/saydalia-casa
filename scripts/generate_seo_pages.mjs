@@ -14,6 +14,7 @@ import path from "node:path";
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, "dist");
 const DATA_PATH = path.join(ROOT, "public", "data", "casablanca_pharmacies.json");
+const MOROCCO_PATH = path.join(ROOT, "public", "data", "morocco_cities_garde.json");
 const SITE_URL = (process.env.SITE_URL || "https://saydalia-casa.vercel.app").replace(/\/+$/, "");
 const BRAND_FR = process.env.BRAND_NAME_FR || "Saydalia Casa";
 const BRAND_AR = process.env.BRAND_NAME_AR || "صيدلية كازا";
@@ -134,11 +135,28 @@ function distKm(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function wazeUrl(r) {
+function wazeUrl(r, cityFr = "Casablanca") {
   if (r.lat != null && r.lon != null) {
     return `https://waze.com/ul?ll=${r.lat.toFixed(6)},${r.lon.toFixed(6)}&navigate=yes`;
   }
-  return `https://waze.com/ul?q=${encodeURIComponent(`${r.name}, ${r.address}, Casablanca`)}&navigate=yes`;
+  return `https://waze.com/ul?q=${encodeURIComponent(`${r.name}, ${r.address}, ${cityFr}`)}&navigate=yes`;
+}
+
+function whatsappShareUrl(r, cityFr = "Casablanca") {
+  const label =
+    r.category === "parapharmacy"
+      ? "Parapharmacie"
+      : r.category === "pharmacy"
+      ? "Pharmacie"
+      : `Pharmacie de garde (${r.garde_shift || "Garde"})`;
+  const lines = [
+    `💊 ${r.name} — ${label}`,
+    `📍 ${r.quartier || cityFr}, ${cityFr}: ${r.address || cityFr}`,
+  ];
+  if (r.phone) lines.push(`📞 Tél: ${r.phone}`);
+  if (r.google_maps_url) lines.push(`🗺️ GPS: ${r.google_maps_url}`);
+  lines.push(`Via ${BRAND_FR} (${SITE_URL})`);
+  return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
 function formatDateFr(iso) {
@@ -257,7 +275,8 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
       </a>
       <nav class="links" aria-label="${isAr ? "التنقل الرئيسي" : "Navigation principale"}">
         <a href="/">${isAr ? "الخريطة التفاعلية" : "Carte interactive"}</a>
-        <a href="${isAr ? "/ar/pharmacies-de-garde/casablanca/" : "/pharmacies-de-garde/casablanca/"}">${isAr ? "صيدليات الحراسة" : "Pharmacies de garde"}</a>
+        <a href="${isAr ? "/ar/pharmacies-de-garde/maroc/" : "/pharmacies-de-garde/maroc/"}">${isAr ? "مدن المغرب (16)" : "Maroc (16 villes)"}</a>
+        <a href="${isAr ? "/ar/pharmacies-de-garde/casablanca/" : "/pharmacies-de-garde/casablanca/"}">${isAr ? "حراسة الدار البيضاء" : "Garde Casablanca"}</a>
         <a href="${isAr ? "/ar/parapharmacies/casablanca/" : "/parapharmacies/casablanca/"}">${isAr ? "البارافارماسي" : "Parapharmacies"}</a>
         <a href="${isAr ? "/ar/urgences-casablanca/" : "/urgences-casablanca/"}">${isAr ? "أرقام الطوارئ" : "Urgences"}</a>
         <a href="/partenaires-parapharmacie/">${isAr ? "شركاء البارافارماسي" : "Espace Parapharmacies"}</a>
@@ -274,6 +293,8 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
           : `Service public d'information sur les pharmacies de garde et parapharmacies à Casablanca. Dernière mise à jour : <span class="num">${esc(gardeDate)}</span>. Ce site ne vend aucun médicament et respecte la Loi marocaine 17-04.`
       }</p>
       <nav class="chips" aria-label="${isAr ? "روابط سريعة" : "Liens rapides"}">
+        <a class="chip" href="/pharmacies-de-garde/maroc/">Maroc (16 villes)</a>
+        <a class="chip" href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/">Garde Casablanca</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/24h-24/">24h/24</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/nuit/">Garde de nuit</a>
@@ -312,6 +333,24 @@ function renderCard(r, profileUrl, isAr, extraDistKm = null) {
       ${telClean ? `<a class="call" href="tel:${esc(telClean)}">📞 <span class="num">${esc(r.phone)}</span></a>` : ""}
       <a href="${esc(r.google_maps_url)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
       <a href="${esc(wazeUrl(r))}" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
+      <a href="${esc(whatsappShareUrl(r, "Casablanca"))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+    </div>
+  </article>`;
+}
+
+function renderCityGardeCard(r, cityFr, cityAr, isAr) {
+  const telClean = r.phone ? r.phone.replace(/\s+/g, "") : "";
+  const badge = `<span class="tag t-g">${isAr ? shiftLabelAr(r.garde_shift) : `De garde · ${esc(r.garde_shift || "Garde")}`}</span>`;
+  const locTag = r.quartier && r.quartier !== cityFr ? ` <span class="tag t-s">${esc(r.quartier)}</span>` : ` <span class="tag t-s">${esc(isAr ? cityAr : cityFr)}</span>`;
+  return `<article class="card garde">
+    <div>${badge}${locTag}</div>
+    <h3>${esc(r.name)}</h3>
+    <p class="addr">${esc(r.address || cityFr)}</p>
+    <div class="acts">
+      ${telClean ? `<a class="call" href="tel:${esc(telClean)}">📞 <span class="num">${esc(r.phone)}</span></a>` : ""}
+      <a href="${esc(r.google_maps_url)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+      <a href="${esc(wazeUrl(r, cityFr))}" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
+      <a href="${esc(whatsappShareUrl({ ...r, category: "pharmacy_de_garde" }, cityFr))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
     </div>
   </article>`;
 }
@@ -376,9 +415,25 @@ function main() {
     .sort((a, b) => (byQuartier.get(b)?.length || 0) - (byQuartier.get(a)?.length || 0));
 
   const sitemapHubs = [`${SITE_URL}/`];
+  const sitemapCities = [];
   const sitemapQuartiers = [];
   const sitemapPharmacies = [];
   const sitemapParapharmacies = [];
+
+  const nationalPayload = fs.existsSync(MOROCCO_PATH)
+    ? JSON.parse(fs.readFileSync(MOROCCO_PATH, "utf-8"))
+    : { cities: [] };
+  const nationalCities = Array.isArray(nationalPayload.cities) ? nationalPayload.cities : [];
+  const all16Cities = [
+    { slug: "casablanca", name_fr: "Casablanca", name_ar: "الدار البيضاء", garde_count: gardes.length },
+    ...nationalCities.map((c) => ({
+      slug: c.slug,
+      name_fr: c.name_fr,
+      name_ar: c.name_ar,
+      garde_count: c.garde_count,
+    })),
+  ];
+  const totalNationalGarde = all16Cities.reduce((acc, c) => acc + c.garde_count, 0);
 
   // Helper: nearest open garde pharmacies for zero dead-ends
   function nearestGardes(lat, lon, limit = 3, excludeId = null) {
@@ -779,6 +834,7 @@ function main() {
           ${telClean ? `<a class="btn btn-p" href="tel:${esc(telClean)}">📞 Appeler <span class="num">${esc(r.phone)}</span></a>` : ""}
           <a class="btn ${isGarde ? "btn-g" : ""}" href="${esc(r.google_maps_url)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
           <a class="btn" href="${esc(wazeUrl(r))}" target="_blank" rel="noopener noreferrer">🧭 Ouvrir Waze</a>
+          <a class="btn" href="${esc(whatsappShareUrl(r, "Casablanca"))}" target="_blank" rel="noopener noreferrer">💬 Partager WhatsApp</a>
           <a class="btn" href="/?q=${encodeURIComponent(r.name)}">🗺️ Voir sur la carte</a>
         </div>
       </div></section>
@@ -896,6 +952,296 @@ function main() {
   sitemapHubs.push(`${SITE_URL}/partenaires-parapharmacie/`);
 
   // ------------------------------------------------------------------
+  // 4B. National Morocco 16-City Hub + 15 City Garde Pages (FR + AR)
+  // ------------------------------------------------------------------
+  if (nationalCities.length > 0) {
+    const marocPathFr = "/pharmacies-de-garde/maroc/";
+    const marocPathAr = "/ar/pharmacies-de-garde/maroc/";
+
+    const cityChipsFr = all16Cities
+      .map((c) => `<a class="chip" href="/pharmacies-de-garde/${c.slug}/">${esc(c.name_fr)} (${c.garde_count})</a>`)
+      .join("");
+    const cityChipsAr = all16Cities
+      .map((c) => `<a class="chip" href="/ar/pharmacies-de-garde/${c.slug}/">${esc(c.name_ar)} (${c.garde_count})</a>`)
+      .join("");
+
+    const marocItemListFr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `Pharmacies de garde au Maroc (${all16Cities.length} grandes villes — ${gardeDate})`,
+      numberOfItems: all16Cities.length,
+      itemListElement: all16Cities.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `Pharmacies de garde ${c.name_fr}`,
+        url: `${SITE_URL}/pharmacies-de-garde/${c.slug}/`,
+      })),
+    };
+    const marocBcFr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Pharmacies de garde Maroc", item: `${SITE_URL}${marocPathFr}` },
+      ],
+    };
+
+    const marocBodyFr = `<main>
+      <section class="hero"><div class="wrap">
+        <div class="crumb"><a href="/">Accueil</a> / <span>Pharmacies de garde au Maroc</span></div>
+        <h1>Pharmacies de garde au Maroc aujourd'hui (${esc(dateFr)}) — ${all16Cities.length} Villes</h1>
+        <p class="lead">${totalNationalGarde} pharmacies de garde vérifiées aujourd'hui dans les ${all16Cities.length} principales villes du Maroc (Casablanca, Rabat, Salé, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda, Kénitra, Tétouan, Mohammedia, El Jadida, Beni Mellal, Safi, Nador) avec téléphone direct, Google Maps, Waze et partage WhatsApp.</p>
+        <div class="cta-row">
+          <a class="btn btn-g" href="/pharmacies-de-garde/casablanca/">Casablanca (${gardes.length} gardes)</a>
+          <a class="btn" href="/ar/pharmacies-de-garde/maroc/">النسخة العربية (16 مدينة)</a>
+          <a class="btn" href="/urgences-casablanca/">Numéros d'urgence (141 / 15 / 19)</a>
+        </div>
+      </div></section>
+      <div class="wrap">
+        <div class="notice"><strong>Information publique (Loi 17-04) :</strong> Horaires mis à jour automatiquement deux fois par jour (matin et avant 23h). Appelez toujours l'officine avant de vous déplacer la nuit. En cas d'urgence vitale : <strong>SAMU 141</strong>.</div>
+        <h2>Choisissez votre ville au Maroc (${all16Cities.length} villes)</h2>
+        <div class="grid">
+          ${all16Cities
+            .map(
+              (c) => `<article class="card garde">
+                <div><span class="tag t-g"><span class="num">${c.garde_count}</span> de garde aujourd'hui</span> <span class="tag t-s">${esc(c.name_ar)}</span></div>
+                <h3><a href="/pharmacies-de-garde/${c.slug}/">Pharmacies de garde ${esc(c.name_fr)}</a></h3>
+                <p class="addr">Liste du ${esc(dateFr)} : 24h/24, garde de nuit et garde de jour à ${esc(c.name_fr)}.</p>
+                <div class="acts">
+                  <a class="call" href="/pharmacies-de-garde/${c.slug}/">Voir ${esc(c.name_fr)} →</a>
+                  <a href="/ar/pharmacies-de-garde/${c.slug}/">العربية</a>
+                </div>
+              </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </main>`;
+
+    writePage(
+      "pharmacies-de-garde/maroc/index.html",
+      renderShell({
+        lang: "fr",
+        dir: "ltr",
+        title: `Pharmacies de Garde au Maroc Aujourd'hui (${gardeDate}) — ${all16Cities.length} Villes (${totalNationalGarde} Ouvertes)`,
+        description: `Liste actualisée des ${totalNationalGarde} pharmacies de garde au Maroc aujourd'hui (${dateFr}) dans 16 villes : Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda, Kénitra et plus.`,
+        canonicalPath: marocPathFr,
+        altFrPath: marocPathFr,
+        altArPath: marocPathAr,
+        schemas: [marocItemListFr, marocBcFr],
+        bodyHtml: marocBodyFr,
+        gardeDate,
+      })
+    );
+    sitemapCities.push(`${SITE_URL}${marocPathFr}`);
+
+    const marocItemListAr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `صيدليات الحراسة في المغرب اليوم (${all16Cities.length} مدينة — ${gardeDate})`,
+      numberOfItems: all16Cities.length,
+      itemListElement: all16Cities.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `صيدليات الحراسة ${c.name_ar}`,
+        url: `${SITE_URL}/ar/pharmacies-de-garde/${c.slug}/`,
+      })),
+    };
+
+    const marocBodyAr = `<main>
+      <section class="hero"><div class="wrap">
+        <div class="crumb"><a href="/">الرئيسية</a> / <span>صيدليات الحراسة في المغرب</span></div>
+        <h1>صيدليات الحراسة في المغرب اليوم (${esc(dateAr)}) — ${all16Cities.length} مدينة</h1>
+        <p class="lead">القائمة المحدثة لـ ${totalNationalGarde} صيدلية حراسة مفتوحة اليوم في أكبر ${all16Cities.length} مدينة مغربية (الدار البيضاء، الرباط، سلا، مراكش، طنجة، فاس، أكادير، مكناس، وجدة، القنيطرة، تطوان، المحمدية، الجديدة، بني ملال، آسفي والناظور) مع الهاتف المباشر و GPS ومشاركة واتساب.</p>
+        <div class="cta-row">
+          <a class="btn btn-g" href="/ar/pharmacies-de-garde/casablanca/">الدار البيضاء (${gardes.length} صيدلية)</a>
+          <a class="btn" href="/pharmacies-de-garde/maroc/">Version Française</a>
+          <a class="btn" href="/ar/urgences-casablanca/">أرقام الطوارئ (141 / 15 / 19)</a>
+        </div>
+      </div></section>
+      <div class="wrap">
+        <div class="notice"><strong>خدمة عمومية مجانية (القانون 17-04):</strong> يتم تحديث اللوائح يومياً تلقائياً. يُفضّل دائماً الاتصال هاتفياً قبل التنقل ليلاً. لحالات الاستعجال: <strong>SAMU 141</strong>.</div>
+        <h2>اختر مدينتك في المغرب (${all16Cities.length} مدينة)</h2>
+        <div class="grid">
+          ${all16Cities
+            .map(
+              (c) => `<article class="card garde">
+                <div><span class="tag t-g"><span class="num">${c.garde_count}</span> صيدلية حراسة اليوم</span> <span class="tag t-s">${esc(c.name_fr)}</span></div>
+                <h3><a href="/ar/pharmacies-de-garde/${c.slug}/">صيدليات الحراسة في ${esc(c.name_ar)}</a></h3>
+                <p class="addr">لائحة يوم ${esc(dateAr)}: صيدليات مفتوحة 24/24، حراسة الليل والنهار في ${esc(c.name_ar)}.</p>
+                <div class="acts">
+                  <a class="call" href="/ar/pharmacies-de-garde/${c.slug}/">عرض ${esc(c.name_ar)} ←</a>
+                  <a href="/pharmacies-de-garde/${c.slug}/">FR</a>
+                </div>
+              </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </main>`;
+
+    writePage(
+      "ar/pharmacies-de-garde/maroc/index.html",
+      renderShell({
+        lang: "ar",
+        dir: "rtl",
+        title: `صيدليات الحراسة في المغرب اليوم (${gardeDate}) — ${all16Cities.length} مدينة (${totalNationalGarde} صيدلية مفتوحة)`,
+        description: `دليل صيدليات الحراسة المفتوحة اليوم في المغرب (${dateAr}) عبر 16 مدينة: الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة والمزيد.`,
+        canonicalPath: marocPathAr,
+        altFrPath: marocPathFr,
+        altArPath: marocPathAr,
+        schemas: [marocItemListAr],
+        bodyHtml: marocBodyAr,
+        gardeDate,
+      })
+    );
+    sitemapCities.push(`${SITE_URL}${marocPathAr}`);
+
+    // Individual 15 National City Pages (FR + AR)
+    for (const city of nationalCities) {
+      const cPathFr = `/pharmacies-de-garde/${city.slug}/`;
+      const cPathAr = `/ar/pharmacies-de-garde/${city.slug}/`;
+      const items = city.gardes || [];
+      const count24 = items.filter((g) => g.garde_shift === "24h/24").length;
+      const countNight = items.filter((g) => g.garde_shift === "Nuit").length;
+      const countDay = items.filter((g) => g.garde_shift === "Jour (9h-23h)").length;
+
+      const cityItemListFr = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: `Pharmacies de garde ${city.name_fr} (${gardeDate})`,
+        numberOfItems: items.length,
+        itemListElement: items.slice(0, 40).map((g, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "Pharmacy",
+            name: g.name,
+            ...(g.phone ? { telephone: g.phone } : {}),
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: g.address || city.name_fr,
+              addressLocality: city.name_fr,
+              addressCountry: "MA",
+            },
+          },
+        })),
+      };
+      const cityBcFr = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Maroc", item: `${SITE_URL}${marocPathFr}` },
+          { "@type": "ListItem", position: 3, name: city.name_fr, item: `${SITE_URL}${cPathFr}` },
+        ],
+      };
+      const cityFaqFr = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `Combien de pharmacies de garde sont ouvertes aujourd'hui à ${city.name_fr} ?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Aujourd'hui (${dateFr}), ${items.length} pharmacies de garde sont recensées à ${city.name_fr} (${count24} ouvertes 24h/24, ${countNight} de nuit, ${countDay} de jour).`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `Comment joindre une pharmacie de garde la nuit à ${city.name_fr} ?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `Utilisez le bouton d'appel direct sur chaque fiche pour confirmer l'ouverture avant de vous déplacer, puis lancez l'itinéraire Google Maps ou Waze.`,
+            },
+          },
+        ],
+      };
+
+      const cityBodyFr = `<main>
+        <section class="hero"><div class="wrap">
+          <div class="crumb"><a href="/">Accueil</a> / <a href="${marocPathFr}">Maroc</a> / <span>${esc(city.name_fr)}</span></div>
+          <h1>Pharmacies de garde à ${esc(city.name_fr)} aujourd'hui (${items.length}) — ${esc(dateFr)}</h1>
+          <p class="lead">Liste actualisée des ${items.length} pharmacies de garde ouvertes aujourd'hui à ${esc(city.name_fr)} (${count24} en 24h/24, ${countNight} de nuit, ${countDay} de jour) avec téléphone direct, Google Maps, Waze et partage WhatsApp.</p>
+          <div class="cta-row">
+            <a class="btn btn-p" href="${marocPathFr}">🇲🇦 Toutes les villes du Maroc (${all16Cities.length})</a>
+            <a class="btn" href="${cPathAr}">النسخة العربية (${esc(city.name_ar)})</a>
+            <a class="btn" href="/urgences-casablanca/">Urgences 141 / 15 / 19</a>
+          </div>
+        </div></section>
+        <div class="wrap">
+          <div class="notice"><strong>Conseil pratique :</strong> Appelez toujours la pharmacie avant de vous déplacer tard le soir à ${esc(city.name_fr)}. Service public d'information neutre conforme à la Loi 17-04. Urgence vitale : <strong>SAMU 141</strong>.</div>
+          <h2>Liste des pharmacies de garde à ${esc(city.name_fr)} (${items.length})</h2>
+          <div class="grid">${items.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, false)).join("")}</div>
+          <h2>Autres villes du Maroc</h2>
+          <div class="chips">${cityChipsFr}</div>
+          <section class="faq">
+            <h2>Questions fréquentes — ${esc(city.name_fr)}</h2>
+            <details open><summary>Combien de pharmacies de garde sont ouvertes aujourd'hui à ${esc(city.name_fr)} ?</summary><p>${esc(cityFaqFr.mainEntity[0].acceptedAnswer.text)}</p></details>
+            <details><summary>Comment joindre une pharmacie de garde la nuit à ${esc(city.name_fr)} ?</summary><p>${esc(cityFaqFr.mainEntity[1].acceptedAnswer.text)}</p></details>
+          </section>
+        </div>
+      </main>`;
+
+      writePage(
+        `pharmacies-de-garde/${city.slug}/index.html`,
+        renderShell({
+          lang: "fr",
+          dir: "ltr",
+          title: `Pharmacie de Garde ${city.name_fr} Aujourd'hui (${gardeDate}) — ${items.length} Ouvertes (24h/24 & Nuit)`,
+          description: `Toutes les ${items.length} pharmacies de garde à ${city.name_fr} aujourd'hui (${dateFr}) avec téléphone, adresse, Google Maps, Waze et partage WhatsApp.`,
+          canonicalPath: cPathFr,
+          altFrPath: cPathFr,
+          altArPath: cPathAr,
+          schemas: [cityItemListFr, cityBcFr, cityFaqFr],
+          bodyHtml: cityBodyFr,
+          gardeDate,
+        })
+      );
+      sitemapCities.push(`${SITE_URL}${cPathFr}`);
+
+      // Arabic RTL City Page
+      const cityBodyAr = `<main>
+        <section class="hero"><div class="wrap">
+          <div class="crumb"><a href="/">الرئيسية</a> / <a href="${marocPathAr}">المغرب</a> / <span>${esc(city.name_ar)}</span></div>
+          <h1>صيدليات الحراسة في ${esc(city.name_ar)} اليوم (${items.length}) — ${esc(dateAr)}</h1>
+          <p class="lead">القائمة المحدثة لـ ${items.length} صيدلية حراسة مفتوحة اليوم في مدينة ${esc(city.name_ar)} (${count24} مفتوحة 24/24، ${countNight} ليلية، ${countDay} نهارية) مع أرقام الهاتف والموقع عبر Google Maps و Waze ومشاركة واتساب.</p>
+          <div class="cta-row">
+            <a class="btn btn-p" href="${marocPathAr}">🇲🇦 جميع مدن المغرب (${all16Cities.length})</a>
+            <a class="btn" href="${cPathFr}">Version Française (${esc(city.name_fr)})</a>
+            <a class="btn" href="/ar/urgences-casablanca/">أرقام الطوارئ 141</a>
+          </div>
+        </div></section>
+        <div class="wrap">
+          <div class="notice"><strong>نصيحة مهمة:</strong> يُفضّل دائماً الاتصال بالصيدلية هاتفياً قبل التنقل ليلاً في ${esc(city.name_ar)}. خدمة عمومية محايدة مطابقة للقانون المغربي 17-04. للاستعجال الطبي: <strong>SAMU 141</strong>.</div>
+          <h2>لائحة صيدليات الحراسة في ${esc(city.name_ar)} اليوم (${items.length})</h2>
+          <div class="grid">${items.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, true)).join("")}</div>
+          <h2>مدن مغربية أخرى</h2>
+          <div class="chips">${cityChipsAr}</div>
+        </div>
+      </main>`;
+
+      writePage(
+        `ar/pharmacies-de-garde/${city.slug}/index.html`,
+        renderShell({
+          lang: "ar",
+          dir: "rtl",
+          title: `صيدليات الحراسة في ${city.name_ar} اليوم (${gardeDate}) — ${items.length} صيدلية مفتوحة (24/24 والليل)`,
+          description: `قائمة ${items.length} صيدلية حراسة مفتوحة اليوم في ${city.name_ar} (${dateAr}) مع الهاتف و Google Maps و Waze.`,
+          canonicalPath: cPathAr,
+          altFrPath: cPathFr,
+          altArPath: cPathAr,
+          schemas: [cityItemListFr],
+          bodyHtml: cityBodyAr,
+          gardeDate,
+        })
+      );
+      sitemapCities.push(`${SITE_URL}${cPathAr}`);
+    }
+  }
+
+  // ------------------------------------------------------------------
   // 5. Upgrade Root dist/index.html (Canonical, OG, hreflang, JSON-LD, <noscript> SEO graph)
   // ------------------------------------------------------------------
   const rootPath = path.join(DIST_DIR, "index.html");
@@ -939,11 +1285,12 @@ function main() {
 
   const noscriptBlock = `<noscript>
     <main style="max-width:960px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">
-      <h1>Pharmacies de garde et parapharmacies à Casablanca (${esc(dateFr)})</h1>
-      <p>${gardes.length} pharmacies de garde, ${paras.length} parapharmacies et ${pharmas.length} pharmacies à Casablanca.</p>
-      <nav aria-label="Quartiers de Casablanca">
-        <h2>Accès direct par quartier</h2>
-        <p><a href="/pharmacies-de-garde/casablanca/">Pharmacies de garde Casablanca</a> · <a href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a> · <a href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a> · <a href="/urgences-casablanca/">Urgences 141</a></p>
+      <h1>Pharmacies de garde et parapharmacies à Casablanca &amp; au Maroc (${esc(dateFr)})</h1>
+      <p>${gardes.length} pharmacies de garde à Casablanca (${totalNationalGarde} dans 16 villes du Maroc), ${paras.length} parapharmacies et ${pharmas.length} pharmacies.</p>
+      <nav aria-label="Villes du Maroc et quartiers de Casablanca">
+        <h2>Accès direct Maroc &amp; Casablanca</h2>
+        <p><a href="/pharmacies-de-garde/maroc/">Pharmacies de garde Maroc (16 villes)</a> · <a href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a> · <a href="/pharmacies-de-garde/casablanca/">Pharmacies de garde Casablanca</a> · <a href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a> · <a href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a> · <a href="/urgences-casablanca/">Urgences 141</a></p>
+        <ul>${nationalCities.map((c) => `<li><a href="/pharmacies-de-garde/${c.slug}/">Pharmacies de garde ${esc(c.name_fr)} (${c.garde_count})</a> (<a href="/ar/pharmacies-de-garde/${c.slug}/">${esc(c.name_ar)}</a>)</li>`).join("")}</ul>
         <ul>${namedQuartiers.map((q) => `<li><a href="/pharmacies-de-garde/casablanca/${slugify(q)}/">Pharmacie de garde ${esc(q)} Casablanca</a> (<a href="/ar/pharmacies-de-garde/casablanca/${slugify(q)}/">${esc(QUARTIER_AR[q] || q)}</a>)</li>`).join("")}</ul>
       </nav>
     </main>
@@ -967,12 +1314,14 @@ function main() {
   }
 
   writePage("sitemaps/sitemap-hubs.xml", buildUrlset(sitemapHubs, "1.0", "daily"));
+  writePage("sitemaps/sitemap-cities.xml", buildUrlset(sitemapCities, "0.95", "daily"));
   writePage("sitemaps/sitemap-quartiers.xml", buildUrlset(sitemapQuartiers, "0.9", "daily"));
   writePage("sitemaps/sitemap-parapharmacies.xml", buildUrlset(sitemapParapharmacies, "0.7", "weekly"));
   writePage("sitemaps/sitemap-pharmacies.xml", buildUrlset(sitemapPharmacies, "0.6", "weekly"));
 
   const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[
     "sitemaps/sitemap-hubs.xml",
+    "sitemaps/sitemap-cities.xml",
     "sitemaps/sitemap-quartiers.xml",
     "sitemaps/sitemap-parapharmacies.xml",
     "sitemaps/sitemap-pharmacies.xml",
@@ -985,9 +1334,13 @@ function main() {
   writePage("robots.txt", robotsTxt);
 
   const totalUrls =
-    sitemapHubs.length + sitemapQuartiers.length + sitemapParapharmacies.length + sitemapPharmacies.length;
+    sitemapHubs.length +
+    sitemapCities.length +
+    sitemapQuartiers.length +
+    sitemapParapharmacies.length +
+    sitemapPharmacies.length;
   console.log(
-    `[SEO BUILD OK] site=${SITE_URL} garde_date=${gardeDate} | hubs=${sitemapHubs.length} quartiers_fr_ar=${sitemapQuartiers.length} paras=${sitemapParapharmacies.length} pharmas=${sitemapPharmacies.length} TOTAL_URLS=${totalUrls}`
+    `[SEO BUILD OK] site=${SITE_URL} garde_date=${gardeDate} | hubs=${sitemapHubs.length} cities_fr_ar=${sitemapCities.length} quartiers_fr_ar=${sitemapQuartiers.length} paras=${sitemapParapharmacies.length} pharmas=${sitemapPharmacies.length} TOTAL_URLS=${totalUrls}`
   );
 }
 

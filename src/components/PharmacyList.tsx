@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { EnrichedPharmacy, SortMode } from "../types/pharmacy";
 import { formatDistance } from "../lib/filters";
+import { trackOutboundClick } from "../lib/analytics";
 
 interface PharmacyListProps {
   records: EnrichedPharmacy[];
@@ -302,7 +303,10 @@ export function PharmacyList({
                       {r.phone && (
                         <a
                           href={`tel:${r.phone.replace(/\s+/g, "")}`}
-                          onClick={(e) => e.stopPropagation()}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            trackOutboundClick("call", r);
+                          }}
                           className="pressable tabular-nums inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
                           style={{
                             background: "var(--surface)",
@@ -322,7 +326,10 @@ export function PharmacyList({
                         href={r.google_maps_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          trackOutboundClick("google_maps", r);
+                        }}
                         className="pressable inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-semibold"
                         style={{
                           background: "var(--surface)",
@@ -372,13 +379,16 @@ export function PharmacyList({
           }}
         >
           <nav
-            aria-label="Pages par quartier et urgences"
+            aria-label="Pages par quartier, villes du Maroc et urgences"
             className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-medium"
           >
-            <a href="/pharmacies-de-garde/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
-              Annuaire Garde
+            <a href="/pharmacies-de-garde/maroc/" className="font-semibold hover:underline" style={{ color: "var(--pharmacy)" }}>
+              Maroc (16 villes)
             </a>
-            <a href="/ar/pharmacies-de-garde/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+            <a href="/pharmacies-de-garde/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+              Garde Casa
+            </a>
+            <a href="/ar/pharmacies-de-garde/maroc/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
               العربية
             </a>
             <a href="/parapharmacies/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>

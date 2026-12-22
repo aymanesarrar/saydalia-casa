@@ -29,16 +29,32 @@ def main():
     sm_index = check_file("sitemap.xml")
     root_el = ET.fromstring(sm_index)
     locs = [el.text for el in root_el.iter() if el.tag.endswith("loc")]
-    assert len(locs) == 4, f"Expected 4 split sitemaps, got {len(locs)}"
+    assert len(locs) == 5, f"Expected 5 split sitemaps, got {len(locs)}"
 
     total_urls = 0
-    for sm in ["sitemaps/sitemap-hubs.xml", "sitemaps/sitemap-quartiers.xml", "sitemaps/sitemap-parapharmacies.xml", "sitemaps/sitemap-pharmacies.xml"]:
+    for sm in [
+        "sitemaps/sitemap-hubs.xml",
+        "sitemaps/sitemap-cities.xml",
+        "sitemaps/sitemap-quartiers.xml",
+        "sitemaps/sitemap-parapharmacies.xml",
+        "sitemaps/sitemap-pharmacies.xml",
+    ]:
         xml_txt = check_file(sm)
         el = ET.fromstring(xml_txt)
         u_locs = [x.text for x in el.iter() if x.tag.endswith("loc")]
         assert len(u_locs) > 0, f"Empty sitemap {sm}"
         total_urls += len(u_locs)
-    assert total_urls >= 1800, f"Expected >= 1800 indexed URLs, got {total_urls}"
+    assert total_urls >= 1850, f"Expected >= 1850 indexed URLs, got {total_urls}"
+
+    # 2B. Verify National Morocco 15-city data integrity (zero junk names, all cities > 0)
+    morocco_json_path = os.path.join(ROOT, "public", "data", "morocco_cities_garde.json")
+    assert os.path.exists(morocco_json_path), "Missing morocco_cities_garde.json"
+    mdata = json.load(open(morocco_json_path, encoding="utf-8"))
+    assert len(mdata.get("cities", [])) == 15, f"Expected 15 national cities, got {len(mdata.get('cities', []))}"
+    for city in mdata["cities"]:
+        assert city["garde_count"] > 0, f"City {city['slug']} returned 0 gardes"
+        for g in city["gardes"]:
+            assert g["name"].strip().lower() != "pharmacie", f"Junk unnamed card in {city['slug']}"
 
     # 3. Root index.html upgraded SEO check
     idx = check_file("index.html")
@@ -47,8 +63,16 @@ def main():
     assert "application/ld+json" in idx, "Root index.html missing JSON-LD"
     assert "<noscript>" in idx and "<h1>" in idx, "Root index.html missing crawlable H1"
 
-    # 4. Sample Bilingual FR + AR Quartier + Emergency + Partner pages
+    # 4. Sample Bilingual FR + AR National, City, Quartier, Emergency & Partner pages
     samples = [
+        ("pharmacies-de-garde/maroc/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/maroc/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/rabat/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/rabat/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/marrakech/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/marrakech/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/tanger/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/agadir/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/casablanca/index.html", "fr", "ltr", True),
         ("ar/pharmacies-de-garde/casablanca/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/casablanca/maarif/index.html", "fr", "ltr", True),
@@ -89,6 +113,7 @@ def main():
 
     print(
         f"INDEPENDENT VERIFIER PASS | total_sitemap_urls={total_urls} | "
+        f"morocco_cities=16 ({mdata['total_garde_outside_casablanca']} outside Casa) | "
         f"pharmacies={len(os.listdir(pharma_dir))} | parapharmacies={len(os.listdir(para_dir))} | "
         f"json_ld=VALID | rtl_arabic=OK | loi_17_04=COMPLIANT"
     )

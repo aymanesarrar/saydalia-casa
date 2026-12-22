@@ -1,4 +1,4 @@
-name: Refresh Casablanca Pharmacies de Garde
+name: Refresh Morocco 16-City Pharmacies de Garde
 
 on:
   schedule:
@@ -27,18 +27,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch today's Casablanca Pharmacies de Garde & verify invariants
-        run: python3 refresh_garde.py
+      - name: Fetch today's Morocco 16-City Pharmacies de Garde & verify invariants
+        run: |
+          python3 refresh_garde.py
+          python3 scripts/collect_morocco_garde.py
 
       - name: Commit and push updated schedule (triggers Vercel auto-deploy)
         run: |
-          if git diff --quiet public/data/casablanca_pharmacies.json output/; then
+          if git diff --quiet public/data/casablanca_pharmacies.json public/data/morocco_cities_garde.json output/; then
             echo "No schedule changes detected."
             exit 0
           fi
           DATE_MA=$(TZ="Africa/Casablanca" date +%Y-%m-%d)
           git config user.name "saydalia-casa-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add public/data/casablanca_pharmacies.json output/casablanca_pharmacies_all.json output/casablanca_pharmacies_all.csv output/casablanca_pharmacies_de_garde_today.csv output/casablanca_pharmacies.csv output/casablanca_parapharmacies.csv output/verify_report.json
-          git commit -m "chore(data): update Casablanca pharmacies de garde for ${DATE_MA}"
+          git add public/data/casablanca_pharmacies.json public/data/morocco_cities_garde.json output/casablanca_pharmacies_all.json output/casablanca_pharmacies_all.csv output/casablanca_pharmacies_de_garde_today.csv output/casablanca_pharmacies.csv output/casablanca_parapharmacies.csv output/verify_report.json
+          git commit -m "chore(data): update Morocco 16-city pharmacies de garde for ${DATE_MA}"
           git push origin main

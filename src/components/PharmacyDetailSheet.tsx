@@ -8,11 +8,13 @@ import {
   MapPin,
   Navigation,
   Phone,
+  Share2,
   ShieldAlert,
   X,
 } from "lucide-react";
 import type { EnrichedPharmacy } from "../types/pharmacy";
 import { buildWazeUrl, formatDistance } from "../lib/filters";
+import { buildWhatsAppShareUrl, trackOutboundClick } from "../lib/analytics";
 
 interface PharmacyDetailSheetProps {
   record: EnrichedPharmacy | null;
@@ -273,6 +275,7 @@ export function PharmacyDetailSheet({
           href={record.google_maps_url}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackOutboundClick("google_maps", record)}
           className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold sm:py-2.5"
           style={{
             background: isGarde ? "var(--garde)" : "var(--pharmacy)",
@@ -288,6 +291,7 @@ export function PharmacyDetailSheet({
           href={buildWazeUrl(record)}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackOutboundClick("waze", record)}
           className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold sm:py-2.5"
           style={{
             background: "var(--surface)",
@@ -300,23 +304,42 @@ export function PharmacyDetailSheet({
         </a>
       </div>
 
-      {record.phone && (
+      {/* Call + 1-Tap WhatsApp Family Share Row */}
+      <div className={`mt-2 grid gap-2 ${record.phone ? "grid-cols-2" : "grid-cols-1"}`}>
+        {record.phone && (
+          <a
+            href={`tel:${record.phone.replace(/\s+/g, "")}`}
+            onClick={() => trackOutboundClick("call", record)}
+            className="pressable tabular-nums inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-bold sm:py-2.5"
+            style={{
+              background: "var(--surface-subtle)",
+              borderColor: "var(--border)",
+              color: "var(--ink)",
+            }}
+          >
+            <Phone
+              className="h-3.5 w-3.5 shrink-0"
+              style={{ color: "var(--pharmacy)" }}
+            />
+            <span className="truncate">{record.phone}</span>
+          </a>
+        )}
         <a
-          href={`tel:${record.phone.replace(/\s+/g, "")}`}
-          className="pressable tabular-nums mt-2 flex w-full items-center justify-center gap-2 rounded-xl border py-2 text-xs font-bold sm:py-2.5 sm:text-sm"
+          href={buildWhatsAppShareUrl(record)}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackOutboundClick("whatsapp_share", record)}
+          className="pressable inline-flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-bold sm:py-2.5"
           style={{
-            background: "var(--surface-subtle)",
-            borderColor: "var(--border)",
-            color: "var(--ink)",
+            background: "var(--pharmacy-soft)",
+            borderColor: "var(--pharmacy-border)",
+            color: "var(--pharmacy)",
           }}
         >
-          <Phone
-            className="h-4 w-4"
-            style={{ color: "var(--pharmacy)" }}
-          />
-          Appeler le {record.phone}
+          <Share2 className="h-3.5 w-3.5 shrink-0" />
+          <span>WhatsApp</span>
         </a>
-      )}
+      </div>
     </aside>
   );
 }

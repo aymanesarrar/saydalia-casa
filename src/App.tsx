@@ -17,6 +17,7 @@ import {
   filterAndSortPharmacies,
   recordsToCsv,
 } from "./lib/filters";
+import { trackOutboundClick } from "./lib/analytics";
 import type {
   CategoryFilter,
   EnrichedPharmacy,
@@ -179,6 +180,7 @@ export function App() {
   };
 
   const handleCopyAddress = (r: EnrichedPharmacy) => {
+    trackOutboundClick("copy_address", r);
     const text = `${r.name} — ${r.address}, ${r.quartier}, Casablanca${
       r.phone ? ` (${r.phone})` : ""
     }`;
