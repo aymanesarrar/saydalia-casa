@@ -73,5 +73,6 @@ describe("analytics & WhatsApp share helpers", () => {
     expect(decoded).toContain("24h/24");
     expect(decoded).toContain("05 22 36 10 20");
     expect(decoded).toContain("google.com/maps");
+    expect(decoded).toContain("Pharmacie24.ma");
   });
 });

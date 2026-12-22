@@ -39,7 +39,7 @@ jobs:
             exit 0
           fi
           DATE_MA=$(TZ="Africa/Casablanca" date +%Y-%m-%d)
-          git config user.name "saydalia-casa-bot"
+          git config user.name "pharmacie24-bot"
           git config user.email "actions@users.noreply.github.com"
           git add public/data/casablanca_pharmacies.json public/data/morocco_cities_garde.json output/casablanca_pharmacies_all.json output/casablanca_pharmacies_all.csv output/casablanca_pharmacies_de_garde_today.csv output/casablanca_pharmacies.csv output/casablanca_parapharmacies.csv output/verify_report.json
           git commit -m "chore(data): update Morocco 16-city pharmacies de garde for ${DATE_MA}"

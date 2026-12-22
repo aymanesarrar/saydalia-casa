@@ -204,7 +204,7 @@ export function App() {
         ? `_${filters.quartiers[0].toLowerCase().replace(/\s+/g, "-")}`
         : "";
     a.href = url;
-    a.download = `saydalia_casa_${filters.category}${qSlug}.csv`;
+    a.download = `pharmacie24_${filters.category}${qSlug}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     showToast(`${filtered.length} entrées exportées en CSV`);

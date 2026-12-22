@@ -87,7 +87,7 @@ export function trackOutboundClick(
       const w = window as unknown as { dataLayer?: unknown[] };
       if (Array.isArray(w.dataLayer)) {
         w.dataLayer.push({
-          event: "saydalia_outbound_click",
+          event: "pharmacie24_outbound_click",
           action,
           category: record.category,
           quartier: q,
@@ -123,7 +123,7 @@ export function buildWhatsAppShareUrl(
     lines.push(`📞 Tél: ${record.phone}`);
   }
   lines.push(`🗺️ GPS: ${record.google_maps_url}`);
-  lines.push("Via Saydalia Casa (saydalia-casa.vercel.app)");
+  lines.push("Via Pharmacie24.ma (https://pharmacie24.ma)");
 
   return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
 }

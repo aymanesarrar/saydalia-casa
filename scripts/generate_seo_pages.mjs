@@ -15,9 +15,9 @@ const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, "dist");
 const DATA_PATH = path.join(ROOT, "public", "data", "casablanca_pharmacies.json");
 const MOROCCO_PATH = path.join(ROOT, "public", "data", "morocco_cities_garde.json");
-const SITE_URL = (process.env.SITE_URL || "https://saydalia-casa.vercel.app").replace(/\/+$/, "");
-const BRAND_FR = process.env.BRAND_NAME_FR || "Saydalia Casa";
-const BRAND_AR = process.env.BRAND_NAME_AR || "صيدلية كازا";
+const SITE_URL = (process.env.SITE_URL || "https://pharmacie24.ma").replace(/\/+$/, "");
+const BRAND_FR = process.env.BRAND_NAME_FR || "Pharmacie24.ma";
+const BRAND_AR = process.env.BRAND_NAME_AR || "صيدلية 24 المغرب";
 
 const QUARTIER_AR = {
   "Maârif": "المعاريف",

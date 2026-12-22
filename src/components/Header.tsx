@@ -115,14 +115,14 @@ export function Header({
                 className="font-display text-[1.06rem] font-extrabold tracking-[-0.025em]"
                 style={{ color: "var(--ink)" }}
               >
-                Saydalia Casa
+                Pharmacie24<span style={{ color: "var(--pharmacy)" }}>.ma</span>
               </h1>
               <span
                 className="hidden text-xs font-medium sm:inline"
                 style={{ color: "var(--ink-muted)" }}
                 dir="rtl"
               >
-                صيدلية كازا
+                صيدلية 24 المغرب
               </span>
             </div>
             {gardeDate && (() => {

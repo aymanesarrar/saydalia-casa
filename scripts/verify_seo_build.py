@@ -23,7 +23,7 @@ def check_file(rel: str) -> str:
 def main():
     # 1. robots.txt
     robots = check_file("robots.txt")
-    assert "Sitemap:" in robots and "Allow: /" in robots, "Invalid robots.txt"
+    assert "Sitemap: https://pharmacie24.ma/sitemap.xml" in robots and "Allow: /" in robots, "Invalid robots.txt or domain"
 
     # 2. sitemap.xml & split sitemaps XML parsing
     sm_index = check_file("sitemap.xml")
@@ -86,7 +86,8 @@ def main():
     for rel, lang, direction, need_ld in samples:
         html = check_file(rel)
         assert f'<html lang="{lang}" dir="{direction}">' in html, f"{rel}: wrong lang/dir"
-        assert 'rel="canonical"' in html, f"{rel}: missing canonical"
+        assert 'rel="canonical" href="https://pharmacie24.ma/' in html, f"{rel}: canonical not pointing to pharmacie24.ma"
+        assert "saydalia" not in html.lower(), f"{rel}: legacy trademark string 'saydalia' leaked!"
         assert "<h1>" in html, f"{rel}: missing H1"
         lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
         if need_ld:
@@ -112,10 +113,10 @@ def main():
     assert pa_ld["@type"] == "HealthAndBeautyBusiness", f"Expected HealthAndBeautyBusiness schema, got {pa_ld['@type']}"
 
     print(
-        f"INDEPENDENT VERIFIER PASS | total_sitemap_urls={total_urls} | "
+        f"INDEPENDENT VERIFIER PASS | domain=https://pharmacie24.ma | total_sitemap_urls={total_urls} | "
         f"morocco_cities=16 ({mdata['total_garde_outside_casablanca']} outside Casa) | "
         f"pharmacies={len(os.listdir(pharma_dir))} | parapharmacies={len(os.listdir(para_dir))} | "
-        f"json_ld=VALID | rtl_arabic=OK | loi_17_04=COMPLIANT"
+        f"json_ld=VALID | rtl_arabic=OK | trademark_clean=OK | loi_17_04=COMPLIANT"
     )
 
 
