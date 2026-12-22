@@ -13,6 +13,9 @@ interface PharmacyMapProps {
   onSelect: (record: EnrichedPharmacy) => void;
   selectedQuartiers: string[];
   userCoords: UserCoordinates | null;
+  cityCenter?: [number, number];
+  cityName?: string;
+  citySlug?: string;
   isVisible?: boolean;
 }
 
@@ -40,6 +43,9 @@ export function PharmacyMap({
   onSelect,
   selectedQuartiers,
   userCoords,
+  cityCenter = CASABLANCA_DEFAULT_CENTER,
+  cityName = "Casablanca",
+  citySlug = "casablanca",
   isVisible = true,
 }: PharmacyMapProps) {
   const mapElRef = useRef<HTMLDivElement>(null);
@@ -47,6 +53,7 @@ export function PharmacyMap({
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const userLayerRef = useRef<L.LayerGroup | null>(null);
   const markersByIdRef = useRef<Map<string, L.Marker>>(new Map());
+  const prevCitySlugRef = useRef<string>(citySlug);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
 
@@ -55,7 +62,7 @@ export function PharmacyMap({
     if (!mapElRef.current || mapRef.current) return;
 
     const map = L.map(mapElRef.current, {
-      center: CASABLANCA_DEFAULT_CENTER,
+      center: cityCenter,
       zoom: 12,
       zoomControl: false,
     });
@@ -189,6 +196,36 @@ export function PharmacyMap({
     return () => cancelAnimationFrame(raf);
   }, [selected, isVisible]);
 
+  // Fly smoothly to the newly selected Moroccan city when the user switches city
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (prevCitySlugRef.current === citySlug) return;
+    prevCitySlugRef.current = citySlug;
+
+    const raf = requestAnimationFrame(() => {
+      map.invalidateSize({ animate: false });
+      const size = map.getSize();
+      if (!Number.isFinite(size.x) || size.x < 80 || size.y < 80) {
+        map.setView(cityCenter, 12, { animate: false });
+        return;
+      }
+      const coords: [number, number][] = [];
+      for (const r of records) {
+        if (r.lat != null && r.lon != null) coords.push([r.lat, r.lon]);
+      }
+      if (citySlug !== "casablanca" && coords.length >= 2) {
+        map.flyToBounds(L.latLngBounds(coords).pad(0.16), {
+          maxZoom: 13,
+          duration: 0.65,
+        });
+      } else {
+        map.flyTo(cityCenter, 12, { duration: 0.65 });
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [citySlug, cityCenter, records]);
+
   // Fit bounds automatically when user filters by specific quartier(s)
   useEffect(() => {
     const map = mapRef.current;
@@ -268,7 +305,7 @@ export function PharmacyMap({
     if (userCoords) {
       map.flyTo([userCoords.lat, userCoords.lon], 14, { duration: 0.5 });
     } else {
-      map.flyTo(CASABLANCA_DEFAULT_CENTER, 12, { duration: 0.5 });
+      map.flyTo(cityCenter, 12, { duration: 0.5 });
     }
   };
 
@@ -277,7 +314,7 @@ export function PharmacyMap({
       <div
         ref={mapElRef}
         className="h-full w-full"
-        aria-label="Carte interactive des pharmacies de Casablanca"
+        aria-label={`Carte interactive des pharmacies de ${cityName}`}
       />
 
       {/* Translucent Floating Map Legend */}
@@ -316,8 +353,8 @@ export function PharmacyMap({
       <button
         type="button"
         onClick={handleRecenter}
-        title="Recentrer sur Casablanca"
-        aria-label="Recentrer la carte sur Casablanca"
+        title={`Recentrer sur ${cityName}`}
+        aria-label={`Recentrer la carte sur ${cityName}`}
         className="glass-surface pressable absolute right-14 top-2.5 z-[400] flex h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold sm:px-3"
         style={{
           borderColor: "var(--border)",

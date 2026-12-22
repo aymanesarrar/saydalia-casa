@@ -2,15 +2,20 @@ import { useEffect, useRef } from "react";
 import {
   Bookmark,
   LocateFixed,
+  MapPin,
   Moon,
   Search,
   Sun,
   X,
 } from "lucide-react";
+import type { CityOption } from "../types/pharmacy";
 
 interface HeaderProps {
   search: string;
   onSearchChange: (value: string) => void;
+  cities: CityOption[];
+  selectedCity: string;
+  onCityChange: (slug: string) => void;
   gardeDate: string;
   locating: boolean;
   hasLocation: boolean;
@@ -55,6 +60,9 @@ function formatFrenchDate(iso: string): string {
 export function Header({
   search,
   onSearchChange,
+  cities,
+  selectedCity,
+  onCityChange,
   gardeDate,
   locating,
   hasLocation,
@@ -160,49 +168,86 @@ export function Header({
           </div>
         </div>
 
-        {/* Search Input */}
-        <div className="relative order-3 w-full flex-1 md:order-2 md:w-auto md:min-w-[220px] md:max-w-lg">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
-            style={{ color: "var(--ink-muted)" }}
-            aria-hidden="true"
-          />
-          <input
-            ref={inputRef}
-            type="search"
-            value={search}
-            onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Pharmacie, rue, quartier ou tél..."
-            aria-label="Rechercher une pharmacie, rue, quartier ou numéro de téléphone"
-            className="w-full rounded-xl border py-1.5 pl-9 pr-11 text-sm transition-colors sm:py-2 sm:pr-14"
-            style={{
-              background: "var(--surface)",
-              borderColor: "var(--border)",
-              color: "var(--ink)",
-            }}
-          />
-          {search ? (
-            <button
-              type="button"
-              onClick={() => onSearchChange("")}
-              aria-label="Effacer la recherche"
-              className="pressable absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md"
-              style={{ color: "var(--ink-muted)" }}
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          ) : (
-            <kbd
-              className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 py-0.5 text-[0.7rem] font-medium sm:inline"
+        {/* City Switcher + Search Input (zero extra mobile height!) */}
+        <div className="order-3 flex w-full flex-1 items-center gap-2 md:order-2 md:w-auto md:min-w-[280px] md:max-w-xl">
+          <div className="relative shrink-0">
+            <MapPin
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2"
+              style={{ color: "var(--pharmacy)" }}
+              aria-hidden="true"
+            />
+            <select
+              aria-label="Choisir une ville au Maroc"
+              value={selectedCity}
+              onChange={(e) => onCityChange(e.target.value)}
+              className="max-w-[138px] cursor-pointer appearance-none truncate rounded-xl border py-1.5 pl-7 pr-6 text-xs font-bold transition-colors sm:max-w-[175px] sm:py-2 sm:text-sm"
               style={{
-                borderColor: "var(--border)",
-                color: "var(--ink-muted)",
-                background: "var(--surface-subtle)",
+                background: "var(--surface)",
+                borderColor:
+                  selectedCity === "casablanca"
+                    ? "var(--border)"
+                    : "var(--pharmacy-border)",
+                color: "var(--ink)",
               }}
             >
-              /
-            </kbd>
-          )}
+              {cities.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.nameFr} ({c.gardeCount})
+                </option>
+              ))}
+            </select>
+            <span
+              className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[0.65rem]"
+              style={{ color: "var(--ink-muted)" }}
+              aria-hidden="true"
+            >
+              ▾
+            </span>
+          </div>
+
+          <div className="relative flex-1">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
+              style={{ color: "var(--ink-muted)" }}
+              aria-hidden="true"
+            />
+            <input
+              ref={inputRef}
+              type="search"
+              value={search}
+              onChange={(e) => onSearchChange(e.target.value)}
+              placeholder="Pharmacie, rue, quartier ou tél..."
+              aria-label="Rechercher une pharmacie, rue, quartier ou numéro de téléphone"
+              className="w-full rounded-xl border py-1.5 pl-9 pr-9 text-sm transition-colors sm:py-2 sm:pr-12"
+              style={{
+                background: "var(--surface)",
+                borderColor: "var(--border)",
+                color: "var(--ink)",
+              }}
+            />
+            {search ? (
+              <button
+                type="button"
+                onClick={() => onSearchChange("")}
+                aria-label="Effacer la recherche"
+                className="pressable absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <kbd
+                className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border px-1.5 py-0.5 text-[0.7rem] font-medium sm:inline"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--ink-muted)",
+                  background: "var(--surface-subtle)",
+                }}
+              >
+                /
+              </kbd>
+            )}
+          </div>
         </div>
 
         {/* Right Utilities */}

@@ -1165,9 +1165,9 @@ function main() {
           <h1>Pharmacies de garde à ${esc(city.name_fr)} aujourd'hui (${items.length}) — ${esc(dateFr)}</h1>
           <p class="lead">Liste actualisée des ${items.length} pharmacies de garde ouvertes aujourd'hui à ${esc(city.name_fr)} (${count24} en 24h/24, ${countNight} de nuit, ${countDay} de jour) avec téléphone direct, Google Maps, Waze et partage WhatsApp.</p>
           <div class="cta-row">
+            <a class="btn btn-g" href="/?city=${city.slug}">🗺️ Carte interactive ${esc(city.name_fr)}</a>
             <a class="btn btn-p" href="${marocPathFr}">🇲🇦 Toutes les villes du Maroc (${all16Cities.length})</a>
             <a class="btn" href="${cPathAr}">النسخة العربية (${esc(city.name_ar)})</a>
-            <a class="btn" href="/urgences-casablanca/">Urgences 141 / 15 / 19</a>
           </div>
         </div></section>
         <div class="wrap">
@@ -1208,9 +1208,9 @@ function main() {
           <h1>صيدليات الحراسة في ${esc(city.name_ar)} اليوم (${items.length}) — ${esc(dateAr)}</h1>
           <p class="lead">القائمة المحدثة لـ ${items.length} صيدلية حراسة مفتوحة اليوم في مدينة ${esc(city.name_ar)} (${count24} مفتوحة 24/24، ${countNight} ليلية، ${countDay} نهارية) مع أرقام الهاتف والموقع عبر Google Maps و Waze ومشاركة واتساب.</p>
           <div class="cta-row">
+            <a class="btn btn-g" href="/?city=${city.slug}">🗺️ الخريطة التفاعلية لـ ${esc(city.name_ar)}</a>
             <a class="btn btn-p" href="${marocPathAr}">🇲🇦 جميع مدن المغرب (${all16Cities.length})</a>
             <a class="btn" href="${cPathFr}">Version Française (${esc(city.name_fr)})</a>
-            <a class="btn" href="/ar/urgences-casablanca/">أرقام الطوارئ 141</a>
           </div>
         </div></section>
         <div class="wrap">

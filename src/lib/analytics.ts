@@ -105,8 +105,14 @@ export function trackOutboundClick(
 export function buildWhatsAppShareUrl(
   record: Pick<
     PharmacyRecord,
-    "name" | "category" | "garde_shift" | "quartier" | "address" | "phone" | "google_maps_url"
-  >
+    | "name"
+    | "category"
+    | "garde_shift"
+    | "quartier"
+    | "address"
+    | "phone"
+    | "google_maps_url"
+  > & { city?: string }
 ): string {
   const label =
     record.category === "pharmacy_de_garde"
@@ -115,9 +121,15 @@ export function buildWhatsAppShareUrl(
       ? "Parapharmacie"
       : "Pharmacie";
 
+  const city = record.city || "Casablanca";
+  const locPrefix =
+    record.quartier && record.quartier !== city
+      ? `${record.quartier}, ${city}`
+      : city;
+
   const lines = [
     `💊 ${record.name} — ${label}`,
-    `📍 ${record.quartier}: ${record.address}`,
+    `📍 ${locPrefix}: ${record.address}`,
   ];
   if (record.phone) {
     lines.push(`📞 Tél: ${record.phone}`);

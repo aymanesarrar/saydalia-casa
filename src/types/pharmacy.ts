@@ -73,3 +73,42 @@ export interface FilterState {
   favoritesOnly: boolean;
   sort: SortMode;
 }
+
+export interface MoroccoCityGardeRaw {
+  name: string;
+  garde_shift: GardeShift;
+  garde_sources: string;
+  quartier: string;
+  address: string;
+  phone: string;
+  lat: number | null;
+  lon: number | null;
+  google_maps_url: string;
+}
+
+export interface MoroccoCityRaw {
+  slug: string;
+  name_fr: string;
+  name_ar: string;
+  center: [number, number];
+  garde_count: number;
+  gardes: MoroccoCityGardeRaw[];
+}
+
+export interface MoroccoCitiesDataset {
+  generated_at_utc: string;
+  garde_date: string;
+  cities_count: number;
+  total_garde_outside_casablanca: number;
+  cities: MoroccoCityRaw[];
+}
+
+export interface CityOption {
+  slug: string;
+  nameFr: string;
+  nameAr: string;
+  center: [number, number];
+  gardeCount: number;
+  totalCount: number;
+  hasFullDirectory: boolean;
+}

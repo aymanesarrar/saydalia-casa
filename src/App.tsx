@@ -26,7 +26,12 @@ import type {
   SortMode,
 } from "./types/pharmacy";
 
-function readInitialFilters(): FilterState {
+function readInitialCity(): string {
+  const params = new URLSearchParams(window.location.search);
+  return (params.get("city") ?? "casablanca").trim().toLowerCase() || "casablanca";
+}
+
+function readInitialFilters(initialCity: string): FilterState {
   const params = new URLSearchParams(window.location.search);
   const rawCat = params.get("cat");
   const category: CategoryFilter =
@@ -34,7 +39,9 @@ function readInitialFilters(): FilterState {
     rawCat === "parapharmacy" ||
     rawCat === "pharmacy"
       ? rawCat
-      : "all";
+      : initialCity === "casablanca"
+      ? "all"
+      : "pharmacy_de_garde";
   const rawShift = params.get("shift");
   const shift: ShiftFilter =
     rawShift === "24h/24" ||
@@ -63,7 +70,7 @@ function readInitialFilters(): FilterState {
 }
 
 export function App() {
-  const { data, loading, error } = usePharmacies();
+  const { data, cities, recordsByCity, loading, error } = usePharmacies();
   const { favorites, toggleFavorite } = useFavorites();
   const {
     coords: userCoords,
@@ -74,7 +81,10 @@ export function App() {
   } = useGeolocation();
   const { theme, toggleTheme } = useTheme();
 
-  const [filters, setFilters] = useState<FilterState>(readInitialFilters);
+  const [selectedCitySlug, setSelectedCitySlug] = useState<string>(readInitialCity);
+  const [filters, setFilters] = useState<FilterState>(() =>
+    readInitialFilters(readInitialCity())
+  );
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [mobileView, setMobileView] = useState<"list" | "map">("list");
   const [isSplitPane, setIsSplitPane] = useState<boolean>(() =>
@@ -102,9 +112,10 @@ export function App() {
     if (geoError) showToast(geoError);
   }, [geoError, showToast]);
 
-  // Sync shareable filters to URL cleanly without polluting history
+  // Sync shareable city + filters to URL cleanly without polluting history
   useEffect(() => {
     const params = new URLSearchParams();
+    if (selectedCitySlug !== "casablanca") params.set("city", selectedCitySlug);
     if (filters.category !== "all") params.set("cat", filters.category);
     if (filters.shift !== "all") params.set("shift", filters.shift);
     if (filters.quartiers.length > 0)
@@ -114,9 +125,35 @@ export function App() {
     const qs = params.toString();
     const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
     window.history.replaceState(null, "", nextUrl);
-  }, [filters]);
+  }, [filters, selectedCitySlug]);
 
-  const records = data?.records ?? [];
+  const activeCity = useMemo(
+    () => cities.find((c) => c.slug === selectedCitySlug) ?? cities[0],
+    [cities, selectedCitySlug]
+  );
+
+  const records = useMemo(
+    () => recordsByCity[activeCity.slug] ?? data?.records ?? [],
+    [recordsByCity, activeCity.slug, data?.records]
+  );
+
+  const handleCityChange = (nextSlug: string) => {
+    setSelectedCitySlug(nextSlug);
+    setSelectedId(null);
+    const targetCity = cities.find((c) => c.slug === nextSlug);
+    setFilters((f) => ({
+      ...f,
+      search: "",
+      quartiers: [],
+      shift: "all",
+      category: nextSlug === "casablanca" ? "all" : "pharmacy_de_garde",
+    }));
+    if (targetCity) {
+      showToast(
+        `${targetCity.nameFr} · ${targetCity.gardeCount} pharmacies de garde`
+      );
+    }
+  };
 
   const allQuartiers = useMemo(() => {
     const set = new Set<string>();
@@ -181,7 +218,8 @@ export function App() {
 
   const handleCopyAddress = (r: EnrichedPharmacy) => {
     trackOutboundClick("copy_address", r);
-    const text = `${r.name} — ${r.address}, ${r.quartier}, Casablanca${
+    const cityLabel = r.city || activeCity.nameFr;
+    const text = `${r.name} — ${r.address}, ${r.quartier}, ${cityLabel}${
       r.phone ? ` (${r.phone})` : ""
     }`;
     navigator.clipboard
@@ -204,7 +242,7 @@ export function App() {
         ? `_${filters.quartiers[0].toLowerCase().replace(/\s+/g, "-")}`
         : "";
     a.href = url;
-    a.download = `pharmacie24_${filters.category}${qSlug}.csv`;
+    a.download = `pharmacie24_${activeCity.slug}_${filters.category}${qSlug}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     showToast(`${filtered.length} entrées exportées en CSV`);
@@ -236,6 +274,9 @@ export function App() {
       <Header
         search={filters.search}
         onSearchChange={(search) => setFilters((f) => ({ ...f, search }))}
+        cities={cities}
+        selectedCity={activeCity.slug}
+        onCityChange={handleCityChange}
         gardeDate={data?.metadata.garde_date ?? ""}
         locating={locating}
         hasLocation={Boolean(userCoords)}
@@ -261,12 +302,14 @@ export function App() {
         shiftCounts={shiftCounts}
       />
 
-      <QuartierFilter
-        selected={filters.quartiers}
-        onChange={(quartiers) => setFilters((f) => ({ ...f, quartiers }))}
-        counts={quartierCounts}
-        allQuartiers={allQuartiers}
-      />
+      {allQuartiers.length > 1 && (
+        <QuartierFilter
+          selected={filters.quartiers}
+          onChange={(quartiers) => setFilters((f) => ({ ...f, quartiers }))}
+          counts={quartierCounts}
+          allQuartiers={allQuartiers}
+        />
+      )}
 
       {/* Main Split-Pane Workspace */}
       <main className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -338,6 +381,8 @@ export function App() {
                 onExportCsv={handleExportCsv}
                 onResetFilters={handleResetFilters}
                 hasActiveFilters={hasActiveFilters}
+                cityName={activeCity.nameFr}
+                citySlug={activeCity.slug}
               />
             </div>
 
@@ -353,6 +398,9 @@ export function App() {
                 onSelect={(r) => setSelectedId(r.id)}
                 selectedQuartiers={filters.quartiers}
                 userCoords={userCoords}
+                cityCenter={activeCity.center}
+                cityName={activeCity.nameFr}
+                citySlug={activeCity.slug}
                 isVisible={mobileView === "map" || isSplitPane}
               />
 

@@ -4,6 +4,7 @@ import {
   getOutboundMetrics,
   trackOutboundClick,
 } from "./analytics";
+import { normalizeCityGardes } from "../hooks/usePharmacies";
 
 const memoryStorage = new Map<string, string>();
 
@@ -74,5 +75,40 @@ describe("analytics & WhatsApp share helpers", () => {
     expect(decoded).toContain("05 22 36 10 20");
     expect(decoded).toContain("google.com/maps");
     expect(decoded).toContain("Pharmacie24.ma");
+  });
+
+  it("normalizes national city garde records with city name & GPS flags", () => {
+    const records = normalizeCityGardes(
+      {
+        slug: "rabat",
+        name_fr: "Rabat",
+        name_ar: "الرباط",
+        center: [34.0209, -6.8416],
+        garde_count: 1,
+        gardes: [
+          {
+            name: "Pharmacie Agdal",
+            garde_shift: "24h/24",
+            garde_sources: "Pharmap",
+            quartier: "Agdal",
+            address: "Av Fal Ould Oumeir, Rabat",
+            phone: "05 37 68 10 10",
+            lat: 34.001,
+            lon: -6.848,
+            google_maps_url: "https://www.google.com/maps/search/?api=1&query=34.001,-6.848",
+          },
+        ],
+      },
+      "2026-12-22"
+    );
+
+    expect(records).toHaveLength(1);
+    expect(records[0].id).toBe("RABAT-001");
+    expect(records[0].city).toBe("Rabat");
+    expect(records[0].category).toBe("pharmacy_de_garde");
+    expect(records[0].has_exact_gps).toBe(true);
+
+    const shareUrl = buildWhatsAppShareUrl(records[0]);
+    expect(decodeURIComponent(shareUrl)).toContain("Agdal, Rabat");
   });
 });

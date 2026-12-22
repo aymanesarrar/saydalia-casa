@@ -26,6 +26,8 @@ interface PharmacyListProps {
   onExportCsv: () => void;
   onResetFilters: () => void;
   hasActiveFilters: boolean;
+  cityName?: string;
+  citySlug?: string;
 }
 
 const PAGE_STEP = 50;
@@ -44,6 +46,8 @@ export function PharmacyList({
   onExportCsv,
   onResetFilters,
   hasActiveFilters,
+  cityName = "Casablanca",
+  citySlug = "casablanca",
 }: PharmacyListProps) {
   const [visibleCount, setVisibleCount] = useState(PAGE_STEP);
 
@@ -57,7 +61,7 @@ export function PharmacyList({
 
   return (
     <section
-      aria-label="Liste des pharmacies de Casablanca"
+      aria-label={`Liste des pharmacies de ${cityName}`}
       className="flex h-full flex-col"
       style={{ background: "var(--surface)" }}
     >
@@ -291,8 +295,8 @@ export function PharmacyList({
                           {r.quartier}
                         </strong>
                         {r.address &&
-                          r.address !== `Quartier ${r.quartier}, Casablanca` &&
-                          r.address !== "Casablanca" && (
+                          r.address !== `Quartier ${r.quartier}, ${cityName}` &&
+                          r.address !== cityName && (
                             <span> — {r.address}</span>
                           )}
                       </span>
@@ -385,10 +389,10 @@ export function PharmacyList({
             <a href="/pharmacies-de-garde/maroc/" className="font-semibold hover:underline" style={{ color: "var(--pharmacy)" }}>
               Maroc (16 villes)
             </a>
-            <a href="/pharmacies-de-garde/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
-              Garde Casa
+            <a href={`/pharmacies-de-garde/${citySlug}/`} className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+              Garde {cityName}
             </a>
-            <a href="/ar/pharmacies-de-garde/maroc/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
+            <a href={`/ar/pharmacies-de-garde/${citySlug}/`} className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
               العربية
             </a>
             <a href="/parapharmacies/casablanca/" className="hover:underline" style={{ color: "var(--ink-secondary)" }}>
