@@ -1,30 +1,30 @@
 {
-  "generated_at_utc": "2026-12-22T00:38:11.713048+00:00",
+  "generated_at_utc": "2026-12-22T14:54:19.631838+00:00",
   "garde_date": "2026-12-22",
   "city": "Casablanca, Morocco",
-  "total_records": 1703,
+  "total_records": 1709,
   "by_category": {
-    "pharmacy_de_garde": 94,
+    "pharmacy_de_garde": 75,
     "parapharmacy": 145,
-    "pharmacy": 1464
+    "pharmacy": 1489
   },
   "garde_shifts_today": {
-    "24h/24": 38,
-    "Nuit": 22,
-    "Jour (9h-23h)": 33,
+    "24h/24": 51,
+    "Nuit": 6,
+    "Jour (9h-23h)": 17,
     "Garde": 1
   },
   "with_exact_gps": {
-    "total": 526,
+    "total": 532,
     "by_category": {
-      "pharmacy_de_garde": 94,
+      "pharmacy_de_garde": 75,
       "parapharmacy": 24,
-      "pharmacy": 408
+      "pharmacy": 433
     }
   },
-  "with_phone": 1309,
-  "with_street_or_quartier_address": 1694,
-  "with_google_maps_url": 1703,
+  "with_phone": 1311,
+  "with_street_or_quartier_address": 1700,
+  "with_google_maps_url": 1709,
   "top_20_quartiers": [
     {
       "quartier": "Casablanca",
@@ -36,23 +36,23 @@
     },
     {
       "quartier": "Aïn Chock",
-      "count": 114
+      "count": 115
     },
     {
       "quartier": "Sidi Moumen",
-      "count": 96
+      "count": 97
     },
     {
       "quartier": "Hay Mohammadi",
-      "count": 87
+      "count": 88
+    },
+    {
+      "quartier": "Oulfa",
+      "count": 83
     },
     {
       "quartier": "Sidi Othmane",
       "count": 82
-    },
-    {
-      "quartier": "Oulfa",
-      "count": 81
     },
     {
       "quartier": "Sidi Maârouf",
@@ -72,7 +72,7 @@
     },
     {
       "quartier": "Aïn Sebaâ",
-      "count": 61
+      "count": 62
     },
     {
       "quartier": "Maârif",
@@ -88,7 +88,7 @@
     },
     {
       "quartier": "Mers Sultan",
-      "count": 34
+      "count": 33
     },
     {
       "quartier": "Cité Djemaa / Jamila",
