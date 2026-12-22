@@ -1,0 +1,310 @@
+{
+  "generated_at_utc": "2026-12-22T19:12:54.657134+00:00",
+  "cities_count": 9,
+  "total_parapharmacies_outside_casablanca": 13,
+  "cities": [
+    {
+      "slug": "rabat",
+      "name_fr": "Rabat",
+      "name_ar": "الرباط",
+      "center": [
+        34.0209,
+        -6.8416
+      ],
+      "count": 3,
+      "parapharmacies": [
+        {
+          "name": "Parapharmacie Didoucha - Rabat",
+          "quartier": "Rabat",
+          "address": "11, angle rue oslo et avenue abdelkrim al khattabi. océan, rabat 10040",
+          "phone": "06 10 37 26 23",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+Didoucha+-+Rabat%2C+11%2C+angle+rue+oslo+et+avenue+abdelkrim+al+khattabi.+oc%C3%A9an%2C+rabat+10040%2C+Rabat%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-RABAT-001",
+          "city_slug": "rabat",
+          "city_fr": "Rabat",
+          "city_ar": "الرباط"
+        },
+        {
+          "name": "Parapharmacie la Jeunesse",
+          "quartier": "Rabat",
+          "address": "Parapharmacie la jeunesse",
+          "phone": "05 37 77 99 94",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+la+Jeunesse%2C+Parapharmacie+la+jeunesse%2C+Rabat%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-RABAT-002",
+          "city_slug": "rabat",
+          "city_fr": "Rabat",
+          "city_ar": "الرباط"
+        },
+        {
+          "name": "Didoucha Parapharmacie",
+          "quartier": "Rabat",
+          "address": "Rabat",
+          "phone": "",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Didoucha+Parapharmacie%2C+Rabat%2C+Rabat%2C+Morocco",
+          "sources": "marocannuaire_parapharmacie",
+          "id": "PARA-RABAT-003",
+          "city_slug": "rabat",
+          "city_fr": "Rabat",
+          "city_ar": "الرباط"
+        }
+      ]
+    },
+    {
+      "slug": "tanger",
+      "name_fr": "Tanger",
+      "name_ar": "طنجة",
+      "center": [
+        35.7595,
+        -5.834
+      ],
+      "count": 1,
+      "parapharmacies": [
+        {
+          "name": "Parapharmacie en ligne à Tanger",
+          "quartier": "Tanger",
+          "address": "Lot 4tanger 90000",
+          "phone": "06 43 75 74 34",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+en+ligne+%C3%A0+Tanger%2C+Lot+4tanger+90000%2C+Tanger%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-TANGER-001",
+          "city_slug": "tanger",
+          "city_fr": "Tanger",
+          "city_ar": "طنجة"
+        }
+      ]
+    },
+    {
+      "slug": "agadir",
+      "name_fr": "Agadir",
+      "name_ar": "أكادير",
+      "center": [
+        30.4278,
+        -9.5981
+      ],
+      "count": 2,
+      "parapharmacies": [
+        {
+          "name": "Para Sante verte",
+          "quartier": "Agadir",
+          "address": "Cc77+prh, av. el mouqwama, agadir 80000",
+          "phone": "05 28 84 66 84",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Para+Sante+verte%2C+Cc77%2Bprh%2C+av.+el+mouqwama%2C+agadir+80000%2C+Agadir%2C+Morocco",
+          "sources": "ag_sante_beaute",
+          "id": "PARA-AGADIR-001",
+          "city_slug": "agadir",
+          "city_fr": "Agadir",
+          "city_ar": "أكادير"
+        },
+        {
+          "name": "Paranow",
+          "quartier": "Agadir",
+          "address": "N3/196, cité sidi mohamed, bloc 07",
+          "phone": "06 75 31 63 30",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Paranow%2C+N3%2F196%2C+cit%C3%A9+sidi+mohamed%2C+bloc+07%2C+Agadir%2C+Morocco",
+          "sources": "ag_sante_beaute",
+          "id": "PARA-AGADIR-002",
+          "city_slug": "agadir",
+          "city_fr": "Agadir",
+          "city_ar": "أكادير"
+        }
+      ]
+    },
+    {
+      "slug": "sale",
+      "name_fr": "Salé",
+      "name_ar": "سلا",
+      "center": [
+        34.0531,
+        -6.7985
+      ],
+      "count": 2,
+      "parapharmacies": [
+        {
+          "name": "Parapharmacie Maroc Lifecare",
+          "quartier": "Salé",
+          "address": "Lot yousra et zarka villa i 15 route kenitra, salé",
+          "phone": "06 08 40 50 16",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+Maroc+Lifecare%2C+Lot+yousra+et+zarka+villa+i+15+route+kenitra%2C+sal%C3%A9%2C+Sal%C3%A9%2C+Morocco",
+          "sources": "ag_sante_beaute",
+          "id": "PARA-SALE-001",
+          "city_slug": "sale",
+          "city_fr": "Salé",
+          "city_ar": "سلا"
+        },
+        {
+          "name": "Pharmacie et Parapharmacie La Marina",
+          "quartier": "Salé",
+          "address": "La marina, résidence bad al bahr immeuble 3, commerce 4",
+          "phone": "05 37 56 53 08",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+et+Parapharmacie+La+Marina%2C+La+marina%2C+r%C3%A9sidence+bad+al+bahr+immeuble+3%2C+commerce+4%2C+Sal%C3%A9%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-SALE-002",
+          "city_slug": "sale",
+          "city_fr": "Salé",
+          "city_ar": "سلا"
+        }
+      ]
+    },
+    {
+      "slug": "kenitra",
+      "name_fr": "Kénitra",
+      "name_ar": "القنيطرة",
+      "center": [
+        34.261,
+        -6.5802
+      ],
+      "count": 1,
+      "parapharmacies": [
+        {
+          "name": "MEDICADIS - Matériel Médical et Parapharmaceutique",
+          "quartier": "Kénitra",
+          "address": "15, angle rue hommane el fetouaki et rue chellah. magasin 3.",
+          "phone": "06 63 82 80 18",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=MEDICADIS+-+Mat%C3%A9riel+M%C3%A9dical+et+Parapharmaceutique%2C+15%2C+angle+rue+hommane+el+fetouaki+et+rue+chellah.+magasin+3.%2C+K%C3%A9nitra%2C+Morocco",
+          "sources": "ag_sante_beaute",
+          "id": "PARA-KENITRA-001",
+          "city_slug": "kenitra",
+          "city_fr": "Kénitra",
+          "city_ar": "القنيطرة"
+        }
+      ]
+    },
+    {
+      "slug": "mohammedia",
+      "name_fr": "Mohammedia",
+      "name_ar": "المحمدية",
+      "center": [
+        33.6866,
+        -7.383
+      ],
+      "count": 1,
+      "parapharmacies": [
+        {
+          "name": "PARAPHARMACIE LARA",
+          "quartier": "Mohammedia",
+          "address": "Mohammedia",
+          "phone": "06 12 05 54 75",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=PARAPHARMACIE+LARA%2C+Mohammedia%2C+Mohammedia%2C+Morocco",
+          "sources": "marocannuaire_parapharmacie",
+          "id": "PARA-MOHAMMEDIA-001",
+          "city_slug": "mohammedia",
+          "city_fr": "Mohammedia",
+          "city_ar": "المحمدية"
+        }
+      ]
+    },
+    {
+      "slug": "el-jadida",
+      "name_fr": "El Jadida",
+      "name_ar": "الجديدة",
+      "center": [
+        33.2316,
+        -8.5007
+      ],
+      "count": 1,
+      "parapharmacies": [
+        {
+          "name": "PARAPHARMACIE À EL JADIDA - PHARMA-7",
+          "quartier": "El Jadida",
+          "address": "Rue malak al-cheikh, près du laboratoire pasteur",
+          "phone": "05 23 37 74 60",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=PARAPHARMACIE+%C3%80+EL+JADIDA+-+PHARMA-7%2C+Rue+malak+al-cheikh%2C+pr%C3%A8s+du+laboratoire+pasteur%2C+El+Jadida%2C+Morocco",
+          "sources": "ag_sante_beaute",
+          "id": "PARA-EL-JADIDA-001",
+          "city_slug": "el-jadida",
+          "city_fr": "El Jadida",
+          "city_ar": "الجديدة"
+        }
+      ]
+    },
+    {
+      "slug": "beni-mellal",
+      "name_fr": "Beni Mellal",
+      "name_ar": "بني ملال",
+      "center": [
+        32.3373,
+        -6.3498
+      ],
+      "count": 1,
+      "parapharmacies": [
+        {
+          "name": "Pharmacie et Parapharmacie Riad Mghila",
+          "quartier": "Beni Mellal",
+          "address": "Magasin n° 2, lotissement riad béni mellal, phase 3, tranche 4, n° 205",
+          "phone": "06 22 30 37 54",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+et+Parapharmacie+Riad+Mghila%2C+Magasin+n%C2%B0+2%2C+lotissement+riad+b%C3%A9ni+mellal%2C+phase+3%2C+tranche+4%2C+n%C2%B0+205%2C+Beni+Mellal%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-BENI-MELLAL-001",
+          "city_slug": "beni-mellal",
+          "city_fr": "Beni Mellal",
+          "city_ar": "بني ملال"
+        }
+      ]
+    },
+    {
+      "slug": "safi",
+      "name_fr": "Safi",
+      "name_ar": "آسفي",
+      "center": [
+        32.2994,
+        -9.2372
+      ],
+      "count": 1,
+      "parapharmacies": [
+        {
+          "name": "Parapharmacie Salah Eddine",
+          "quartier": "Safi",
+          "address": "Parapharmacie salah eddine",
+          "phone": "06 66 94 50 54",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+Salah+Eddine%2C+Parapharmacie+salah+eddine%2C+Safi%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-SAFI-001",
+          "city_slug": "safi",
+          "city_fr": "Safi",
+          "city_ar": "آسفي"
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,8 @@ const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, "dist");
 const DATA_PATH = path.join(ROOT, "public", "data", "casablanca_pharmacies.json");
 const MOROCCO_PATH = path.join(ROOT, "public", "data", "morocco_cities_garde.json");
+const NATIONAL_QUARTIERS_PATH = path.join(ROOT, "public", "data", "morocco_national_quartiers.json");
+const NATIONAL_PARAS_PATH = path.join(ROOT, "public", "data", "morocco_parapharmacies.json");
 const SITE_URL = (process.env.SITE_URL || "https://pharmacie24.ma").replace(/\/+$/, "");
 const BRAND_FR = process.env.BRAND_NAME_FR || "Pharmacie24.ma";
 const BRAND_AR = process.env.BRAND_NAME_AR || "صيدلية 24 المغرب";
@@ -108,6 +110,15 @@ function slugify(input) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+}
+
+function normMatch(input) {
+  return String(input || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 }
 
 function esc(str) {
@@ -277,9 +288,9 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
         <a href="/">${isAr ? "الخريطة التفاعلية" : "Carte interactive"}</a>
         <a href="${isAr ? "/ar/pharmacies-de-garde/maroc/" : "/pharmacies-de-garde/maroc/"}">${isAr ? "مدن المغرب (16)" : "Maroc (16 villes)"}</a>
         <a href="${isAr ? "/ar/pharmacies-de-garde/casablanca/" : "/pharmacies-de-garde/casablanca/"}">${isAr ? "حراسة الدار البيضاء" : "Garde Casablanca"}</a>
-        <a href="${isAr ? "/ar/parapharmacies/casablanca/" : "/parapharmacies/casablanca/"}">${isAr ? "البارافارماسي" : "Parapharmacies"}</a>
+        <a href="${isAr ? "/ar/parapharmacies/maroc/" : "/parapharmacies/maroc/"}">${isAr ? "البارافارماسي" : "Parapharmacies"}</a>
         <a href="${isAr ? "/ar/urgences-casablanca/" : "/urgences-casablanca/"}">${isAr ? "أرقام الطوارئ" : "Urgences"}</a>
-        <a href="/partenaires-parapharmacie/">${isAr ? "شركاء البارافارماسي" : "Espace Parapharmacies"}</a>
+        <a href="${isAr ? "/ar/partenaires-parapharmacie/" : "/partenaires-parapharmacie/"}">${isAr ? "شركاء البارافارماسي" : "Espace Parapharmacies"}</a>
         ${switchLink}
       </nav>
     </div>
@@ -289,8 +300,8 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
     <div class="wrap">
       <p><strong>${esc(isAr ? BRAND_AR : BRAND_FR)}</strong> — ${
         isAr
-          ? `دليل عمومي مجاني لصيدليات الحراسة والبارافارماسي في الدار البيضاء. آخر تحديث: <span class="num">${esc(gardeDate)}</span>. هذا الموقع خدمة معلوماتية محايدة لا يبيع الأدوية ولا يقدم استشارات طبية (مطابق للقانون المغربي 17-04).`
-          : `Service public d'information sur les pharmacies de garde et parapharmacies à Casablanca. Dernière mise à jour : <span class="num">${esc(gardeDate)}</span>. Ce site ne vend aucun médicament et respecte la Loi marocaine 17-04.`
+          ? `دليل عمومي مجاني لصيدليات الحراسة والبارافارماسي في المغرب. آخر تحديث: <span class="num">${esc(gardeDate)}</span>. هذا الموقع خدمة معلوماتية محايدة لا يبيع الأدوية ولا يقدم استشارات طبية (مطابق للقانون المغربي 17-04).`
+          : `Service public d'information sur les pharmacies de garde et parapharmacies au Maroc. Dernière mise à jour : <span class="num">${esc(gardeDate)}</span>. Ce site ne vend aucun médicament et respecte la Loi marocaine 17-04.`
       }</p>
       <nav class="chips" aria-label="${isAr ? "روابط سريعة" : "Liens rapides"}">
         <a class="chip" href="/pharmacies-de-garde/maroc/">Maroc (16 villes)</a>
@@ -299,10 +310,13 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
         <a class="chip" href="/pharmacies-de-garde/casablanca/24h-24/">24h/24</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/nuit/">Garde de nuit</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/jour/">Garde de jour</a>
+        <a class="chip" href="/parapharmacies/maroc/">Parapharmacies Maroc</a>
+        <a class="chip" href="/ar/parapharmacies/maroc/">بارافارماسي المغرب</a>
         <a class="chip" href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a>
         <a class="chip" href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a>
         <a class="chip" href="/urgences-casablanca/">Urgences 141 / 15 / 19</a>
         <a class="chip" href="/partenaires-parapharmacie/">Partenaires Parapharmacies</a>
+        <a class="chip" href="/ar/partenaires-parapharmacie/">شركاء البارافارماسي</a>
       </nav>
     </div>
   </footer>
@@ -310,7 +324,7 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
 </html>`;
 }
 
-function renderCard(r, profileUrl, isAr, extraDistKm = null) {
+function renderCard(r, profileUrl, isAr, extraDistKm = null, cityFr = "Casablanca", cityAr = "الدار البيضاء") {
   const cls = r.category === "pharmacy_de_garde" ? "garde" : r.category === "parapharmacy" ? "para" : "pharma";
   const badge =
     r.category === "pharmacy_de_garde"
@@ -322,7 +336,9 @@ function renderCard(r, profileUrl, isAr, extraDistKm = null) {
     ? ` <span class="tag t-s"><span class="num">${extraDistKm < 1 ? `${Math.round(extraDistKm * 1000)} m` : `${extraDistKm.toFixed(1)} km`}</span></span>`
     : "";
   const telClean = r.phone ? r.phone.replace(/\s+/g, "") : "";
-  const qLabel = isAr ? (QUARTIER_AR[r.quartier] || r.quartier) : r.quartier;
+  const qLabel = isAr
+    ? (r.quartier === cityFr ? cityAr : (QUARTIER_AR[r.quartier] || r.quartier))
+    : r.quartier;
 
   return `<article class="card ${cls}">
     <div>${badge} <span class="tag t-s">${esc(qLabel)}</span>${distTag}</div>
@@ -332,8 +348,8 @@ function renderCard(r, profileUrl, isAr, extraDistKm = null) {
     <div class="acts">
       ${telClean ? `<a class="call" href="tel:${esc(telClean)}">📞 <span class="num">${esc(r.phone)}</span></a>` : ""}
       <a href="${esc(r.google_maps_url)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
-      <a href="${esc(wazeUrl(r))}" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
-      <a href="${esc(whatsappShareUrl(r, "Casablanca"))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+      <a href="${esc(wazeUrl(r, cityFr))}" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
+      <a href="${esc(whatsappShareUrl(r, cityFr))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
     </div>
   </article>`;
 }
@@ -355,7 +371,24 @@ function renderCityGardeCard(r, cityFr, cityAr, isAr) {
   </article>`;
 }
 
-function buildEstablishmentSchema(r, canonicalUrl) {
+function renderNationalPharmacyCard(r, cityFr, qName, isAr) {
+  const telClean = r.phone ? r.phone.replace(/\s+/g, "") : "";
+  const badge = `<span class="tag t-e">${isAr ? "صيدلية" : "Pharmacie"}</span>`;
+  const locTag = `<span class="tag t-s">${esc(qName)}</span>`;
+  return `<article class="card pharma">
+    <div>${badge} ${locTag}</div>
+    <h3>${esc(r.name)}</h3>
+    <p class="addr">${esc(r.address || `${qName}, ${cityFr}`)}</p>
+    <div class="acts">
+      ${telClean ? `<a class="call" href="tel:${esc(telClean)}">📞 <span class="num">${esc(r.phone)}</span></a>` : ""}
+      <a href="${esc(r.google_maps_url)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+      <a href="${esc(wazeUrl(r, cityFr))}" target="_blank" rel="noopener noreferrer">🧭 Waze</a>
+      <a href="${esc(whatsappShareUrl({ ...r, category: "pharmacy" }, cityFr))}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+    </div>
+  </article>`;
+}
+
+function buildEstablishmentSchema(r, canonicalUrl, cityFr = "Casablanca") {
   const schema = {
     "@context": "https://schema.org",
     "@type": r.category === "parapharmacy" ? "HealthAndBeautyBusiness" : "Pharmacy",
@@ -364,7 +397,7 @@ function buildEstablishmentSchema(r, canonicalUrl) {
     address: {
       "@type": "PostalAddress",
       streetAddress: r.address,
-      addressLocality: r.quartier !== "Casablanca" ? `${r.quartier}, Casablanca` : "Casablanca",
+      addressLocality: r.quartier && r.quartier !== cityFr ? `${r.quartier}, ${cityFr}` : cityFr,
       addressCountry: "MA",
     },
   };
@@ -424,6 +457,56 @@ function main() {
     ? JSON.parse(fs.readFileSync(MOROCCO_PATH, "utf-8"))
     : { cities: [] };
   const nationalCities = Array.isArray(nationalPayload.cities) ? nationalPayload.cities : [];
+  const nationalGardesByCitySlug = new Map(nationalCities.map((c) => [c.slug, c]));
+
+  const nationalQuartiersPayload = fs.existsSync(NATIONAL_QUARTIERS_PATH)
+    ? JSON.parse(fs.readFileSync(NATIONAL_QUARTIERS_PATH, "utf-8"))
+    : { cities: [] };
+  const nationalQuartiersCities = Array.isArray(nationalQuartiersPayload.cities)
+    ? nationalQuartiersPayload.cities
+    : [];
+  const nationalQuartiersByCitySlug = new Map(
+    nationalQuartiersCities.map((c) => [c.slug, c])
+  );
+  const totalNationalQuartiers = nationalQuartiersCities.reduce(
+    (acc, c) => acc + (c.quartiers?.length || 0),
+    0
+  );
+
+  const nationalParasPayload = fs.existsSync(NATIONAL_PARAS_PATH)
+    ? JSON.parse(fs.readFileSync(NATIONAL_PARAS_PATH, "utf-8"))
+    : { cities: [] };
+  const nationalParaCities = Array.isArray(nationalParasPayload.cities)
+    ? nationalParasPayload.cities
+    : [];
+  const nationalParasByCitySlug = new Map(
+    nationalParaCities.map((c) => [c.slug, c])
+  );
+  const totalNationalParas = nationalParaCities.reduce(
+    (acc, c) => acc + (c.parapharmacies?.length || 0),
+    0
+  );
+  const totalAllParas = paras.length + totalNationalParas;
+  const totalAllParaCities = 1 + nationalParaCities.length;
+  const totalAllQuartiers = namedQuartiers.length + totalNationalQuartiers;
+
+  // Allocate collision-free slugs for national parapharmacies
+  const nationalParaProfilePathById = new Map();
+  for (const city of nationalParaCities) {
+    for (const p of city.parapharmacies || []) {
+      const prefix = "/parapharmacie/";
+      const base =
+        slugify(`${p.name}-${city.slug}`) || slugify(p.id) || "parapharmacie";
+      let slug = base;
+      let n = 2;
+      while (usedSlugs.has(`${prefix}${slug}`)) {
+        slug = `${base}-${n++}`;
+      }
+      usedSlugs.add(`${prefix}${slug}`);
+      nationalParaProfilePathById.set(p.id, `${prefix}${slug}/`);
+    }
+  }
+
   const all16Cities = [
     { slug: "casablanca", name_fr: "Casablanca", name_ar: "الدار البيضاء", garde_count: gardes.length },
     ...nationalCities.map((c) => ({
@@ -434,6 +517,21 @@ function main() {
     })),
   ];
   const totalNationalGarde = all16Cities.reduce((acc, c) => acc + c.garde_count, 0);
+
+  function findQuartierGardes(cityGardes, qObj, cityObj) {
+    const qNorm = normMatch(qObj.name_fr);
+    const cityNorm = normMatch(cityObj.name_fr);
+    return cityGardes.filter((g) => {
+      const gqNorm = normMatch(g.quartier);
+      const gaNorm = normMatch(g.address);
+      const qMatch =
+        gqNorm &&
+        gqNorm !== cityNorm &&
+        (gqNorm === qNorm || gqNorm.includes(qNorm) || qNorm.includes(gqNorm));
+      const aMatch = qNorm.length >= 4 && gaNorm.includes(qNorm);
+      return qMatch || aMatch;
+    });
+  }
 
   // Helper: nearest open garde pharmacies for zero dead-ends
   function nearestGardes(lat, lon, limit = 3, excludeId = null) {
@@ -589,6 +687,7 @@ function main() {
       <p class="lead">Annuaire complet des ${paras.length} parapharmacies à Casablanca (Bourgogne, Maârif, Gauthier, Sidi Maârouf, Aïn Chock...) : dermo-cosmétique, soins bébé, solaires et bien-être avec adresses et itinéraires.</p>
       <div class="cta-row">
         <a class="btn btn-p" href="/?cat=parapharmacy">🗺️ Voir sur la carte interactive</a>
+        <a class="btn" href="/parapharmacies/maroc/">🇲🇦 Parapharmacies au Maroc (${totalAllParas})</a>
         <a class="btn" href="/partenaires-parapharmacie/">Vous gérez une parapharmacie ?</a>
       </div>
     </div></section>
@@ -625,7 +724,8 @@ function main() {
       <p class="lead">تصفح ${paras.length} بارافارماسي في أحياء الدار البيضاء (بورغون، المعاريف، غوتييه، سيدي معروف، عين الشق...) لمنتجات العناية بالبشرة والأطفال مع العناوين والخرائط.</p>
       <div class="cta-row">
         <a class="btn btn-p" href="/?cat=parapharmacy">🗺️ عرض على الخريطة التفاعلية</a>
-        <a class="btn" href="/partenaires-parapharmacie/">هل تمتلك بارافارماسي؟ أضف متجرك</a>
+        <a class="btn" href="/ar/parapharmacies/maroc/">🇲🇦 البارافارماسي في المغرب (${totalAllParas})</a>
+        <a class="btn" href="/ar/partenaires-parapharmacie/">هل تمتلك بارافارماسي؟ أضف متجرك</a>
       </div>
     </div></section>
     <div class="wrap">
@@ -922,20 +1022,48 @@ function main() {
   );
   sitemapHubs.push(`${SITE_URL}/ar/urgences-casablanca/`);
 
-  // Compliant Parapharmacie Partner Page (Strict Loi 17-04 separation!)
-  const partnerHtml = `<main>
+  // Compliant Bilingual Parapharmacie Partner Funnel (Strict Loi 17-04 separation!)
+  const partnerMailto = "mailto:aymensarrar1@gmail.com?subject=Partenariat%20Parapharmacie%20Pharmacie24.ma";
+  const partnerHtmlFr = `<main>
     <section class="hero"><div class="wrap">
       <div class="crumb"><a href="/">Accueil</a> / <span>Espace Partenaires Parapharmacies</span></div>
-      <h1>Visibilité locale pour les Parapharmacies à Casablanca</h1>
-      <p class="lead">Recevez des clients de votre quartier qui recherchent des produits dermo-cosmétiques, solaires, soins bébé et bien-être à Casablanca.</p>
-      <div class="cta-row"><a class="btn btn-p" href="/parapharmacies/casablanca/">Voir l'annuaire des ${paras.length} parapharmacies</a></div>
+      <h1>Visibilité locale pour les Parapharmacies au Maroc (${totalAllParas} enseignes · ${all16Cities.length} villes)</h1>
+      <p class="lead">Connectez votre parapharmacie aux habitants de ${all16Cities.length} villes et ${totalAllQuartiers} quartiers (FR + AR) qui recherchent des produits dermo-cosmétiques, solaires, soins bébé et bien-être (hors médicaments).</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="${partnerMailto}">✉️ Demander un partenariat (Contact direct)</a>
+        <a class="btn" href="/parapharmacies/maroc/">Annuaire Maroc (${totalAllParas} parapharmacies)</a>
+        <a class="btn" href="/ar/partenaires-parapharmacie/">النسخة العربية</a>
+      </div>
     </div></section>
     <div class="wrap">
       <div class="notice"><strong>Conformité Loi marocaine n° 17-04 :</strong> Cet espace est réservé <strong>exclusivement aux parapharmacies, enseignes de dermo-cosmétique et bien-être (produits hors médicaments)</strong>. Aucune vente de médicaments sur ordonnance ni aucune mise en avant commerciale rémunérée n'est proposée aux pharmacies d'officine.</div>
+      <h2>Portée nationale vérifiée sur Pharmacie24.ma</h2>
+      <div class="chips">
+        <span class="chip">${all16Cities.length} grandes villes couvertes</span>
+        <span class="chip">${totalAllQuartiers} pages quartiers FR + AR</span>
+        <span class="chip">${totalAllParas} parapharmacies indexées</span>
+        <span class="chip">Bilingue Français &amp; العربية RTL</span>
+      </div>
+      <h2>3 Formules transparentes (DH/mois, sans engagement)</h2>
       <div class="grid">
-        <article class="card para"><h3>1. Fiche Vérifiée &amp; WhatsApp Direct</h3><p class="addr">Ajoutez vos horaires exacts, votre numéro WhatsApp de commande et votre lien de livraison directement sur la page de votre quartier (Maârif, Bourgogne, Gauthier, Sidi Maârouf, Aïn Chock...).</p></article>
-        <article class="card para"><h3>2. Mise en avant Quartier</h3><p class="addr">Position privilégiée dans la catégorie Parapharmacie de votre secteur avec statistiques transparentes des clics générés (itinéraire, appel, WhatsApp).</p></article>
-        <article class="card pharma"><h3>3. API &amp; Données B2B</h3><p class="addr">Applications de livraison, assurances ou portails santé au Maroc : accédez à un flux JSON structuré et vérifié quotidiennement.</p></article>
+        <article class="card para">
+          <div><span class="tag t-p">Starter</span></div>
+          <h3>Fiche Vérifiée — 290 DH/mois</h3>
+          <p class="addr">Horaires exacts, bouton WhatsApp de commande directe, lien de livraison et badge vérifié sur votre fiche établissement et la page de votre quartier.</p>
+          <div class="acts"><a class="call" href="${partnerMailto}">✉️ Choisir 290 DH/mois</a></div>
+        </article>
+        <article class="card para">
+          <div><span class="tag t-p">Populaire</span></div>
+          <h3>Pack Quartier Pro — 490 DH/mois</h3>
+          <p class="addr">Mise en avant prioritaire dans l'annuaire Parapharmacies de votre ville et quartier (${totalAllQuartiers} quartiers FR+AR) + rapport mensuel des clics (appel, GPS, WhatsApp).</p>
+          <div class="acts"><a class="call" href="${partnerMailto}">✉️ Choisir 490 DH/mois</a></div>
+        </article>
+        <article class="card pharma">
+          <div><span class="tag t-e">Multi-points &amp; B2B</span></div>
+          <h3>Pack Réseau &amp; API — 990 DH/mois</h3>
+          <p class="addr">Couverture multi-villes pour chaînes de parapharmacies, marques dermo-cosmétiques et partenaires livraison avec flux JSON structuré quotidien.</p>
+          <div class="acts"><a class="call" href="${partnerMailto}">✉️ Choisir 990 DH/mois</a></div>
+        </article>
       </div>
     </div>
   </main>`;
@@ -943,13 +1071,90 @@ function main() {
     "partenaires-parapharmacie/index.html",
     renderShell({
       lang: "fr", dir: "ltr",
-      title: `Espace Parapharmacies & Partenaires Casablanca — ${BRAND_FR}`,
-      description: "Référencez votre parapharmacie à Casablanca (dermo-cosmétique, bébé, bien-être) avec bouton WhatsApp direct et statistiques locales. Conforme Loi 17-04.",
-      canonicalPath: "/partenaires-parapharmacie/", altFrPath: "/partenaires-parapharmacie/", altArPath: null,
-      schemas: [], bodyHtml: partnerHtml, gardeDate,
+      title: `Espace Parapharmacies & Partenaires Maroc (${totalAllParas} enseignes) — ${BRAND_FR}`,
+      description: `Référencez votre parapharmacie au Maroc (${all16Cities.length} villes, ${totalAllQuartiers} quartiers FR+AR) dès 290 DH/mois : WhatsApp direct, dermo-cosmétique et bien-être hors médicaments. Conforme Loi 17-04.`,
+      canonicalPath: "/partenaires-parapharmacie/",
+      altFrPath: "/partenaires-parapharmacie/",
+      altArPath: "/ar/partenaires-parapharmacie/",
+      schemas: [{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Espace Partenaires Parapharmacies", item: `${SITE_URL}/partenaires-parapharmacie/` },
+        ],
+      }],
+      bodyHtml: partnerHtmlFr,
+      gardeDate,
     })
   );
   sitemapHubs.push(`${SITE_URL}/partenaires-parapharmacie/`);
+
+  const partnerHtmlAr = `<main>
+    <section class="hero"><div class="wrap">
+      <div class="crumb"><a href="/">الرئيسية</a> / <span>شركاء البارافارماسي</span></div>
+      <h1>ظهور محلي لمتاجر البارافارماسي في المغرب (${totalAllParas} متجر · ${all16Cities.length} مدينة)</h1>
+      <p class="lead">استقبل زبناء حيك الباحثين عن منتجات العناية بالبشرة، الواقيات الشمسية، مستلزمات الأطفال والرفاهية الصحية (منتجات خارج الأدوية) عبر ${all16Cities.length} مدينة و ${totalAllQuartiers} حي.</p>
+      <div class="cta-row">
+        <a class="btn btn-p" href="${partnerMailto}">✉️ طلب شراكة مباشرة</a>
+        <a class="btn" href="/ar/parapharmacies/maroc/">دليل بارافارماسي المغرب (${totalAllParas})</a>
+        <a class="btn" href="/partenaires-parapharmacie/">Version Française</a>
+      </div>
+    </div></section>
+    <div class="wrap">
+      <div class="notice"><strong>مطابقة القانون المغربي رقم 17-04 :</strong> هذا الفضاء مخصص <strong>حصرياً لمتاجر البارافارماسي ومنتجات التجميل الطبي والرفاهية (منتجات خارج الأدوية)</strong>. لا يتم عرض أو بيع أي أدوية طبية، ولا تُقدّم أي إعلانات مدفوعة لصيدليات الحراسة أو الصيدليات العادية التزاماً بالقانون 17-04.</div>
+      <h2>الانتشار الوطني على Pharmacie24.ma</h2>
+      <div class="chips">
+        <span class="chip">${all16Cities.length} مدينة مغربية</span>
+        <span class="chip">${totalAllQuartiers} صفحة حي (عربية وفرنسية)</span>
+        <span class="chip">${totalAllParas} متجر بارافارماسي موثق</span>
+        <span class="chip">تغطية ثنائية اللغة FR + AR</span>
+      </div>
+      <h2>باقات واضحة بالدرهم المغربي (بدون التزام طويل)</h2>
+      <div class="grid">
+        <article class="card para">
+          <div><span class="tag t-p">الباقة الأساسية</span></div>
+          <h3>Fiche Vérifiée — <span class="num">290 DH/mois</span></h3>
+          <p class="addr">تحديث أوقات العمل، زر واتساب للطلب المباشر، رابط التوصيل وشارة توثيق في صفحة متجرك وصفحة الحي.</p>
+          <div class="acts"><a class="call" href="${partnerMailto}">✉️ اطلب الباقة (<span class="num">290 DH</span>)</a></div>
+        </article>
+        <article class="card para">
+          <div><span class="tag t-p">الأكثر طلباً</span></div>
+          <h3>Pack Quartier Pro — <span class="num">490 DH/mois</span></h3>
+          <p class="addr">ظهور متقدم في دليل البارافارماسي بمدينتك وحيك عبر ${totalAllQuartiers} حي مع تقرير شهري لعدد النقرات (الهاتف، الخريطة، واتساب).</p>
+          <div class="acts"><a class="call" href="${partnerMailto}">✉️ اطلب الباقة (<span class="num">490 DH</span>)</a></div>
+        </article>
+        <article class="card pharma">
+          <div><span class="tag t-e">للشبكات و B2B</span></div>
+          <h3>Pack Réseau &amp; API — <span class="num">990 DH/mois</span></h3>
+          <p class="addr">تغطية متعددة المدن لسلاسل البارافارماسي والعلامات التجارية وشركات التوصيل مع ربط بيانات JSON يومي.</p>
+          <div class="acts"><a class="call" href="${partnerMailto}">✉️ اطلب الباقة (<span class="num">990 DH</span>)</a></div>
+        </article>
+      </div>
+    </div>
+  </main>`;
+  writePage(
+    "ar/partenaires-parapharmacie/index.html",
+    renderShell({
+      lang: "ar", dir: "rtl",
+      title: `فضاء شركاء البارافارماسي في المغرب (${totalAllParas} متجر) — ${BRAND_AR}`,
+      description: `أضف متجر البارافارماسي الخاص بك في المغرب (${all16Cities.length} مدينة و ${totalAllQuartiers} حي) ابتداءً من 290 درهم/شهر لمنتجات العناية بالبشرة خارج الأدوية وفق القانون 17-04.`,
+      canonicalPath: "/ar/partenaires-parapharmacie/",
+      altFrPath: "/partenaires-parapharmacie/",
+      altArPath: "/ar/partenaires-parapharmacie/",
+      schemas: [{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "شركاء البارافارماسي", item: `${SITE_URL}/ar/partenaires-parapharmacie/` },
+        ],
+      }],
+      bodyHtml: partnerHtmlAr,
+      gardeDate,
+    })
+  );
+  sitemapHubs.push(`${SITE_URL}/ar/partenaires-parapharmacie/`);
 
   // ------------------------------------------------------------------
   // 4B. National Morocco 16-City Hub + 15 City Garde Pages (FR + AR)
@@ -1159,6 +1364,9 @@ function main() {
         ],
       };
 
+      const cityQuartiersObj = nationalQuartiersByCitySlug.get(city.slug);
+      const cityParaObj = nationalParasByCitySlug.get(city.slug);
+
       const cityBodyFr = `<main>
         <section class="hero"><div class="wrap">
           <div class="crumb"><a href="/">Accueil</a> / <a href="${marocPathFr}">Maroc</a> / <span>${esc(city.name_fr)}</span></div>
@@ -1167,11 +1375,20 @@ function main() {
           <div class="cta-row">
             <a class="btn btn-g" href="/?city=${city.slug}">🗺️ Carte interactive ${esc(city.name_fr)}</a>
             <a class="btn btn-p" href="${marocPathFr}">🇲🇦 Toutes les villes du Maroc (${all16Cities.length})</a>
+            ${cityParaObj ? `<a class="btn" href="/parapharmacies/${city.slug}/">Parapharmacies ${esc(city.name_fr)} (${cityParaObj.parapharmacies.length})</a>` : ""}
             <a class="btn" href="${cPathAr}">النسخة العربية (${esc(city.name_ar)})</a>
           </div>
         </div></section>
         <div class="wrap">
           <div class="notice"><strong>Conseil pratique :</strong> Appelez toujours la pharmacie avant de vous déplacer tard le soir à ${esc(city.name_fr)}. Service public d'information neutre conforme à la Loi 17-04. Urgence vitale : <strong>SAMU 141</strong>.</div>
+          ${
+            cityQuartiersObj
+              ? `<h2>Filtrer par quartier à ${esc(city.name_fr)} (${cityQuartiersObj.quartiers.length} quartiers)</h2>
+                 <div class="chips">${cityQuartiersObj.quartiers
+                   .map((q) => `<a class="chip" href="/pharmacies-de-garde/${city.slug}/${q.slug}/">${esc(q.name_fr)} (${q.pharmacy_count})</a>`)
+                   .join("")}</div>`
+              : ""
+          }
           <h2>Liste des pharmacies de garde à ${esc(city.name_fr)} (${items.length})</h2>
           <div class="grid">${items.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, false)).join("")}</div>
           <h2>Autres villes du Maroc</h2>
@@ -1210,11 +1427,20 @@ function main() {
           <div class="cta-row">
             <a class="btn btn-g" href="/?city=${city.slug}">🗺️ الخريطة التفاعلية لـ ${esc(city.name_ar)}</a>
             <a class="btn btn-p" href="${marocPathAr}">🇲🇦 جميع مدن المغرب (${all16Cities.length})</a>
+            ${cityParaObj ? `<a class="btn" href="/ar/parapharmacies/${city.slug}/">البارافارماسي في ${esc(city.name_ar)} (${cityParaObj.parapharmacies.length})</a>` : ""}
             <a class="btn" href="${cPathFr}">Version Française (${esc(city.name_fr)})</a>
           </div>
         </div></section>
         <div class="wrap">
           <div class="notice"><strong>نصيحة مهمة:</strong> يُفضّل دائماً الاتصال بالصيدلية هاتفياً قبل التنقل ليلاً في ${esc(city.name_ar)}. خدمة عمومية محايدة مطابقة للقانون المغربي 17-04. للاستعجال الطبي: <strong>SAMU 141</strong>.</div>
+          ${
+            cityQuartiersObj
+              ? `<h2>تصفية حسب الأحياء في ${esc(city.name_ar)} (${cityQuartiersObj.quartiers.length} حي)</h2>
+                 <div class="chips">${cityQuartiersObj.quartiers
+                   .map((q) => `<a class="chip" href="/ar/pharmacies-de-garde/${city.slug}/${q.slug}/">${esc(q.name_ar)} (${q.pharmacy_count})</a>`)
+                   .join("")}</div>`
+              : ""
+          }
           <h2>لائحة صيدليات الحراسة في ${esc(city.name_ar)} اليوم (${items.length})</h2>
           <div class="grid">${items.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, true)).join("")}</div>
           <h2>مدن مغربية أخرى</h2>
@@ -1238,6 +1464,566 @@ function main() {
         })
       );
       sitemapCities.push(`${SITE_URL}${cPathAr}`);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // 4C. National Quartier Pages (52 quartiers x FR+AR = 104 pages)
+  // ------------------------------------------------------------------
+  for (const city of nationalQuartiersCities) {
+    const cityGardes = nationalGardesByCitySlug.get(city.slug)?.gardes || [];
+    const cityParaObj = nationalParasByCitySlug.get(city.slug);
+    const parentCityFr = `/pharmacies-de-garde/${city.slug}/`;
+    const parentCityAr = `/ar/pharmacies-de-garde/${city.slug}/`;
+
+    for (const q of city.quartiers || []) {
+      const qPathFr = `/pharmacies-de-garde/${city.slug}/${q.slug}/`;
+      const qPathAr = `/ar/pharmacies-de-garde/${city.slug}/${q.slug}/`;
+      const qPharmas = q.pharmacies || [];
+      const matchedGardes = findQuartierGardes(cityGardes, q, city);
+      const isFallback = matchedGardes.length === 0;
+      const displayGardes = isFallback ? cityGardes.slice(0, 3) : matchedGardes;
+      const siblings = (city.quartiers || []).filter((other) => other.slug !== q.slug);
+
+      const faqFr = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `Combien de pharmacies de garde sont ouvertes aujourd'hui à ${q.name_fr} (${city.name_fr}) ?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: !isFallback
+                ? `Aujourd'hui (${dateFr}), ${matchedGardes.length} pharmacie(s) de garde sont recensées dans le secteur ${q.name_fr} à ${city.name_fr}.`
+                : `Aucune permanence directe n'est libellée pour ${q.name_fr} aujourd'hui (${dateFr}) ; voici les ${displayGardes.length} principales pharmacies de garde ouvertes à ${city.name_fr} (${displayGardes.map((g) => g.name).join(", ")}).`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `Combien de pharmacies de quartier sont répertoriées à ${q.name_fr} (${city.name_fr}) ?`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `${qPharmas.length} pharmacies vérifiées sont répertoriées dans le quartier ${q.name_fr} à ${city.name_fr} avec téléphone direct, Google Maps, Waze et partage WhatsApp.`,
+            },
+          },
+        ],
+      };
+
+      const bcFr = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: city.name_fr, item: `${SITE_URL}${parentCityFr}` },
+          { "@type": "ListItem", position: 3, name: q.name_fr, item: `${SITE_URL}${qPathFr}` },
+        ],
+      };
+
+      const gardeSectionFr = !isFallback
+        ? `<h2>Pharmacies de garde aujourd'hui à ${esc(q.name_fr)} (${matchedGardes.length})</h2>
+           <div class="grid">${matchedGardes.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, false)).join("")}</div>`
+        : `<h2>Pharmacies de garde recommandées à ${esc(city.name_fr)} aujourd'hui (${displayGardes.length})</h2>
+           <p class="lead">Aucune garde spécifique n'est rattachée au libellé ${esc(q.name_fr)} ce ${esc(dateFr)}. Voici les ${displayGardes.length} pharmacies de garde de référence à ${esc(city.name_fr)} :</p>
+           <div class="grid">${displayGardes.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, false)).join("")}</div>`;
+
+      const qBodyFr = `<main>
+        <section class="hero"><div class="wrap">
+          <div class="crumb"><a href="/">Accueil</a> / <a href="${parentCityFr}">${esc(city.name_fr)}</a> / <span>${esc(q.name_fr)}</span></div>
+          <h1>Pharmacie de garde ${esc(q.name_fr)} ${esc(city.name_fr)} — Aujourd'hui (${esc(dateFr)})</h1>
+          <p class="lead">${!isFallback ? matchedGardes.length : displayGardes.length} pharmacie(s) de garde à ${esc(city.name_fr)} et ${qPharmas.length} pharmacies vérifiées dans le quartier ${esc(q.name_fr)} avec téléphone direct, Google Maps, Waze et WhatsApp.</p>
+          <div class="cta-row">
+            <a class="btn btn-g" href="/?city=${city.slug}">🗺️ Carte interactive ${esc(city.name_fr)}</a>
+            <a class="btn" href="${parentCityFr}">Toutes les gardes ${esc(city.name_fr)} (${cityGardes.length})</a>
+            ${cityParaObj ? `<a class="btn btn-p" href="/parapharmacies/${city.slug}/">Parapharmacies ${esc(city.name_fr)} (${cityParaObj.parapharmacies.length})</a>` : ""}
+            <a class="btn" href="${qPathAr}">العربية (${esc(q.name_ar)})</a>
+          </div>
+        </div></section>
+        <div class="wrap">
+          <div class="notice"><strong>Conseil pratique :</strong> Appelez toujours la pharmacie avant de vous déplacer tard le soir. Service public neutre conforme à la Loi 17-04. Urgence vitale : <strong>SAMU 141</strong>.</div>
+          ${gardeSectionFr}
+          <h2>Pharmacies vérifiées à ${esc(q.name_fr)}, ${esc(city.name_fr)} (${qPharmas.length})</h2>
+          <div class="grid">${qPharmas.map((p) => renderNationalPharmacyCard(p, city.name_fr, q.name_fr, false)).join("")}</div>
+          <h2>Autres quartiers à ${esc(city.name_fr)}</h2>
+          <div class="chips">${siblings.map((s) => `<a class="chip" href="/pharmacies-de-garde/${city.slug}/${s.slug}/">${esc(s.name_fr)} (${s.pharmacy_count})</a>`).join("")}</div>
+          <section class="faq">
+            <h2>Questions fréquentes — ${esc(q.name_fr)} (${esc(city.name_fr)})</h2>
+            <details open><summary>${esc(faqFr.mainEntity[0].name)}</summary><p>${esc(faqFr.mainEntity[0].acceptedAnswer.text)}</p></details>
+            <details><summary>${esc(faqFr.mainEntity[1].name)}</summary><p>${esc(faqFr.mainEntity[1].acceptedAnswer.text)}</p></details>
+          </section>
+        </div>
+      </main>`;
+
+      writePage(
+        `pharmacies-de-garde/${city.slug}/${q.slug}/index.html`,
+        renderShell({
+          lang: "fr",
+          dir: "ltr",
+          title: `Pharmacie de Garde ${q.name_fr} ${city.name_fr} (${gardeDate}) — ${qPharmas.length} Pharmacies`,
+          description: `Pharmacies de garde et ${qPharmas.length} pharmacies vérifiées dans le quartier ${q.name_fr} à ${city.name_fr} (${dateFr}) avec téléphone, Google Maps, Waze et WhatsApp.`,
+          canonicalPath: qPathFr,
+          altFrPath: qPathFr,
+          altArPath: qPathAr,
+          schemas: [bcFr, faqFr],
+          bodyHtml: qBodyFr,
+          gardeDate,
+        })
+      );
+      sitemapQuartiers.push(`${SITE_URL}${qPathFr}`);
+
+      // Arabic RTL National Quartier Page
+      const faqAr = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: `كم عدد صيدليات الحراسة المفتوحة اليوم في حي ${q.name_ar} (${city.name_ar})؟`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: !isFallback
+                ? `اليوم (${dateAr}) توجد ${matchedGardes.length} صيدلية حراسة مسجلة في قطاع ${q.name_ar} بمدينة ${city.name_ar}.`
+                : `لا توجد حراسة مسجلة مباشرة باسم ${q.name_ar} اليوم (${dateAr})، وإليك أقرب ${displayGardes.length} صيدليات حراسة مفتوحة في ${city.name_ar}.`,
+            },
+          },
+          {
+            "@type": "Question",
+            name: `كم عدد الصيدليات الموثقة في حي ${q.name_ar} بمدينة ${city.name_ar}؟`,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: `يضم دليل حي ${q.name_ar} في ${city.name_ar} ${qPharmas.length} صيدلية موثقة مع الهاتف المباشر و Google Maps و Waze.`,
+            },
+          },
+        ],
+      };
+      const bcAr = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: city.name_ar, item: `${SITE_URL}${parentCityAr}` },
+          { "@type": "ListItem", position: 3, name: q.name_ar, item: `${SITE_URL}${qPathAr}` },
+        ],
+      };
+
+      const gardeSectionAr = !isFallback
+        ? `<h2>صيدليات الحراسة المفتوحة اليوم في ${esc(q.name_ar)} (${matchedGardes.length})</h2>
+           <div class="grid">${matchedGardes.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, true)).join("")}</div>`
+        : `<h2>أبرز صيدليات الحراسة المفتوحة اليوم في ${esc(city.name_ar)} (${displayGardes.length})</h2>
+           <p class="lead">لا توجد حراسة مسجلة مباشرة داخل حي ${esc(q.name_ar)} اليوم (${esc(dateAr)}). إليك أهم ${displayGardes.length} صيدليات حراسة في ${esc(city.name_ar)}:</p>
+           <div class="grid">${displayGardes.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, true)).join("")}</div>`;
+
+      const qBodyAr = `<main>
+        <section class="hero"><div class="wrap">
+          <div class="crumb"><a href="/">الرئيسية</a> / <a href="${parentCityAr}">${esc(city.name_ar)}</a> / <span>${esc(q.name_ar)}</span></div>
+          <h1>صيدلية الحراسة ${esc(q.name_ar)} ${esc(city.name_ar)} — اليوم (${esc(dateAr)})</h1>
+          <p class="lead">دليل حي ${esc(q.name_ar)} في ${esc(city.name_ar)}: ${!isFallback ? matchedGardes.length : displayGardes.length} صيدلية حراسة و ${qPharmas.length} صيدلية موثقة مع الهاتف و Google Maps و Waze ومشاركة واتساب.</p>
+          <div class="cta-row">
+            <a class="btn btn-g" href="/?city=${city.slug}">🗺️ الخريطة التفاعلية لـ ${esc(city.name_ar)}</a>
+            <a class="btn" href="${parentCityAr}">جميع صيدليات الحراسة في ${esc(city.name_ar)} (${cityGardes.length})</a>
+            ${cityParaObj ? `<a class="btn btn-p" href="/ar/parapharmacies/${city.slug}/">البارافارماسي في ${esc(city.name_ar)} (${cityParaObj.parapharmacies.length})</a>` : ""}
+            <a class="btn" href="${qPathFr}">Français (${esc(q.name_fr)})</a>
+          </div>
+        </div></section>
+        <div class="wrap">
+          <div class="notice"><strong>نصيحة مهمة:</strong> يُفضّل دائماً الاتصال بالصيدلية هاتفياً قبل التنقل ليلاً. خدمة عمومية محايدة مطابقة للقانون المغربي 17-04. للاستعجال الطبي: <strong>SAMU 141</strong>.</div>
+          ${gardeSectionAr}
+          <h2>جميع الصيدليات الموثقة في حي ${esc(q.name_ar)} (${qPharmas.length})</h2>
+          <div class="grid">${qPharmas.map((p) => renderNationalPharmacyCard(p, city.name_fr, q.name_ar, true)).join("")}</div>
+          <h2>أحياء أخرى في ${esc(city.name_ar)}</h2>
+          <div class="chips">${siblings.map((s) => `<a class="chip" href="/ar/pharmacies-de-garde/${city.slug}/${s.slug}/">${esc(s.name_ar)} (${s.pharmacy_count})</a>`).join("")}</div>
+          <section class="faq">
+            <h2>أسئلة شائعة — ${esc(q.name_ar)} (${esc(city.name_ar)})</h2>
+            <details open><summary>${esc(faqAr.mainEntity[0].name)}</summary><p>${esc(faqAr.mainEntity[0].acceptedAnswer.text)}</p></details>
+            <details><summary>${esc(faqAr.mainEntity[1].name)}</summary><p>${esc(faqAr.mainEntity[1].acceptedAnswer.text)}</p></details>
+          </section>
+        </div>
+      </main>`;
+
+      writePage(
+        `ar/pharmacies-de-garde/${city.slug}/${q.slug}/index.html`,
+        renderShell({
+          lang: "ar",
+          dir: "rtl",
+          title: `صيدلية الحراسة ${q.name_ar} ${city.name_ar} اليوم (${gardeDate}) — ${qPharmas.length} صيدلية`,
+          description: `دليل صيدليات الحراسة و ${qPharmas.length} صيدلية موثقة في حي ${q.name_ar} بمدينة ${city.name_ar} اليوم (${dateAr}) مع الهاتف و GPS.`,
+          canonicalPath: qPathAr,
+          altFrPath: qPathFr,
+          altArPath: qPathAr,
+          schemas: [bcAr, faqAr],
+          bodyHtml: qBodyAr,
+          gardeDate,
+        })
+      );
+      sitemapQuartiers.push(`${SITE_URL}${qPathAr}`);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // 4D. National Parapharmacies Tree (Strict Loi 17-04 / HealthAndBeautyBusiness)
+  // ------------------------------------------------------------------
+  if (nationalParaCities.length > 0) {
+    const paraMarocFr = "/parapharmacies/maroc/";
+    const paraMarocAr = "/ar/parapharmacies/maroc/";
+    const allParaCityEntries = [
+      { slug: "casablanca", name_fr: "Casablanca", name_ar: "الدار البيضاء", count: paras.length },
+      ...nationalParaCities.map((c) => ({
+        slug: c.slug,
+        name_fr: c.name_fr,
+        name_ar: c.name_ar,
+        count: (c.parapharmacies || []).length,
+      })),
+    ];
+
+    const paraMarocBcFr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Parapharmacies Maroc", item: `${SITE_URL}${paraMarocFr}` },
+      ],
+    };
+    const paraMarocListFr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `Parapharmacies au Maroc (${totalAllParas} adresses dans ${totalAllParaCities} villes)`,
+      numberOfItems: allParaCityEntries.length,
+      itemListElement: allParaCityEntries.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: `Parapharmacies ${c.name_fr}`,
+        url: `${SITE_URL}/parapharmacies/${c.slug}/`,
+      })),
+    };
+
+    const nationalParaCardsFr = nationalParaCities.flatMap((c) =>
+      (c.parapharmacies || []).map((p) =>
+        renderCard(
+          { ...p, category: "parapharmacy", name_ar: "" },
+          nationalParaProfilePathById.get(p.id),
+          false,
+          null,
+          c.name_fr,
+          c.name_ar
+        )
+      )
+    );
+
+    const paraMarocBodyFr = `<main>
+      <section class="hero"><div class="wrap">
+        <div class="crumb"><a href="/">Accueil</a> / <span>Parapharmacies Maroc</span></div>
+        <h1>Parapharmacies au Maroc (${totalAllParas} adresses dans ${totalAllParaCities} villes)</h1>
+        <p class="lead">Annuaire national vérifié des ${totalAllParas} parapharmacies au Maroc (Casablanca ${paras.length} + ${totalNationalParas} dans ${nationalParaCities.length} autres grandes villes) : dermo-cosmétique, solaires, soins bébé et bien-être hors médicaments.</p>
+        <div class="cta-row">
+          <a class="btn btn-p" href="/parapharmacies/casablanca/">Casablanca (${paras.length} parapharmacies)</a>
+          <a class="btn" href="/partenaires-parapharmacie/">Vous gérez une parapharmacie ? (Dès 290 DH/mois)</a>
+          <a class="btn" href="${paraMarocAr}">النسخة العربية</a>
+        </div>
+      </div></section>
+      <div class="wrap">
+        <div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Séparation stricte Loi 17-04 :</strong> Les parapharmacies référencées ci-dessous proposent uniquement des produits dermo-cosmétiques, d'hygiène et de bien-être (hors médicaments).</div>
+        <h2>Parapharmacies par ville au Maroc (${totalAllParaCities} villes)</h2>
+        <div class="grid">${allParaCityEntries
+          .map(
+            (c) => `<article class="card para">
+              <div><span class="tag t-p"><span class="num">${c.count}</span> parapharmacie${c.count > 1 ? "s" : ""}</span> <span class="tag t-s">${esc(c.name_ar)}</span></div>
+              <h3><a href="/parapharmacies/${c.slug}/">Parapharmacies ${esc(c.name_fr)}</a></h3>
+              <p class="addr">Annuaire local à ${esc(c.name_fr)} : adresses, téléphone, Google Maps et Waze.</p>
+              <div class="acts">
+                <a class="call" href="/parapharmacies/${c.slug}/">Voir ${esc(c.name_fr)} →</a>
+                <a href="/?city=${c.slug}&cat=parapharmacy">Carte</a>
+              </div>
+            </article>`
+          )
+          .join("")}</div>
+        <h2>Parapharmacies nationales hors Casablanca (${totalNationalParas})</h2>
+        <div class="grid">${nationalParaCardsFr.join("")}</div>
+      </div>
+    </main>`;
+
+    writePage(
+      "parapharmacies/maroc/index.html",
+      renderShell({
+        lang: "fr",
+        dir: "ltr",
+        title: `Parapharmacies au Maroc (${totalAllParas} adresses · ${totalAllParaCities} villes) — ${BRAND_FR}`,
+        description: `Trouvez une parapharmacie au Maroc parmi ${totalAllParas} enseignes dans ${totalAllParaCities} villes (Casablanca, Rabat, Tanger, Agadir, Salé, Kénitra, Mohammedia, El Jadida, Beni Mellal, Safi).`,
+        canonicalPath: paraMarocFr,
+        altFrPath: paraMarocFr,
+        altArPath: paraMarocAr,
+        schemas: [paraMarocListFr, paraMarocBcFr],
+        bodyHtml: paraMarocBodyFr,
+        gardeDate,
+      })
+    );
+    sitemapHubs.push(`${SITE_URL}${paraMarocFr}`);
+
+    const paraMarocBcAr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "البارافارماسي في المغرب", item: `${SITE_URL}${paraMarocAr}` },
+      ],
+    };
+    const nationalParaCardsAr = nationalParaCities.flatMap((c) =>
+      (c.parapharmacies || []).map((p) =>
+        renderCard(
+          { ...p, category: "parapharmacy", name_ar: "" },
+          nationalParaProfilePathById.get(p.id),
+          true,
+          null,
+          c.name_fr,
+          c.name_ar
+        )
+      )
+    );
+    const paraMarocBodyAr = `<main>
+      <section class="hero"><div class="wrap">
+        <div class="crumb"><a href="/">الرئيسية</a> / <span>البارافارماسي في المغرب</span></div>
+        <h1>دليل البارافارماسي في المغرب (${totalAllParas} متجر في ${totalAllParaCities} مدينة)</h1>
+        <p class="lead">الدليل الوطني لـ ${totalAllParas} بارافارماسي في المغرب (الدار البيضاء ${paras.length} + ${totalNationalParas} في ${nationalParaCities.length} مدن أخرى) لمنتجات العناية بالبشرة والأطفال والرفاهية خارج الأدوية.</p>
+        <div class="cta-row">
+          <a class="btn btn-p" href="/ar/parapharmacies/casablanca/">الدار البيضاء (${paras.length} بارافارماسي)</a>
+          <a class="btn" href="/ar/partenaires-parapharmacie/">هل تمتلك بارافارماسي؟ أضف متجرك</a>
+          <a class="btn" href="${paraMarocFr}">Version Française</a>
+        </div>
+      </div></section>
+      <div class="wrap">
+        <div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>التزام القانون 17-04 :</strong> جميع متاجر البارافارماسي المدرجة مخصصة لمنتجات التجميل الطبي والعناية والرفاهية (خارج الأدوية).</div>
+        <h2>البارافارماسي حسب المدن المغربية (${totalAllParaCities} مدينة)</h2>
+        <div class="grid">${allParaCityEntries
+          .map(
+            (c) => `<article class="card para">
+              <div><span class="tag t-p"><span class="num">${c.count}</span> بارافارماسي</span> <span class="tag t-s">${esc(c.name_fr)}</span></div>
+              <h3><a href="/ar/parapharmacies/${c.slug}/">البارافارماسي في ${esc(c.name_ar)}</a></h3>
+              <p class="addr">دليل العناوين وأرقام الهاتف و Google Maps و Waze في ${esc(c.name_ar)}.</p>
+              <div class="acts">
+                <a class="call" href="/ar/parapharmacies/${c.slug}/">عرض ${esc(c.name_ar)} ←</a>
+                <a href="/?city=${c.slug}&cat=parapharmacy">الخريطة</a>
+              </div>
+            </article>`
+          )
+          .join("")}</div>
+        <h2>متاجر البارافارماسي في باقي المدن (${totalNationalParas})</h2>
+        <div class="grid">${nationalParaCardsAr.join("")}</div>
+      </div>
+    </main>`;
+
+    writePage(
+      "ar/parapharmacies/maroc/index.html",
+      renderShell({
+        lang: "ar",
+        dir: "rtl",
+        title: `دليل البارافارماسي في المغرب (${totalAllParas} عنوان · ${totalAllParaCities} مدينة) — ${BRAND_AR}`,
+        description: `دليل ${totalAllParas} متجر بارافارماسي في ${totalAllParaCities} مدينة مغربية مع الهاتف والعنوان و Google Maps و Waze.`,
+        canonicalPath: paraMarocAr,
+        altFrPath: paraMarocFr,
+        altArPath: paraMarocAr,
+        schemas: [paraMarocBcAr],
+        bodyHtml: paraMarocBodyAr,
+        gardeDate,
+      })
+    );
+    sitemapHubs.push(`${SITE_URL}${paraMarocAr}`);
+
+    // City Parapharmacy Pages (9 cities x FR+AR = 18 pages -> sitemapCities) & 13 Individual Profile Pages (-> sitemapParapharmacies)
+    for (const city of nationalParaCities) {
+      const cParas = city.parapharmacies || [];
+      const cpPathFr = `/parapharmacies/${city.slug}/`;
+      const cpPathAr = `/ar/parapharmacies/${city.slug}/`;
+      const cityGardes = (nationalGardesByCitySlug.get(city.slug)?.gardes || []).slice(0, 3);
+
+      const cpListFr = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: `Parapharmacies à ${city.name_fr}`,
+        numberOfItems: cParas.length,
+        itemListElement: cParas.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: p.name,
+          url: `${SITE_URL}${nationalParaProfilePathById.get(p.id)}`,
+        })),
+      };
+      const cpBcFr = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Parapharmacies Maroc", item: `${SITE_URL}${paraMarocFr}` },
+          { "@type": "ListItem", position: 3, name: city.name_fr, item: `${SITE_URL}${cpPathFr}` },
+        ],
+      };
+
+      const cpBodyFr = `<main>
+        <section class="hero"><div class="wrap">
+          <div class="crumb"><a href="/">Accueil</a> / <a href="${paraMarocFr}">Parapharmacies Maroc</a> / <span>${esc(city.name_fr)}</span></div>
+          <h1>Parapharmacies à ${esc(city.name_fr)} (${cParas.length} adresse${cParas.length > 1 ? "s" : ""})</h1>
+          <p class="lead">Parapharmacies vérifiées à ${esc(city.name_fr)} (dermo-cosmétique, soins bébé, solaires et bien-être hors médicaments) avec téléphone, adresse et itinéraire GPS.</p>
+          <div class="cta-row">
+            <a class="btn btn-p" href="/?city=${city.slug}&cat=parapharmacy">🗺️ Voir sur la carte ${esc(city.name_fr)}</a>
+            <a class="btn" href="/pharmacies-de-garde/${city.slug}/">Pharmacies de garde ${esc(city.name_fr)}</a>
+            <a class="btn" href="/partenaires-parapharmacie/">Ajouter ma parapharmacie</a>
+          </div>
+        </div></section>
+        <div class="wrap">
+          <div class="grid">${cParas
+            .map((p) =>
+              renderCard(
+                { ...p, category: "parapharmacy", name_ar: "" },
+                nationalParaProfilePathById.get(p.id),
+                false,
+                null,
+                city.name_fr,
+                city.name_ar
+              )
+            )
+            .join("")}</div>
+          <h2>Autres villes Parapharmacies</h2>
+          <div class="chips">${allParaCityEntries
+            .map((c) => `<a class="chip" href="/parapharmacies/${c.slug}/">${esc(c.name_fr)} (${c.count})</a>`)
+            .join("")}</div>
+        </div>
+      </main>`;
+
+      writePage(
+        `parapharmacies/${city.slug}/index.html`,
+        renderShell({
+          lang: "fr",
+          dir: "ltr",
+          title: `Parapharmacies à ${city.name_fr} (${cParas.length}) — Adresses & Téléphones · ${BRAND_FR}`,
+          description: `Trouvez une parapharmacie à ${city.name_fr} : adresses, numéros de téléphone, Google Maps et Waze (dermo-cosmétique & bien-être).`,
+          canonicalPath: cpPathFr,
+          altFrPath: cpPathFr,
+          altArPath: cpPathAr,
+          schemas: [cpListFr, cpBcFr],
+          bodyHtml: cpBodyFr,
+          gardeDate,
+        })
+      );
+      sitemapCities.push(`${SITE_URL}${cpPathFr}`);
+
+      const cpBcAr = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "البارافارماسي المغرب", item: `${SITE_URL}${paraMarocAr}` },
+          { "@type": "ListItem", position: 3, name: city.name_ar, item: `${SITE_URL}${cpPathAr}` },
+        ],
+      };
+
+      const cpBodyAr = `<main>
+        <section class="hero"><div class="wrap">
+          <div class="crumb"><a href="/">الرئيسية</a> / <a href="${paraMarocAr}">البارافارماسي المغرب</a> / <span>${esc(city.name_ar)}</span></div>
+          <h1>البارافارماسي في ${esc(city.name_ar)} (${cParas.length})</h1>
+          <p class="lead">دليل متاجر البارافارماسي في ${esc(city.name_ar)} لمنتجات التجميل الطبي والعناية بالبشرة والأطفال (خارج الأدوية) مع الهاتف والخريطة.</p>
+          <div class="cta-row">
+            <a class="btn btn-p" href="/?city=${city.slug}&cat=parapharmacy">🗺️ عرض على خريطة ${esc(city.name_ar)}</a>
+            <a class="btn" href="/ar/pharmacies-de-garde/${city.slug}/">صيدليات الحراسة ${esc(city.name_ar)}</a>
+            <a class="btn" href="/ar/partenaires-parapharmacie/">أضف متجرك</a>
+          </div>
+        </div></section>
+        <div class="wrap">
+          <div class="grid">${cParas
+            .map((p) =>
+              renderCard(
+                { ...p, category: "parapharmacy", name_ar: "" },
+                nationalParaProfilePathById.get(p.id),
+                true,
+                null,
+                city.name_fr,
+                city.name_ar
+              )
+            )
+            .join("")}</div>
+          <h2>مدن أخرى</h2>
+          <div class="chips">${allParaCityEntries
+            .map((c) => `<a class="chip" href="/ar/parapharmacies/${c.slug}/">${esc(c.name_ar)} (${c.count})</a>`)
+            .join("")}</div>
+        </div>
+      </main>`;
+
+      writePage(
+        `ar/parapharmacies/${city.slug}/index.html`,
+        renderShell({
+          lang: "ar",
+          dir: "rtl",
+          title: `البارافارماسي في ${city.name_ar} (${cParas.length}) — العناوين والهاتف · ${BRAND_AR}`,
+          description: `دليل البارافارماسي في مدينة ${city.name_ar} مع العناوين وأرقام الهاتف و Google Maps و Waze.`,
+          canonicalPath: cpPathAr,
+          altFrPath: cpPathFr,
+          altArPath: cpPathAr,
+          schemas: [cpBcAr],
+          bodyHtml: cpBodyAr,
+          gardeDate,
+        })
+      );
+      sitemapCities.push(`${SITE_URL}${cpPathAr}`);
+
+      // Individual Profile Pages (/parapharmacie/${slug}/index.html)
+      for (const p of cParas) {
+        const pPath = nationalParaProfilePathById.get(p.id);
+        const canonical = `${SITE_URL}${pPath}`;
+        const telClean = p.phone ? p.phone.replace(/\s+/g, "") : "";
+        const rec = {
+          ...p,
+          category: "parapharmacy",
+          quartier: p.quartier || city.name_fr,
+          address: p.address || city.name_fr,
+        };
+        const pBc = {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: `Parapharmacies ${city.name_fr}`, item: `${SITE_URL}${cpPathFr}` },
+            { "@type": "ListItem", position: 3, name: p.name, item: canonical },
+          ],
+        };
+        const pBody = `<main>
+          <section class="hero"><div class="wrap">
+            <div class="crumb">
+              <a href="/">Accueil</a> /
+              <a href="${paraMarocFr}">Parapharmacies Maroc</a> /
+              <a href="${cpPathFr}">${esc(city.name_fr)}</a> /
+              <span>${esc(p.name)}</span>
+            </div>
+            <div><span class="tag t-p">Parapharmacie · Dermo-cosmétique &amp; Bien-être</span> <span class="tag t-s">${esc(city.name_fr)}</span></div>
+            <h1>${esc(p.name)}</h1>
+            <p class="lead"><strong>Adresse :</strong> ${esc(rec.address)}, ${esc(city.name_fr)}</p>
+            <div class="cta-row">
+              ${telClean ? `<a class="btn btn-p" href="tel:${esc(telClean)}">📞 Appeler <span class="num">${esc(p.phone)}</span></a>` : ""}
+              <a class="btn" href="${esc(p.google_maps_url)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+              <a class="btn" href="${esc(wazeUrl(rec, city.name_fr))}" target="_blank" rel="noopener noreferrer">🧭 Ouvrir Waze</a>
+              <a class="btn" href="${esc(whatsappShareUrl(rec, city.name_fr))}" target="_blank" rel="noopener noreferrer">💬 Partager WhatsApp</a>
+              <a class="btn" href="/?city=${city.slug}&cat=parapharmacy">🗺️ Voir sur la carte</a>
+            </div>
+          </div></section>
+          <div class="wrap">
+            <div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Espace Parapharmacie (Loi 17-04) :</strong> Vous gérez <strong>${esc(p.name)}</strong> ? <a href="/partenaires-parapharmacie/">Activez votre fiche vérifiée et bouton WhatsApp dès 290 DH/mois</a>.</div>
+            ${cityGardes.length ? `<h2>Pharmacies de garde à ${esc(city.name_fr)} aujourd'hui (${esc(gardeDate)})</h2><div class="grid">${cityGardes.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, false)).join("")}</div>` : ""}
+          </div>
+        </main>`;
+
+        writePage(
+          `${pPath.replace(/^\/+/, "")}index.html`,
+          renderShell({
+            lang: "fr",
+            dir: "ltr",
+            title: `${p.name} (${city.name_fr}) — Parapharmacie · Adresse & Itinéraire`,
+            description: `${p.name} à ${city.name_fr} : ${rec.address}.${p.phone ? ` Tél : ${p.phone}.` : ""} Itinéraire Google Maps et Waze.`,
+            canonicalPath: pPath,
+            altFrPath: pPath,
+            altArPath: null,
+            schemas: [buildEstablishmentSchema(rec, canonical, city.name_fr), pBc],
+            bodyHtml: pBody,
+            gardeDate,
+          })
+        );
+        sitemapParapharmacies.push(canonical);
+      }
     }
   }
 
@@ -1289,7 +2075,7 @@ function main() {
       <p>${gardes.length} pharmacies de garde à Casablanca (${totalNationalGarde} dans 16 villes du Maroc), ${paras.length} parapharmacies et ${pharmas.length} pharmacies.</p>
       <nav aria-label="Villes du Maroc et quartiers de Casablanca">
         <h2>Accès direct Maroc &amp; Casablanca</h2>
-        <p><a href="/pharmacies-de-garde/maroc/">Pharmacies de garde Maroc (16 villes)</a> · <a href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a> · <a href="/pharmacies-de-garde/casablanca/">Pharmacies de garde Casablanca</a> · <a href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a> · <a href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a> · <a href="/urgences-casablanca/">Urgences 141</a></p>
+        <p><a href="/pharmacies-de-garde/maroc/">Pharmacies de garde Maroc (16 villes)</a> · <a href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a> · <a href="/pharmacies-de-garde/casablanca/">Pharmacies de garde Casablanca</a> · <a href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a> · <a href="/parapharmacies/maroc/">Parapharmacies Maroc (${totalAllParas})</a> · <a href="/ar/parapharmacies/maroc/">بارافارماسي المغرب</a> · <a href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a> · <a href="/urgences-casablanca/">Urgences 141</a> · <a href="/partenaires-parapharmacie/">Partenaires Parapharmacies</a> · <a href="/ar/partenaires-parapharmacie/">شركاء البارافارماسي</a></p>
         <ul>${nationalCities.map((c) => `<li><a href="/pharmacies-de-garde/${c.slug}/">Pharmacies de garde ${esc(c.name_fr)} (${c.garde_count})</a> (<a href="/ar/pharmacies-de-garde/${c.slug}/">${esc(c.name_ar)}</a>)</li>`).join("")}</ul>
         <ul>${namedQuartiers.map((q) => `<li><a href="/pharmacies-de-garde/casablanca/${slugify(q)}/">Pharmacie de garde ${esc(q)} Casablanca</a> (<a href="/ar/pharmacies-de-garde/casablanca/${slugify(q)}/">${esc(QUARTIER_AR[q] || q)}</a>)</li>`).join("")}</ul>
       </nav>

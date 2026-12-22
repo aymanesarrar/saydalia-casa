@@ -103,6 +103,38 @@ export interface MoroccoCitiesDataset {
   cities: MoroccoCityRaw[];
 }
 
+export interface MoroccoParapharmacyRaw {
+  id: string;
+  name: string;
+  quartier: string;
+  address: string;
+  phone: string;
+  website?: string;
+  lat: number | null;
+  lon: number | null;
+  google_maps_url: string;
+  sources: string;
+  city_slug: string;
+  city_fr: string;
+  city_ar: string;
+}
+
+export interface MoroccoParapharmacyCityRaw {
+  slug: string;
+  name_fr: string;
+  name_ar: string;
+  center: [number, number];
+  count: number;
+  parapharmacies: MoroccoParapharmacyRaw[];
+}
+
+export interface MoroccoParapharmaciesDataset {
+  generated_at_utc: string;
+  cities_count: number;
+  total_parapharmacies_outside_casablanca: number;
+  cities: MoroccoParapharmacyCityRaw[];
+}
+
 export interface CityOption {
   slug: string;
   nameFr: string;

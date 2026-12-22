@@ -52,6 +52,38 @@ CITIES = [
 ]
 
 
+def clean_quartier(q: str, city_name: str) -> str:
+    q = clean_html(q)
+    if not q or "?" in q:
+        return ""
+    low = q.lower().strip()
+    if low == city_name.lower().strip():
+        return ""
+    aliases = {
+        "grand gueliz": "Guéliz",
+        "gueliz": "Guéliz",
+        "daoudiat": "Daoudiate",
+        "daoudiate": "Daoudiate",
+        "hay hassani": "Hay Hassani",
+        "ain itti": "Aïn Itti",
+        "aïn itti": "Aïn Itti",
+        "hay al izdihaar": "Hay Al Izdihar",
+        "hay al izdihâr": "Hay Al Izdihar",
+        "m'hamid": "M'Hamid",
+        "mhamid": "M'Hamid",
+        "les merinides": "Les Mérinides",
+        "ain chkef": "Aïn Chkef",
+        "centre ville": "Centre-Ville",
+        "agdal": "Agdal",
+        "hay riad": "Hay Riad",
+    }
+    if low in aliases:
+        return aliases[low]
+    if q.isupper() and len(q) > 4:
+        return q.title()
+    return q
+
+
 def clean_html(s: str) -> str:
     if not s:
         return ""
@@ -285,7 +317,7 @@ def collect_city(city: dict) -> dict:
                 "_nk": nk, "_ph": ph,
                 "name": name,
                 "address": r["address"],
-                "quartier": r["quartier"] if r["quartier"] and r["quartier"].lower() != city["name_fr"].lower() else "",
+                "quartier": clean_quartier(r["quartier"], city["name_fr"]),
                 "phone": fmt_phone(r["phone"]),
                 "lat": la, "lon": lo,
                 "_shifts": set(), "_sources": set(),
@@ -294,8 +326,9 @@ def collect_city(city: dict) -> dict:
         else:
             if len(r["address"]) > len(found["address"]):
                 found["address"] = r["address"]
-            if not found["quartier"] and r["quartier"] and r["quartier"].lower() != city["name_fr"].lower():
-                found["quartier"] = r["quartier"]
+            cq = clean_quartier(r["quartier"], city["name_fr"])
+            if not found["quartier"] and cq:
+                found["quartier"] = cq
             if not found["phone"] and ph:
                 found["phone"] = fmt_phone(r["phone"])
                 found["_ph"] = ph

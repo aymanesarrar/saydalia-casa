@@ -44,7 +44,7 @@ def main():
         u_locs = [x.text for x in el.iter() if x.tag.endswith("loc")]
         assert len(u_locs) > 0, f"Empty sitemap {sm}"
         total_urls += len(u_locs)
-    assert total_urls >= 1850, f"Expected >= 1850 indexed URLs, got {total_urls}"
+    assert total_urls >= 1980, f"Expected >= 1980 indexed URLs, got {total_urls}"
 
     # 2B. Verify National Morocco 15-city data integrity (zero junk names, all cities > 0)
     morocco_json_path = os.path.join(ROOT, "public", "data", "morocco_cities_garde.json")
@@ -77,11 +77,28 @@ def main():
         ("ar/pharmacies-de-garde/casablanca/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/casablanca/maarif/index.html", "fr", "ltr", True),
         ("ar/pharmacies-de-garde/casablanca/maarif/index.html", "ar", "rtl", False),
+        ("pharmacies-de-garde/rabat/agdal/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/rabat/agdal/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/marrakech/gueliz/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/marrakech/gueliz/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/tanger/mesnana/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/tanger/mesnana/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/fes/agdal/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/fes/agdal/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/agadir/founty/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/agadir/founty/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/sale/bettana/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/sale/bettana/index.html", "ar", "rtl", True),
+        ("parapharmacies/maroc/index.html", "fr", "ltr", True),
+        ("ar/parapharmacies/maroc/index.html", "ar", "rtl", True),
+        ("parapharmacies/rabat/index.html", "fr", "ltr", True),
+        ("ar/parapharmacies/rabat/index.html", "ar", "rtl", True),
         ("parapharmacies/casablanca/index.html", "fr", "ltr", True),
         ("ar/parapharmacies/casablanca/index.html", "ar", "rtl", False),
         ("urgences-casablanca/index.html", "fr", "ltr", False),
         ("ar/urgences-casablanca/index.html", "ar", "rtl", False),
-        ("partenaires-parapharmacie/index.html", "fr", "ltr", False),
+        ("partenaires-parapharmacie/index.html", "fr", "ltr", True),
+        ("ar/partenaires-parapharmacie/index.html", "ar", "rtl", True),
     ]
     for rel, lang, direction, need_ld in samples:
         html = check_file(rel)
@@ -95,10 +112,13 @@ def main():
         for raw_ld in lds:
             json.loads(raw_ld)  # must be valid JSON!
 
-    # 5. Loi 17-04 Compliance Check on Partner Page & Pharmacy Profiles
+    # 5. Loi 17-04 Compliance Check on FR + AR Partner Pages & Pharmacy Profiles
     partner = check_file("partenaires-parapharmacie/index.html")
     assert "17-04" in partner and "hors médicaments" in partner, "Partner page missing Loi 17-04 boundary!"
     assert "acheter des médicaments" not in partner.lower(), "Loi 17-04 violation detected!"
+    partner_ar = check_file("ar/partenaires-parapharmacie/index.html")
+    assert "17-04" in partner_ar and "خارج الأدوية" in partner_ar, "Arabic partner page missing Loi 17-04 boundary!"
+    assert "saydalia" not in partner_ar.lower(), "Arabic partner page leaked legacy trademark 'saydalia'!"
 
     # Sample individual pharmacy + parapharmacy profile schemas
     pharma_dir = os.path.join(DIST, "pharmacie")

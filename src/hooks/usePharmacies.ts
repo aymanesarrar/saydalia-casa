@@ -5,6 +5,8 @@ import type {
   GardeShift,
   MoroccoCitiesDataset,
   MoroccoCityRaw,
+  MoroccoParapharmaciesDataset,
+  MoroccoParapharmacyCityRaw,
   PharmacyDataset,
   PharmacyRecord,
 } from "../types/pharmacy";
@@ -31,6 +33,32 @@ export function normalizeCityGardes(
     google_maps_url: g.google_maps_url,
     sources: g.garde_sources || "",
     source_url: "",
+  }));
+}
+
+export function normalizeCityParapharmacies(
+  city: MoroccoParapharmacyCityRaw
+): PharmacyRecord[] {
+  return (city.parapharmacies ?? []).map((p, idx) => ({
+    id:
+      p.id ||
+      `PARA-${city.slug.toUpperCase()}-${String(idx + 1).padStart(3, "0")}`,
+    name: p.name,
+    name_ar: "",
+    category: "parapharmacy",
+    garde_shift: "",
+    garde_date: "",
+    garde_sources: "",
+    quartier: p.quartier || city.name_fr,
+    address: p.address || city.name_fr,
+    city: p.city_fr || city.name_fr,
+    phone: p.phone || "",
+    lat: p.lat ?? null,
+    lon: p.lon ?? null,
+    has_exact_gps: p.lat != null && p.lon != null,
+    google_maps_url: p.google_maps_url,
+    sources: p.sources || "",
+    source_url: p.website || "",
   }));
 }
 
@@ -75,8 +103,16 @@ export function usePharmacies() {
       )
       .catch(() => null);
 
-    Promise.all([casaReq, moroccoReq])
-      .then(([casaJson, moroccoJson]) => {
+    const paraReq = fetch("/data/morocco_parapharmacies.json", {
+      signal: controller.signal,
+    })
+      .then((res) =>
+        res.ok ? (res.json() as Promise<MoroccoParapharmaciesDataset>) : null
+      )
+      .catch(() => null);
+
+    Promise.all([casaReq, moroccoReq, paraReq])
+      .then(([casaJson, moroccoJson, paraJson]) => {
         setData(casaJson);
         const casaGardeCount =
           casaJson.metadata?.by_category?.pharmacy_de_garde ??
@@ -114,6 +150,31 @@ export function usePharmacies() {
               hasFullDirectory: false,
             });
             byCity[c.slug] = normalized;
+          }
+        }
+
+        if (paraJson?.cities?.length) {
+          for (const pc of paraJson.cities) {
+            const normalizedParas = normalizeCityParapharmacies(pc);
+            if (!normalizedParas.length) continue;
+            if (byCity[pc.slug]) {
+              byCity[pc.slug] = [...byCity[pc.slug], ...normalizedParas];
+              const existingCity = cityList.find((c) => c.slug === pc.slug);
+              if (existingCity) {
+                existingCity.totalCount += normalizedParas.length;
+              }
+            } else {
+              cityList.push({
+                slug: pc.slug,
+                nameFr: pc.name_fr,
+                nameAr: pc.name_ar,
+                center: pc.center,
+                gardeCount: 0,
+                totalCount: normalizedParas.length,
+                hasFullDirectory: false,
+              });
+              byCity[pc.slug] = normalizedParas;
+            }
           }
         }
 

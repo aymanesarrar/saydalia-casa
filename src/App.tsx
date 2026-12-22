@@ -35,6 +35,7 @@ function readInitialFilters(initialCity: string): FilterState {
   const params = new URLSearchParams(window.location.search);
   const rawCat = params.get("cat");
   const category: CategoryFilter =
+    rawCat === "all" ||
     rawCat === "pharmacy_de_garde" ||
     rawCat === "parapharmacy" ||
     rawCat === "pharmacy"
@@ -116,7 +117,9 @@ export function App() {
   useEffect(() => {
     const params = new URLSearchParams();
     if (selectedCitySlug !== "casablanca") params.set("city", selectedCitySlug);
-    if (filters.category !== "all") params.set("cat", filters.category);
+    if (filters.category !== "all" || selectedCitySlug !== "casablanca") {
+      params.set("cat", filters.category);
+    }
     if (filters.shift !== "all") params.set("shift", filters.shift);
     if (filters.quartiers.length > 0)
       params.set("quartiers", filters.quartiers.join(","));
@@ -141,16 +144,31 @@ export function App() {
     setSelectedCitySlug(nextSlug);
     setSelectedId(null);
     const targetCity = cities.find((c) => c.slug === nextSlug);
-    setFilters((f) => ({
-      ...f,
-      search: "",
-      quartiers: [],
-      shift: "all",
-      category: nextSlug === "casablanca" ? "all" : "pharmacy_de_garde",
-    }));
+    const nextRecords = recordsByCity[nextSlug] ?? [];
+    setFilters((f) => {
+      const hasCategoryRecords =
+        f.category === "all"
+          ? nextRecords.length > 0
+          : nextRecords.some((r) => r.category === f.category);
+      const nextCategory: CategoryFilter = hasCategoryRecords
+        ? f.category
+        : nextSlug === "casablanca"
+        ? "all"
+        : "pharmacy_de_garde";
+      return {
+        ...f,
+        search: "",
+        quartiers: [],
+        shift: "all",
+        category: nextCategory,
+      };
+    });
     if (targetCity) {
+      const paraCount = Math.max(0, targetCity.totalCount - targetCity.gardeCount);
       showToast(
-        `${targetCity.nameFr} · ${targetCity.gardeCount} pharmacies de garde`
+        !targetCity.hasFullDirectory && paraCount > 0
+          ? `${targetCity.nameFr} · ${targetCity.gardeCount} de garde · ${paraCount} parapharmacie${paraCount > 1 ? "s" : ""}`
+          : `${targetCity.nameFr} · ${targetCity.gardeCount} pharmacies de garde`
       );
     }
   };
