@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import {
   Bookmark,
+  Download,
   LocateFixed,
   MapPin,
   Moon,
@@ -26,6 +27,8 @@ interface HeaderProps {
   onToggleFavoritesOnly: () => void;
   theme: "light" | "dark";
   onToggleTheme: () => void;
+  canInstall?: boolean;
+  onInstall?: () => void;
 }
 
 function getTodayCasablancaIso(): string {
@@ -73,6 +76,8 @@ export function Header({
   onToggleFavoritesOnly,
   theme,
   onToggleTheme,
+  canInstall = false,
+  onInstall,
 }: HeaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -331,6 +336,24 @@ export function Header({
               </span>
             )}
           </button>
+
+          {/* Install PWA CTA — only shown when browser install prompt is available */}
+          {canInstall && onInstall && (
+            <button
+              type="button"
+              onClick={onInstall}
+              className="pressable inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold sm:text-[0.82rem]"
+              style={{
+                background: "var(--pharmacy-soft)",
+                borderColor: "var(--pharmacy-border)",
+                color: "var(--pharmacy)",
+              }}
+              title="Installer l'application Pharmacie24.ma"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span className="hidden sm:inline">Installer</span>
+            </button>
+          )}
 
           {/* Theme Toggle */}
           <button

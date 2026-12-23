@@ -54,6 +54,23 @@ export function formatDistance(km: number | null): string {
   return `${km.toFixed(1)} km`;
 }
 
+/** Find the closest pharmacy_de_garde with valid WGS84 coordinates. */
+export function findNearestGarde(
+  records: PharmacyRecord[],
+  userCoords: UserCoordinates
+): EnrichedPharmacy | null {
+  let best: EnrichedPharmacy | null = null;
+  for (const r of records) {
+    if (r.category !== "pharmacy_de_garde") continue;
+    if (r.lat == null || r.lon == null) continue;
+    const dist = distanceKm(userCoords.lat, userCoords.lon, r.lat, r.lon);
+    if (best === null || dist < (best.distanceKm ?? Infinity)) {
+      best = { ...r, distanceKm: dist };
+    }
+  }
+  return best;
+}
+
 export function buildWazeUrl(record: PharmacyRecord): string {
   if (record.lat != null && record.lon != null) {
     return `https://waze.com/ul?ll=${record.lat.toFixed(6)},${record.lon.toFixed(6)}&navigate=yes`;

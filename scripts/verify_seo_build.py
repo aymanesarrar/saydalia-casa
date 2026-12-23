@@ -56,12 +56,34 @@ def main():
         for g in city["gardes"]:
             assert g["name"].strip().lower() != "pharmacie", f"Junk unnamed card in {city['slug']}"
 
-    # 3. Root index.html upgraded SEO check
+    # 3. Root index.html upgraded SEO + PWA + Analytics check
     idx = check_file("index.html")
     assert 'rel="canonical"' in idx, "Root index.html missing canonical"
     assert 'hreflang="ar-MA"' in idx, "Root index.html missing ar-MA hreflang"
     assert "application/ld+json" in idx, "Root index.html missing JSON-LD"
     assert "<noscript>" in idx and "<h1>" in idx, "Root index.html missing crawlable H1"
+    assert "/_vercel/insights/script.js" in idx, "Root index.html missing Vercel Web Analytics script"
+    assert 'rel="manifest"' in idx and "/manifest.webmanifest" in idx, "Root index.html missing manifest link"
+    assert "saydalia" not in idx.lower(), "Root index.html leaked legacy trademark 'saydalia'"
+
+    # 3B. PWA Manifest, Icons & Service Worker check
+    manifest_raw = check_file("manifest.webmanifest")
+    assert "saydalia" not in manifest_raw.lower(), "manifest.webmanifest leaked legacy trademark 'saydalia'"
+    manifest = json.loads(manifest_raw)
+    assert manifest.get("name") == "Pharmacie24.ma — Pharmacies de Garde Maroc", "Unexpected manifest name"
+    assert manifest.get("short_name") == "Pharmacie24", "Unexpected manifest short_name"
+    assert len(manifest.get("icons", [])) >= 2, "Manifest missing required icons"
+    for icon in manifest["icons"]:
+        icon_rel = icon["src"].lstrip("/")
+        assert os.path.exists(os.path.join(DIST, icon_rel)), f"Missing dist icon referenced in manifest: {icon_rel}"
+    assert os.path.exists(os.path.join(DIST, "icons", "icon-192.png")), "Missing dist/icons/icon-192.png"
+    assert os.path.exists(os.path.join(DIST, "icons", "icon-512.png")), "Missing dist/icons/icon-512.png"
+    assert os.path.exists(os.path.join(DIST, "icons", "apple-touch-icon.png")), "Missing dist/icons/apple-touch-icon.png"
+    assert os.path.exists(os.path.join(DIST, "favicon.svg")), "Missing dist/favicon.svg"
+
+    sw_raw = check_file("sw.js")
+    assert "saydalia" not in sw_raw.lower(), "sw.js leaked legacy trademark 'saydalia'"
+    assert "/_vercel/" in sw_raw, "sw.js must bypass /_vercel/*"
 
     # 4. Sample Bilingual FR + AR National, City, Quartier, Emergency & Partner pages
     samples = [
@@ -104,6 +126,7 @@ def main():
         html = check_file(rel)
         assert f'<html lang="{lang}" dir="{direction}">' in html, f"{rel}: wrong lang/dir"
         assert 'rel="canonical" href="https://pharmacie24.ma/' in html, f"{rel}: canonical not pointing to pharmacie24.ma"
+        assert "/_vercel/insights/script.js" in html, f"{rel}: missing Vercel Web Analytics script"
         assert "saydalia" not in html.lower(), f"{rel}: legacy trademark string 'saydalia' leaked!"
         assert "<h1>" in html, f"{rel}: missing H1"
         lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)

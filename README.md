@@ -1,12 +1,24 @@
-# Saydalia Casa (صيدلية كازا)
+# Pharmacie24.ma (صيدلية 24 المغرب)
 
-Interactive spatial directory & map of **Pharmacies**, **Pharmacies de Garde** (24h/24, Nuit, Jour), and **Parapharmacies** across Casablanca, Morocco — with multi-quartier filtering, proximity sorting, and 1-click Google Maps / Waze / phone actions.
+Live: **[https://pharmacie24.ma](https://pharmacie24.ma)**
+
+Bilingual (FR + AR RTL) interactive map, PWA, and programmatic directory of **Pharmacies de Garde** (`24h/24`, `Nuit`, `Jour`) across **16 Moroccan cities**, plus a full Casablanca directory (`1,703` establishments across `56` quartiers) and national **Parapharmacies** coverage.
+
+> **Loi marocaine 17-04:** Pure neutral public-service health utility — zero medication sales, zero medical advice, strict separation between pharmacies (`Schema.org/Pharmacy`) and non-drug parapharmacies (`Schema.org/HealthAndBeautyBusiness`).
+
+## Key Capabilities
+
+- **16 Moroccan Cities:** Casablanca, Rabat, Salé, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda, Kénitra, Tétouan, Mohammedia, El Jadida, Beni Mellal, Safi, Nador.
+- **Automated Twice-Daily Sync:** `.github/workflows/refresh-garde.yml` refreshes duty pharmacies twice daily (`07:05` & `21:45` UTC) and auto-deploys verified updates to Vercel.
+- **1-Tap GPS "Garde la plus proche":** Finds and highlights the nearest open duty pharmacy with instant Google Maps, Waze, direct call, and WhatsApp share links.
+- **2,002 Bilingual Static SEO Pages:** Pre-rendered FR & AR RTL hubs, city pages, quartier pages, and individual establishment profiles with JSON-LD & split sitemaps.
+- **Installable Offline-Resilient PWA:** Network-first caching for live duty schedules with instant home-screen install support.
 
 ## Quick Start (DX)
 
 ```bash
 bun install        # or npm install
-bun run dev        # starts Vite dev server on http://localhost:5173
+bun run dev        # Vite dev server on http://localhost:5173
 ```
 
 ## Scripts
@@ -14,21 +26,8 @@ bun run dev        # starts Vite dev server on http://localhost:5173
 | Command | Description |
 | --- | --- |
 | `bun run dev` | Start Vite HMR dev server (`http://localhost:5173`) |
-| `bun run build` | Type-check (`tsc -b`) and build optimized production bundle |
+| `bun run build` | Type-check (`tsc -b`), build Vite bundle, and generate 2,002 FR+AR SEO pages |
 | `bun run typecheck` | Run strict TypeScript check without emitting files |
-| `bun run test` | Run Vitest unit test suite (`src/lib/filters.test.ts`) |
-| `bun run refresh-garde` | Fast (~4s) daily update of today's live Casablanca Pharmacies de Garde |
-| `bun run refresh-data` | Full multi-source rebuild (all regular pharmacies, parapharmacies, OSM & garde) |
-
-## Automatic Daily Garde Updates
-
-`.github/workflows/refresh-garde.yml` runs `python3 refresh_garde.py` automatically twice daily (08:05 & 22:45 `Africa/Casablanca`) and supports manual runs via **Actions → Refresh Casablanca Pharmacies de Garde → Run workflow**. Whenever Casablanca's on-duty list changes, it commits the verified JSON/CSV outputs to `main`, triggering an automatic Vercel production deploy (~20s).
-
-## Architecture
-
-- `collect_casablanca_pharmacies.py` & `build_dataset.py` — Deterministic multi-source Python collector, deduplicator, GPS validator, and CSV/JSON exporter.
-- `public/data/casablanca_pharmacies.json` — Verified classified dataset powering the web app.
-- `src/styles/theme.css` — OKLCH perceptual color system (light coastal alabaster + tuned Atlantic night mode), semantic category colors, tactile micro-interactions, and reduced-motion / reduced-transparency rules.
-- `src/data/quartierZones.ts` — Casablanca's 8 geographic arrondissement zones + quartier centers for automatic map `flyToBounds`.
-- `src/lib/filters.ts` — Pure accent-insensitive search, multi-quartier filtering, scoped counts, Haversine distance sorting, and CSV export.
-- `src/components/` — Modular React 19 UI (`Header`, `CategoryBar`, `QuartierFilter`, `PharmacyList`, `PharmacyMap`, `PharmacyDetailSheet`, `Toast`).
+| `bun run test` | Run Vitest unit test suite |
+| `bun run refresh-garde` | Refresh live 16-city Moroccan Pharmacies de Garde JSON |
+| `python3 scripts/verify_seo_build.py` | Independent verification gate (sitemaps, JSON-LD, PWA, analytics, Loi 17-04) |

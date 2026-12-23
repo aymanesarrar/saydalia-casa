@@ -274,6 +274,12 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#059669" />
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <style>${SHARED_CSS}</style>
   ${ldBlocks}
 </head>
@@ -320,6 +326,7 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
       </nav>
     </div>
   </footer>
+  <script>addEventListener("click",e=>{let a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;let h=a.href,t=h.startsWith("tel:")?"call":(h.includes("google.com/maps")||h.includes("maps.google"))?"maps":h.includes("waze.com")?"waze":h.includes("wa.me")?"wa":"";t&&window.va&&window.va("event",{name:"outbound_click",data:{action:t}})})</script>
 </body>
 </html>`;
 }

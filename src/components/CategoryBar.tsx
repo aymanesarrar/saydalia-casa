@@ -1,4 +1,4 @@
-import { Clock, Moon, Sparkles, Stethoscope, Sun } from "lucide-react";
+import { Clock, Moon, Navigation, Sparkles, Stethoscope, Sun } from "lucide-react";
 import type {
   CategoryFilter,
   PharmacyCategory,
@@ -12,6 +12,8 @@ interface CategoryBarProps {
   shift: ShiftFilter;
   onShiftChange: (shift: ShiftFilter) => void;
   shiftCounts: Record<string, number>;
+  onNearestGarde?: () => void;
+  locating?: boolean;
 }
 
 const CATEGORIES: Array<{
@@ -74,6 +76,8 @@ export function CategoryBar({
   shift,
   onShiftChange,
   shiftCounts,
+  onNearestGarde,
+  locating = false,
 }: CategoryBarProps) {
   const showShifts =
     category === "pharmacy_de_garde" ||
@@ -89,78 +93,104 @@ export function CategoryBar({
     >
       <div className="mx-auto flex max-w-[1600px] flex-col gap-1.5 xl:flex-row xl:items-center xl:justify-between xl:gap-2.5">
         {/* Primary Category Segmented Control — single horizontal row on mobile/tablet */}
-        <div
-          role="tablist"
-          aria-label="Catégories d'établissements"
-          className="chip-scroll flex items-center gap-1.5 overflow-x-auto pr-5 xl:overflow-visible xl:pr-0"
-        >
-          {CATEGORIES.map((item) => {
-            const active = category === item.id;
-            const count = counts[item.id] ?? 0;
-            return (
-              <button
-                key={item.id}
-                role="tab"
-                type="button"
-                aria-selected={active}
-                onClick={() => {
-                  onCategoryChange(item.id);
-                  if (item.id !== "pharmacy_de_garde" && item.id !== "all") {
-                    onShiftChange("all");
-                  }
-                }}
-                className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[0.83rem]"
-                style={
-                  active
-                    ? {
-                        background: item.softVar,
-                        borderColor: item.borderVar,
-                        color: item.accentVar,
-                      }
-                    : {
-                        background: "transparent",
-                        borderColor: "var(--border)",
-                        color: "var(--ink-secondary)",
-                      }
-                }
-              >
-                {item.id === "pharmacy_de_garde" && (
-                  <span
-                    className="live-dot h-2 w-2 rounded-full"
-                    style={{ background: "var(--garde)" }}
-                    aria-hidden="true"
-                  />
-                )}
-                {item.id === "parapharmacy" && (
-                  <Sparkles
-                    className="h-3.5 w-3.5"
-                    style={{ color: "var(--para)" }}
-                    aria-hidden="true"
-                  />
-                )}
-                {item.id === "pharmacy" && (
-                  <Stethoscope
-                    className="h-3.5 w-3.5"
-                    style={{ color: "var(--pharmacy)" }}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="hidden sm:inline">{item.label}</span>
-                <span className="sm:hidden">{item.shortLabel}</span>
-                <span
-                  className="tabular-nums rounded-md px-1.5 py-0.5 text-[0.72rem] font-bold"
-                  style={{
-                    background: active
-                      ? "var(--surface)"
-                      : "var(--surface-subtle)",
-                    color: active ? item.accentVar : "var(--ink-muted)",
+        <div className="chip-scroll flex items-center gap-1.5 overflow-x-auto pr-5 xl:overflow-visible xl:pr-0">
+          <div
+            role="tablist"
+            aria-label="Catégories d'établissements"
+            className="flex shrink-0 items-center gap-1.5"
+          >
+            {CATEGORIES.map((item) => {
+              const active = category === item.id;
+              const count = counts[item.id] ?? 0;
+              return (
+                <button
+                  key={item.id}
+                  role="tab"
+                  type="button"
+                  aria-selected={active}
+                  onClick={() => {
+                    onCategoryChange(item.id);
+                    if (item.id !== "pharmacy_de_garde" && item.id !== "all") {
+                      onShiftChange("all");
+                    }
                   }}
+                  className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[0.83rem]"
+                  style={
+                    active
+                      ? {
+                          background: item.softVar,
+                          borderColor: item.borderVar,
+                          color: item.accentVar,
+                        }
+                      : {
+                          background: "transparent",
+                          borderColor: "var(--border)",
+                          color: "var(--ink-secondary)",
+                        }
+                  }
                 >
-                  {count.toLocaleString("fr-FR")}
-                </span>
-              </button>
-            );
-          })}
+                  {item.id === "pharmacy_de_garde" && (
+                    <span
+                      className="live-dot h-2 w-2 rounded-full"
+                      style={{ background: "var(--garde)" }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {item.id === "parapharmacy" && (
+                    <Sparkles
+                      className="h-3.5 w-3.5"
+                      style={{ color: "var(--para)" }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  {item.id === "pharmacy" && (
+                    <Stethoscope
+                      className="h-3.5 w-3.5"
+                      style={{ color: "var(--pharmacy)" }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="hidden sm:inline">{item.label}</span>
+                  <span className="sm:hidden">{item.shortLabel}</span>
+                  <span
+                    className="tabular-nums rounded-md px-1.5 py-0.5 text-[0.72rem] font-bold"
+                    style={{
+                      background: active
+                        ? "var(--surface)"
+                        : "var(--surface-subtle)",
+                      color: active ? item.accentVar : "var(--ink-muted)",
+                    }}
+                  >
+                    {count.toLocaleString("fr-FR")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {onNearestGarde && (
+            <button
+              type="button"
+              onClick={onNearestGarde}
+              disabled={locating}
+              className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-bold sm:px-3 sm:py-1.5 sm:text-[0.82rem]"
+              style={{
+                background: "var(--garde-soft)",
+                borderColor: "var(--garde-border)",
+                color: "var(--garde)",
+              }}
+              title="Trouver la pharmacie de garde la plus proche par GPS — أقرب صيدلية حراسة"
+            >
+              <Navigation
+                className={`h-3.5 w-3.5 ${locating ? "animate-pulse" : ""}`}
+                aria-hidden="true"
+              />
+              <span>Garde la plus proche</span>
+              <span className="hidden md:inline opacity-80" dir="rtl">
+                · أقرب حراسة
+              </span>
+            </button>
+          )}
         </div>
 
         {/* Contextual Garde Shift Selector — single horizontal row on mobile/tablet */}

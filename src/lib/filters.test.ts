@@ -4,6 +4,7 @@ import {
   computeQuartierCounts,
   distanceKm,
   filterAndSortPharmacies,
+  findNearestGarde,
   normalizeText,
   recordsToCsv,
 } from "./filters";
@@ -150,5 +151,63 @@ describe("Saydalia Casa filters & geospatial helpers", () => {
     );
     expect(csv.startsWith("\ufeffid,name,category")).toBe(true);
     expect(csv).toContain('"Pharmacie Aïn Diab"');
+  });
+
+  it("finds nearest pharmacy_de_garde with valid coordinates and ignores non-garde or null coords", () => {
+    const extra: PharmacyRecord[] = [
+      ...SAMPLE,
+      {
+        id: "CASA-GARDE-NULL",
+        name: "Pharmacie Sans GPS",
+        name_ar: "",
+        category: "pharmacy_de_garde",
+        garde_shift: "Nuit",
+        garde_date: "2026-12-21",
+        garde_sources: "Pharmap",
+        quartier: "Bourgogne",
+        address: "Rue X",
+        city: "Casablanca",
+        phone: "",
+        lat: null,
+        lon: null,
+        has_exact_gps: false,
+        google_maps_url: "https://www.google.com/maps",
+        sources: "Pharmap",
+        source_url: "",
+      },
+      {
+        id: "CASA-GARDE-NEAR",
+        name: "Pharmacie Garde Bourgogne",
+        name_ar: "",
+        category: "pharmacy_de_garde",
+        garde_shift: "24h/24",
+        garde_date: "2026-12-21",
+        garde_sources: "Pharmap",
+        quartier: "Bourgogne",
+        address: "Rue Y",
+        city: "Casablanca",
+        phone: "",
+        lat: 33.596,
+        lon: -7.639,
+        has_exact_gps: true,
+        google_maps_url: "https://www.google.com/maps",
+        sources: "Pharmap",
+        source_url: "",
+      },
+    ];
+    // User is right next to Anfa Para Shop (CASA-0002), but findNearestGarde must pick CASA-GARDE-NEAR
+    const nearest = findNearestGarde(extra, { lat: 33.597, lon: -7.638 });
+    expect(nearest).not.toBeNull();
+    expect(nearest?.id).toBe("CASA-GARDE-NEAR");
+    expect(nearest?.distanceKm).toBeGreaterThan(0);
+    expect(nearest?.distanceKm).toBeLessThan(0.5);
+
+    // Returns null when no pharmacy_de_garde has coordinates
+    expect(
+      findNearestGarde(
+        extra.filter((r) => r.category !== "pharmacy_de_garde" || r.lat == null),
+        { lat: 33.597, lon: -7.638 }
+      )
+    ).toBeNull();
   });
 });

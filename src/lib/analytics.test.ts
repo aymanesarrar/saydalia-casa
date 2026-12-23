@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildWhatsAppShareUrl,
   getOutboundMetrics,
@@ -55,6 +55,27 @@ describe("analytics & WhatsApp share helpers", () => {
     const dl = (globalThis as unknown as { window: { dataLayer: unknown[] } })
       .window.dataLayer;
     expect(dl).toHaveLength(2);
+  });
+
+  it("dispatches Vercel Web Analytics event via window.va when available", () => {
+    const vaMock = vi.fn();
+    (globalThis as unknown as { window: { va?: unknown } }).window.va = vaMock;
+
+    trackOutboundClick("google_maps", {
+      id: "CASA-0009",
+      category: "pharmacy_de_garde",
+      quartier: "Gauthier",
+    });
+
+    expect(vaMock).toHaveBeenCalledTimes(1);
+    expect(vaMock).toHaveBeenCalledWith("event", {
+      name: "outbound_click",
+      data: {
+        action: "google_maps",
+        category: "pharmacy_de_garde",
+        quartier: "Gauthier",
+      },
+    });
   });
 
   it("builds a clean WhatsApp share URL with phone, address, and Maps link", () => {

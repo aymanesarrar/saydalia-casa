@@ -84,7 +84,13 @@ export function trackOutboundClick(
 
   try {
     if (typeof window !== "undefined") {
-      const w = window as unknown as { dataLayer?: unknown[] };
+      const w = window as unknown as {
+        dataLayer?: unknown[];
+        va?: (
+          type: "event",
+          payload: { name: string; data?: Record<string, string | number | boolean> }
+        ) => void;
+      };
       if (Array.isArray(w.dataLayer)) {
         w.dataLayer.push({
           event: "pharmacie24_outbound_click",
@@ -94,6 +100,10 @@ export function trackOutboundClick(
           establishment_id: record.id,
         });
       }
+      w.va?.("event", {
+        name: "outbound_click",
+        data: { action, category: record.category, quartier: q },
+      });
     }
   } catch {
     // Never break navigation on analytics push failure

@@ -11,10 +11,13 @@ import { usePharmacies } from "./hooks/usePharmacies";
 import { useFavorites } from "./hooks/useFavorites";
 import { useGeolocation } from "./hooks/useGeolocation";
 import { useTheme } from "./hooks/useTheme";
+import { useInstallPrompt } from "./hooks/useInstallPrompt";
 import {
   computeCategoryCounts,
   computeQuartierCounts,
   filterAndSortPharmacies,
+  findNearestGarde,
+  formatDistance,
   recordsToCsv,
 } from "./lib/filters";
 import { trackOutboundClick } from "./lib/analytics";
@@ -81,6 +84,7 @@ export function App() {
     clearLocation,
   } = useGeolocation();
   const { theme, toggleTheme } = useTheme();
+  const { canInstall, promptInstall } = useInstallPrompt();
 
   const [selectedCitySlug, setSelectedCitySlug] = useState<string>(readInitialCity);
   const [filters, setFilters] = useState<FilterState>(() =>
@@ -220,6 +224,37 @@ export function App() {
     });
   };
 
+  const handleNearestGarde = () => {
+    const applyNearest = (coords: NonNullable<typeof userCoords>) => {
+      const nearest = findNearestGarde(records, coords);
+      setFilters((f) => ({
+        ...f,
+        category: "pharmacy_de_garde",
+        shift: "all",
+        quartiers: [],
+        search: "",
+        favoritesOnly: false,
+        sort: "distance",
+      }));
+      if (nearest) {
+        setSelectedId(nearest.id);
+        if (!isSplitPane) setMobileView("map");
+        showToast(
+          `Plus proche : ${nearest.name} (${formatDistance(nearest.distanceKm)})`
+        );
+      } else {
+        setSelectedId(null);
+        showToast("Aucune pharmacie de garde géolocalisée trouvée");
+      }
+    };
+
+    if (userCoords) {
+      applyNearest(userCoords);
+    } else {
+      requestLocation((coords) => applyNearest(coords));
+    }
+  };
+
   const handleClearLocation = () => {
     clearLocation();
     setFilters((f) => ({
@@ -307,6 +342,10 @@ export function App() {
         }
         theme={theme}
         onToggleTheme={toggleTheme}
+        canInstall={canInstall}
+        onInstall={() => {
+          void promptInstall();
+        }}
       />
 
       <CategoryBar
@@ -318,6 +357,8 @@ export function App() {
         shift={filters.shift}
         onShiftChange={(shift) => setFilters((f) => ({ ...f, shift }))}
         shiftCounts={shiftCounts}
+        onNearestGarde={handleNearestGarde}
+        locating={locating}
       />
 
       {allQuartiers.length > 1 && (
@@ -342,7 +383,7 @@ export function App() {
                 className="mt-3 text-sm font-medium"
                 style={{ color: "var(--ink-secondary)" }}
               >
-                Chargement des pharmacies de Casablanca...
+                Chargement de Pharmacie24.ma...
               </p>
             </div>
           </div>
