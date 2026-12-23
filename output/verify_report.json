@@ -1,30 +1,30 @@
 {
-  "generated_at_utc": "2026-12-23T01:44:50.678292+00:00",
+  "generated_at_utc": "2026-12-23T14:46:26.773198+00:00",
   "garde_date": "2026-12-23",
   "city": "Casablanca, Morocco",
-  "total_records": 1710,
+  "total_records": 1711,
   "by_category": {
-    "pharmacy_de_garde": 61,
+    "pharmacy_de_garde": 63,
     "parapharmacy": 145,
-    "pharmacy": 1504
+    "pharmacy": 1503
   },
   "garde_shifts_today": {
-    "24h/24": 39,
-    "Nuit": 7,
+    "24h/24": 42,
+    "Nuit": 6,
     "Jour (9h-23h)": 14,
     "Garde": 1
   },
   "with_exact_gps": {
-    "total": 533,
+    "total": 535,
     "by_category": {
-      "pharmacy_de_garde": 61,
+      "pharmacy_de_garde": 63,
       "parapharmacy": 24,
       "pharmacy": 448
     }
   },
   "with_phone": 1311,
-  "with_street_or_quartier_address": 1701,
-  "with_google_maps_url": 1710,
+  "with_street_or_quartier_address": 1702,
+  "with_google_maps_url": 1711,
   "top_20_quartiers": [
     {
       "quartier": "Casablanca",
@@ -32,7 +32,7 @@
     },
     {
       "quartier": "Bourgogne",
-      "count": 133
+      "count": 132
     },
     {
       "quartier": "Aïn Chock",
@@ -48,7 +48,7 @@
     },
     {
       "quartier": "Oulfa",
-      "count": 83
+      "count": 84
     },
     {
       "quartier": "Sidi Othmane",
@@ -60,7 +60,7 @@
     },
     {
       "quartier": "Hay Hassani",
-      "count": 72
+      "count": 71
     },
     {
       "quartier": "Sidi Bernoussi",
@@ -76,7 +76,7 @@
     },
     {
       "quartier": "Maârif",
-      "count": 57
+      "count": 58
     },
     {
       "quartier": "Al Fida",
