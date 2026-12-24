@@ -184,6 +184,16 @@ function formatDateAr(iso) {
   }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
+function weekdayFr(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("fr-FR", { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
+function weekdayAr(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat("ar-MA", { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
 function shiftLabelAr(s) {
   if (s === "24h/24") return "مفتوحة 24/24";
   if (s === "Nuit") return "حراسة ليلية";
@@ -424,6 +434,8 @@ function main() {
   const gardeDate = metadata.garde_date;
   const dateFr = formatDateFr(gardeDate);
   const dateAr = formatDateAr(gardeDate);
+  const dayFr = weekdayFr(gardeDate);
+  const dayAr = weekdayAr(gardeDate);
 
   const gardes = records.filter((r) => r.category === "pharmacy_de_garde");
   const paras = records.filter((r) => r.category === "parapharmacy");
@@ -560,9 +572,9 @@ function main() {
       titleFr: `Pharmacies de Garde Casablanca Aujourd'hui (${dateFr}) — ${gardes.length} Ouvertes`,
       descFr: `Liste actualisée des ${gardes.length} pharmacies de garde à Casablanca aujourd'hui (${dateFr}) : 24h/24, garde de nuit et garde de jour avec GPS, téléphones et itinéraire Waze/Google Maps.`,
       h1Fr: `Pharmacies de garde à Casablanca aujourd'hui (${gardes.length})`,
-      titleAr: `صيدليات الحراسة في الدار البيضاء اليوم (${dateAr}) — ${gardes.length} صيدلية مفتوحة`,
-      descAr: `القائمة المحدثة لـ ${gardes.length} صيدلية حراسة مفتوحة اليوم في الدار البيضاء (${dateAr}): 24/24، الليل والنهار حسب الأحياء مع الهاتف و GPS.`,
-      h1Ar: `صيدليات الحراسة في الدار البيضاء اليوم (${gardes.length})`,
+      titleAr: `صيدليات الحراسة الدار البيضاء اليوم ${dayAr} · مفتوح الآن (${gardes.length})`,
+      descAr: `صيدليات الحراسة في الدار البيضاء اليوم ${dayAr} · مفتوح الآن (${dateAr}): ${gardes.length} صيدلية مفتوحة 24/24، الليل والنهار حسب الأحياء مع الهاتف و GPS.`,
+      h1Ar: `صيدليات الحراسة في الدار البيضاء اليوم ${dayAr} · مفتوح الآن (${gardes.length})`,
       mapQuery: "/?cat=pharmacy_de_garde",
     },
     {
@@ -674,12 +686,33 @@ function main() {
         </div>
       </main>`;
 
+      const casaItemListAr = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: hub.h1Ar,
+        numberOfItems: hub.list.length,
+        itemListElement: hub.list.slice(0, 40).map((r, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE_URL}${profilePathById.get(r.id)}`,
+          name: r.name,
+        })),
+      };
+      const casaBcAr = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "صيدليات الحراسة الدار البيضاء", item: `${SITE_URL}${hub.pathAr}` },
+        ],
+      };
+
       writePage(
         `${hub.pathAr.replace(/^\/+/, "")}index.html`,
         renderShell({
           lang: "ar", dir: "rtl", title: hub.titleAr, description: hub.descAr,
           canonicalPath: hub.pathAr, altFrPath: hub.pathFr, altArPath: hub.pathAr,
-          schemas: [itemListSchema], bodyHtml: bodyAr, gardeDate,
+          schemas: [casaItemListAr, casaBcAr], bodyHtml: bodyAr, gardeDate,
         })
       );
       sitemapHubs.push(`${SITE_URL}${hub.pathAr}`);
@@ -749,7 +782,30 @@ function main() {
       canonicalPath: "/ar/parapharmacies/casablanca/",
       altFrPath: "/parapharmacies/casablanca/",
       altArPath: "/ar/parapharmacies/casablanca/",
-      schemas: [], bodyHtml: paraBodyAr, gardeDate,
+      schemas: [
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "البارافارماسي في الدار البيضاء",
+          numberOfItems: paras.length,
+          itemListElement: paras.slice(0, 40).map((r, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: r.name,
+            url: `${SITE_URL}${profilePathById.get(r.id)}`,
+          })),
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "البارافارماسي المغرب", item: `${SITE_URL}/ar/parapharmacies/maroc/` },
+            { "@type": "ListItem", position: 3, name: "الدار البيضاء", item: `${SITE_URL}/ar/parapharmacies/casablanca/` },
+          ],
+        },
+      ],
+      bodyHtml: paraBodyAr, gardeDate,
     })
   );
   sitemapHubs.push(`${SITE_URL}/ar/parapharmacies/casablanca/`);
@@ -868,7 +924,7 @@ function main() {
     const bodyAr = `<main>
       <section class="hero"><div class="wrap">
         <div class="crumb"><a href="/">الرئيسية</a> / <a href="/ar/pharmacies-de-garde/casablanca/">الدار البيضاء</a> / <span>${esc(qAr)}</span></div>
-        <h1>صيدلية الحراسة ${esc(qAr)} الدار البيضاء اليوم (${esc(dateAr)})</h1>
+        <h1>صيدلية الحراسة ${esc(qAr)} الدار البيضاء — اليوم ${esc(dayAr)} · مفتوح الآن (${esc(dateAr)})</h1>
         <p class="lead">دليل حي ${esc(qAr)} في الدار البيضاء: ${gardeInQ.length} صيدلية حراسة، ${paraInQ.length} بارافارماسي و ${pharmaInQ.length} صيدلية عادية مع أرقام الهاتف والموقع عبر Google Maps و Waze.</p>
         <div class="cta-row">
           <a class="btn btn-p" href="${mapHref}">🗺️ فتح حي ${esc(qAr)} على الخريطة</a>
@@ -884,14 +940,43 @@ function main() {
       </div>
     </main>`;
 
+    let casaQTitleAr = `صيدلية الحراسة ${qAr} الدار البيضاء اليوم ${dayAr} · مفتوح الآن`;
+    if (casaQTitleAr.length > 75) casaQTitleAr = `حراسة ${qAr} الدار البيضاء اليوم ${dayAr} · مفتوح الآن`;
+    if (casaQTitleAr.length > 75) casaQTitleAr = `صيدلية ${qAr} اليوم ${dayAr} · مفتوح الآن`;
+
+    const casaQListItems = (gardeInQ.length > 0 ? gardeInQ : fallbackNearby.map((x) => x.r))
+      .concat(paraInQ, pharmaInQ)
+      .slice(0, 40);
+    const casaQItemListAr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `صيدليات الحراسة ${qAr} الدار البيضاء`,
+      numberOfItems: casaQListItems.length,
+      itemListElement: casaQListItems.map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.name,
+        url: `${SITE_URL}${profilePathById.get(r.id)}`,
+      })),
+    };
+    const casaQBcAr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "الدار البيضاء", item: `${SITE_URL}/ar/pharmacies-de-garde/casablanca/` },
+        { "@type": "ListItem", position: 3, name: qAr, item: `${SITE_URL}${pathAr}` },
+      ],
+    };
+
     writePage(
       `ar/pharmacies-de-garde/casablanca/${qSlug}/index.html`,
       renderShell({
         lang: "ar", dir: "rtl",
-        title: `صيدلية الحراسة ${qAr} الدار البيضاء اليوم (${gardeDate}) — 24/24 والليل`,
-        description: `قائمة صيدليات الحراسة والبارافارماسي في حي ${qAr} بالدار البيضاء اليوم (${dateAr}) مع الهاتف و GPS.`,
+        title: casaQTitleAr,
+        description: `صيدلية الحراسة ${qAr} الدار البيضاء اليوم ${dayAr} · مفتوح الآن (${dateAr}): ${gardeInQ.length} صيدلية حراسة، ${paraInQ.length} بارافارماسي و ${pharmaInQ.length} صيدلية مع الهاتف و GPS.`,
         canonicalPath: pathAr, altFrPath: pathFr, altArPath: pathAr,
-        schemas: [], bodyHtml: bodyAr, gardeDate,
+        schemas: [casaQItemListAr, casaQBcAr], bodyHtml: bodyAr, gardeDate,
       })
     );
     sitemapQuartiers.push(`${SITE_URL}${pathAr}`);
@@ -911,13 +996,32 @@ function main() {
     const nearG = nearestGardes(refLat, refLon, 3, r.id);
     const telClean = r.phone ? r.phone.replace(/\s+/g, "") : "";
 
+    const locLabel = r.quartier && r.quartier !== "Casablanca" ? `${r.quartier}, Casablanca` : "Casablanca";
     const title = isGarde
       ? `${r.name} (${r.quartier}, Casablanca) — Pharmacie de Garde ${r.garde_shift || ""} · Téléphone & GPS`
       : isPara
-      ? `${r.name} (${r.quartier}, Casablanca) — Parapharmacie · Adresse & Itinéraire`
+      ? `${r.name} (${locLabel}) — Parapharmacie · Adresse, Téléphone & Plan`
       : `${r.name} (${r.quartier}, Casablanca) — Pharmacie · Adresse, Téléphone & Plan`;
 
     const desc = `${r.name} à ${r.quartier}, Casablanca : ${r.address}.${r.phone ? ` Tél : ${r.phone}.` : ""} Itinéraire Google Maps, Waze et pharmacies de garde proches.`;
+
+    const siblingParas = isPara
+      ? paras
+          .filter((x) => x.id !== r.id && x.quartier === r.quartier)
+          .concat(paras.filter((x) => x.id !== r.id && x.quartier !== r.quartier))
+          .slice(0, 6)
+      : [];
+
+    const fichePratiqueHtml = isPara
+      ? `<section class="card para" style="margin:14px 0">
+          <h2 style="margin:0 0 6px">Fiche pratique — ${esc(r.name)}</h2>
+          <p class="addr"><strong>Adresse :</strong> ${esc(r.address)}, Casablanca</p>
+          <p class="addr"><strong>Quartier / Ville :</strong> ${esc(r.quartier)}, Casablanca</p>
+          <p class="addr"><strong>Téléphone :</strong> ${telClean ? `<a href="tel:${esc(telClean)}" class="num">${esc(r.phone)}</a>` : "Non renseigné"}</p>
+          <p class="addr"><strong>Catégorie :</strong> Parapharmacie · Dermo-cosmétique &amp; Bien-être (hors médicaments)</p>
+          <p class="addr"><strong>GPS / Maps :</strong> ${r.lat != null ? `<span class="num">${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}</span> · ` : ""}<a href="${esc(r.google_maps_url)}" target="_blank" rel="noopener noreferrer">Ouvrir Google Maps</a></p>
+        </section>`
+      : "";
 
     const bodyHtml = `<main>
       <section class="hero"><div class="wrap">
@@ -947,7 +1051,9 @@ function main() {
       </div></section>
       <div class="wrap">
         ${isGarde ? `<div class="notice"><strong>Vérification recommandée :</strong> Planning du <span class="num">${esc(gardeDate)}</span> (${esc(r.garde_sources)}). Appelez avant de vous déplacer la nuit.</div>` : ""}
-        ${isPara ? `<div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Espace Parapharmacie :</strong> Vous êtes responsable de <strong>${esc(r.name)}</strong> ? <a href="/partenaires-parapharmacie/">Mettre à jour votre fiche ou activer le bouton WhatsApp</a>.</div>` : ""}
+        ${fichePratiqueHtml}
+        ${isPara ? `<div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Espace Parapharmacie (Loi 17-04) :</strong> Vous êtes responsable de <strong>${esc(r.name)}</strong> ? <a href="/partenaires-parapharmacie/?shop=${encodeURIComponent(r.name)}&city=${encodeURIComponent("Casablanca")}">Mettre à jour votre fiche ou activer le bouton WhatsApp</a>.</div>` : ""}
+        ${isPara && siblingParas.length ? `<h2>Autres parapharmacies à Casablanca</h2><div class="grid">${siblingParas.map((s) => renderCard(s, profilePathById.get(s.id), false)).join("")}</div>` : ""}
         <h2>Pharmacies de garde ouvertes à proximité aujourd'hui (${esc(gardeDate)})</h2>
         <div class="grid">${nearG.map((x) => renderCard(x.r, profilePathById.get(x.r.id), false, x.d)).join("")}</div>
       </div>
@@ -1043,6 +1149,7 @@ function main() {
       </div>
     </div></section>
     <div class="wrap">
+      <div id="shop-ctx" class="notice" style="display:none;background:var(--pa-s);border-color:#D8C8F6;font-weight:700"></div>
       <div class="notice"><strong>Conformité Loi marocaine n° 17-04 :</strong> Cet espace est réservé <strong>exclusivement aux parapharmacies, enseignes de dermo-cosmétique et bien-être (produits hors médicaments)</strong>. Aucune vente de médicaments sur ordonnance ni aucune mise en avant commerciale rémunérée n'est proposée aux pharmacies d'officine.</div>
       <h2>Portée nationale vérifiée sur Pharmacie24.ma</h2>
       <div class="chips">
@@ -1073,6 +1180,7 @@ function main() {
         </article>
       </div>
     </div>
+    <script>(function(){let q=new URLSearchParams(location.search),s=q.get("shop"),c=q.get("city"),b=document.getElementById("shop-ctx");if(!s||!b)return;let t=c?s+" ("+c+")":s;b.textContent="Fiche concernée : "+t;b.style.display="block";document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href="mailto:aymensarrar1@gmail.com?subject="+encodeURIComponent("Partenariat Parapharmacie: "+t)})})();</script>
   </main>`;
   writePage(
     "partenaires-parapharmacie/index.html",
@@ -1109,6 +1217,7 @@ function main() {
       </div>
     </div></section>
     <div class="wrap">
+      <div id="shop-ctx" class="notice" style="display:none;background:var(--pa-s);border-color:#D8C8F6;font-weight:700"></div>
       <div class="notice"><strong>مطابقة القانون المغربي رقم 17-04 :</strong> هذا الفضاء مخصص <strong>حصرياً لمتاجر البارافارماسي ومنتجات التجميل الطبي والرفاهية (منتجات خارج الأدوية)</strong>. لا يتم عرض أو بيع أي أدوية طبية، ولا تُقدّم أي إعلانات مدفوعة لصيدليات الحراسة أو الصيدليات العادية التزاماً بالقانون 17-04.</div>
       <h2>الانتشار الوطني على Pharmacie24.ma</h2>
       <div class="chips">
@@ -1139,6 +1248,7 @@ function main() {
         </article>
       </div>
     </div>
+    <script>(function(){let q=new URLSearchParams(location.search),s=q.get("shop"),c=q.get("city"),b=document.getElementById("shop-ctx");if(!s||!b)return;let t=c?s+" ("+c+")":s;b.textContent="Fiche concernée : "+t;b.style.display="block";document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{a.href="mailto:aymensarrar1@gmail.com?subject="+encodeURIComponent("Partenariat Parapharmacie: "+t)})})();</script>
   </main>`;
   writePage(
     "ar/partenaires-parapharmacie/index.html",
@@ -1263,7 +1373,7 @@ function main() {
     const marocBodyAr = `<main>
       <section class="hero"><div class="wrap">
         <div class="crumb"><a href="/">الرئيسية</a> / <span>صيدليات الحراسة في المغرب</span></div>
-        <h1>صيدليات الحراسة في المغرب اليوم (${esc(dateAr)}) — ${all16Cities.length} مدينة</h1>
+        <h1>صيدليات الحراسة في المغرب اليوم ${esc(dayAr)} · مفتوح الآن (${all16Cities.length} مدينة)</h1>
         <p class="lead">القائمة المحدثة لـ ${totalNationalGarde} صيدلية حراسة مفتوحة اليوم في أكبر ${all16Cities.length} مدينة مغربية (الدار البيضاء، الرباط، سلا، مراكش، طنجة، فاس، أكادير، مكناس، وجدة، القنيطرة، تطوان، المحمدية، الجديدة، بني ملال، آسفي والناظور) مع الهاتف المباشر و GPS ومشاركة واتساب.</p>
         <div class="cta-row">
           <a class="btn btn-g" href="/ar/pharmacies-de-garde/casablanca/">الدار البيضاء (${gardes.length} صيدلية)</a>
@@ -1297,8 +1407,8 @@ function main() {
       renderShell({
         lang: "ar",
         dir: "rtl",
-        title: `صيدليات الحراسة في المغرب اليوم (${gardeDate}) — ${all16Cities.length} مدينة (${totalNationalGarde} صيدلية مفتوحة)`,
-        description: `دليل صيدليات الحراسة المفتوحة اليوم في المغرب (${dateAr}) عبر 16 مدينة: الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة والمزيد.`,
+        title: `صيدليات الحراسة المغرب اليوم ${dayAr} · مفتوح الآن (${all16Cities.length} مدينة)`,
+        description: `صيدليات الحراسة في المغرب اليوم ${dayAr} · مفتوح الآن (${dateAr}) عبر 16 مدينة: الدار البيضاء، الرباط، مراكش، طنجة، فاس، أكادير، مكناس، وجدة والمزيد.`,
         canonicalPath: marocPathAr,
         altFrPath: marocPathFr,
         altArPath: marocPathAr,
@@ -1429,7 +1539,7 @@ function main() {
       const cityBodyAr = `<main>
         <section class="hero"><div class="wrap">
           <div class="crumb"><a href="/">الرئيسية</a> / <a href="${marocPathAr}">المغرب</a> / <span>${esc(city.name_ar)}</span></div>
-          <h1>صيدليات الحراسة في ${esc(city.name_ar)} اليوم (${items.length}) — ${esc(dateAr)}</h1>
+          <h1>صيدليات الحراسة في ${esc(city.name_ar)} اليوم ${esc(dayAr)} · مفتوح الآن (${items.length})</h1>
           <p class="lead">القائمة المحدثة لـ ${items.length} صيدلية حراسة مفتوحة اليوم في مدينة ${esc(city.name_ar)} (${count24} مفتوحة 24/24، ${countNight} ليلية، ${countDay} نهارية) مع أرقام الهاتف والموقع عبر Google Maps و Waze ومشاركة واتساب.</p>
           <div class="cta-row">
             <a class="btn btn-g" href="/?city=${city.slug}">🗺️ الخريطة التفاعلية لـ ${esc(city.name_ar)}</a>
@@ -1460,8 +1570,8 @@ function main() {
         renderShell({
           lang: "ar",
           dir: "rtl",
-          title: `صيدليات الحراسة في ${city.name_ar} اليوم (${gardeDate}) — ${items.length} صيدلية مفتوحة (24/24 والليل)`,
-          description: `قائمة ${items.length} صيدلية حراسة مفتوحة اليوم في ${city.name_ar} (${dateAr}) مع الهاتف و Google Maps و Waze.`,
+          title: `صيدليات الحراسة ${city.name_ar} اليوم ${dayAr} · مفتوح الآن (${items.length})`,
+          description: `صيدليات الحراسة في ${city.name_ar} اليوم ${dayAr} · مفتوح الآن (${dateAr}): ${items.length} صيدلية مفتوحة مع الهاتف و Google Maps و Waze.`,
           canonicalPath: cPathAr,
           altFrPath: cPathFr,
           altArPath: cPathAr,
@@ -1623,7 +1733,7 @@ function main() {
       const qBodyAr = `<main>
         <section class="hero"><div class="wrap">
           <div class="crumb"><a href="/">الرئيسية</a> / <a href="${parentCityAr}">${esc(city.name_ar)}</a> / <span>${esc(q.name_ar)}</span></div>
-          <h1>صيدلية الحراسة ${esc(q.name_ar)} ${esc(city.name_ar)} — اليوم (${esc(dateAr)})</h1>
+          <h1>صيدلية الحراسة ${esc(q.name_ar)} ${esc(city.name_ar)} — اليوم ${esc(dayAr)} · مفتوح الآن</h1>
           <p class="lead">دليل حي ${esc(q.name_ar)} في ${esc(city.name_ar)}: ${!isFallback ? matchedGardes.length : displayGardes.length} صيدلية حراسة و ${qPharmas.length} صيدلية موثقة مع الهاتف و Google Maps و Waze ومشاركة واتساب.</p>
           <div class="cta-row">
             <a class="btn btn-g" href="/?city=${city.slug}">🗺️ الخريطة التفاعلية لـ ${esc(city.name_ar)}</a>
@@ -1647,13 +1757,17 @@ function main() {
         </div>
       </main>`;
 
+      let nqTitleAr = `صيدلية الحراسة ${q.name_ar} ${city.name_ar} اليوم ${dayAr} · مفتوح الآن`;
+      if (nqTitleAr.length > 75) nqTitleAr = `حراسة ${q.name_ar} ${city.name_ar} اليوم ${dayAr} · مفتوح الآن`;
+      if (nqTitleAr.length > 75) nqTitleAr = `${q.name_ar} ${city.name_ar} اليوم ${dayAr} · مفتوح الآن`;
+
       writePage(
         `ar/pharmacies-de-garde/${city.slug}/${q.slug}/index.html`,
         renderShell({
           lang: "ar",
           dir: "rtl",
-          title: `صيدلية الحراسة ${q.name_ar} ${city.name_ar} اليوم (${gardeDate}) — ${qPharmas.length} صيدلية`,
-          description: `دليل صيدليات الحراسة و ${qPharmas.length} صيدلية موثقة في حي ${q.name_ar} بمدينة ${city.name_ar} اليوم (${dateAr}) مع الهاتف و GPS.`,
+          title: nqTitleAr,
+          description: `صيدلية الحراسة ${q.name_ar} ${city.name_ar} اليوم ${dayAr} · مفتوح الآن (${dateAr}): ${!isFallback ? matchedGardes.length : displayGardes.length} صيدلية حراسة و ${qPharmas.length} صيدلية موثقة مع الهاتف و GPS.`,
           canonicalPath: qPathAr,
           altFrPath: qPathFr,
           altArPath: qPathAr,
@@ -1989,6 +2103,13 @@ function main() {
             { "@type": "ListItem", position: 3, name: p.name, item: canonical },
           ],
         };
+        const locLabel = p.quartier && normMatch(p.quartier) !== normMatch(city.name_fr)
+          ? `${p.quartier}, ${city.name_fr}`
+          : city.name_fr;
+        const siblingParas = cParas
+          .filter((x) => x.id !== p.id && x.quartier === p.quartier)
+          .concat(cParas.filter((x) => x.id !== p.id && x.quartier !== p.quartier))
+          .slice(0, 6);
         const pBody = `<main>
           <section class="hero"><div class="wrap">
             <div class="crumb">
@@ -2009,7 +2130,16 @@ function main() {
             </div>
           </div></section>
           <div class="wrap">
-            <div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Espace Parapharmacie (Loi 17-04) :</strong> Vous gérez <strong>${esc(p.name)}</strong> ? <a href="/partenaires-parapharmacie/">Activez votre fiche vérifiée et bouton WhatsApp dès 290 DH/mois</a>.</div>
+            <section class="card para" style="margin:14px 0">
+              <h2 style="margin:0 0 6px">Fiche pratique — ${esc(p.name)}</h2>
+              <p class="addr"><strong>Adresse :</strong> ${esc(rec.address)}, ${esc(city.name_fr)}</p>
+              <p class="addr"><strong>Quartier / Ville :</strong> ${esc(locLabel)}</p>
+              <p class="addr"><strong>Téléphone :</strong> ${telClean ? `<a href="tel:${esc(telClean)}" class="num">${esc(p.phone)}</a>` : "Non renseigné"}</p>
+              <p class="addr"><strong>Catégorie :</strong> Parapharmacie · Dermo-cosmétique &amp; Bien-être (hors médicaments)</p>
+              <p class="addr"><strong>GPS / Maps :</strong> ${p.lat != null ? `<span class="num">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</span> · ` : ""}<a href="${esc(p.google_maps_url)}" target="_blank" rel="noopener noreferrer">Ouvrir Google Maps</a></p>
+            </section>
+            <div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Espace Parapharmacie (Loi 17-04) :</strong> Vous gérez <strong>${esc(p.name)}</strong> ? <a href="/partenaires-parapharmacie/?shop=${encodeURIComponent(p.name)}&city=${encodeURIComponent(city.name_fr)}">Activez votre fiche vérifiée et bouton WhatsApp dès 290 DH/mois</a>.</div>
+            ${siblingParas.length ? `<h2>Autres parapharmacies à ${esc(city.name_fr)}</h2><div class="grid">${siblingParas.map((s) => renderCard({ ...s, category: "parapharmacy", name_ar: "" }, nationalParaProfilePathById.get(s.id), false, null, city.name_fr, city.name_ar)).join("")}</div>` : ""}
             ${cityGardes.length ? `<h2>Pharmacies de garde à ${esc(city.name_fr)} aujourd'hui (${esc(gardeDate)})</h2><div class="grid">${cityGardes.map((g) => renderCityGardeCard(g, city.name_fr, city.name_ar, false)).join("")}</div>` : ""}
           </div>
         </main>`;
@@ -2019,8 +2149,8 @@ function main() {
           renderShell({
             lang: "fr",
             dir: "ltr",
-            title: `${p.name} (${city.name_fr}) — Parapharmacie · Adresse & Itinéraire`,
-            description: `${p.name} à ${city.name_fr} : ${rec.address}.${p.phone ? ` Tél : ${p.phone}.` : ""} Itinéraire Google Maps et Waze.`,
+            title: `${p.name} (${locLabel}) — Parapharmacie · Adresse, Téléphone & Plan`,
+            description: `${p.name} à ${locLabel} : ${rec.address}.${p.phone ? ` Tél : ${p.phone}.` : ""} Itinéraire Google Maps et Waze.`,
             canonicalPath: pPath,
             altFrPath: pPath,
             altArPath: null,

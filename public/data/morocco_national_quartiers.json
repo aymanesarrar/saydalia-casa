@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-22T19:12:55.488734+00:00",
-  "cities_count": 6,
-  "total_quartiers": 52,
+  "generated_at_utc": "2026-12-24T23:12:13.034809+00:00",
+  "cities_count": 15,
+  "total_quartiers": 68,
   "cities": [
     {
       "slug": "rabat",
@@ -3214,12 +3214,12 @@
             {
               "name": "Pharmacie Lkssour",
               "quartier": "Amerchich",
-              "address": "10, lot. el hamra amerchich, derriere caf? malizia (hay lakssour) fin av. allal el fassi",
+              "address": "10, lot. el hamra amerchich, derriere café malizia (hay lakssour) fin av. allal el fassi",
               "phone": "05 24 33 16 12",
               "website": "",
               "lat": null,
               "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Lkssour%2C+10%2C+lot.+el+hamra+amerchich%2C+derriere+caf%3F+malizia+%28hay+lakssour%29+fin+av.+allal+el+fassi%2C+Marrakech%2C+Morocco",
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Lkssour%2C+10%2C+lot.+el+hamra+amerchich%2C+derriere+caf%C3%A9+malizia+%28hay+lakssour%29+fin+av.+allal+el+fassi%2C+Marrakech%2C+Morocco",
               "sources": "ag_pharmacies"
             }
           ]
@@ -3303,7 +3303,7 @@
           "slug": "mesnana",
           "name_fr": "Mesnana",
           "name_ar": "مسنانة",
-          "pharmacy_count": 14,
+          "pharmacy_count": 16,
           "pharmacies": [
             {
               "name": "Al Bayrouni",
@@ -3358,6 +3358,17 @@
               "lat": null,
               "lon": null,
               "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ouahid%2C+39%2C+hay+boutrika%2C+mesnana+ii+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Balsam",
+              "quartier": "Mesnana",
+              "address": "Route de rabat. azib hadj kaddour. rue entre marjan et mesnana. derrière le café oualid, 90000 tanger - maroc",
+              "phone": "05 39 31 76 77",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Balsam%2C+Route+de+rabat.+azib+hadj+kaddour.+rue+entre+marjan+et+mesnana.+derri%C3%A8re+le+caf%C3%A9+oualid%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
               "sources": "ag_pharmacies"
             },
             {
@@ -3416,6 +3427,17 @@
               "sources": "ag_pharmacies"
             },
             {
+              "name": "Pharmacie Masjid Al Mouhit",
+              "quartier": "Mesnana",
+              "address": "Lot. al mohit, 173, mesnana, 90000 tanger - maroc",
+              "phone": "05 39 38 26 57",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Masjid+Al+Mouhit%2C+Lot.+al+mohit%2C+173%2C+mesnana%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
               "name": "Pharmacie Massira",
               "quartier": "Mesnana",
               "address": "Khandak romane, hay mesnana, 90000 tanger - maroc",
@@ -3462,11 +3484,151 @@
           ]
         },
         {
+          "slug": "beni-makada",
+          "name_fr": "Beni Makada",
+          "name_ar": "بني مكادة",
+          "pharmacy_count": 11,
+          "pharmacies": [
+            {
+              "name": "Beni Makada",
+              "quartier": "Beni Makada",
+              "address": "152, avenue mly slimane, béni makada 90000 tanger - maroc",
+              "phone": "05 39 95 18 38",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Beni+Makada%2C+152%2C+avenue+mly+slimane%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Hay Ouarda",
+              "quartier": "Beni Makada",
+              "address": "3, avenue moulay ali chéri, lot 48, béni makada 90000 tanger - maroc",
+              "phone": "05 39 31 67 24",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hay+Ouarda%2C+3%2C+avenue+moulay+ali+ch%C3%A9ri%2C+lot+48%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Ibn Barrajan",
+              "quartier": "Beni Makada",
+              "address": "77, avenue principale jirari iii, béni makada 90000 tanger - maroc",
+              "phone": "05 39 95 44 23",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ibn+Barrajan%2C+77%2C+avenue+principale+jirari+iii%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Ifriquia",
+              "quartier": "Beni Makada",
+              "address": "44, avenue mly. ali chérif, béni makada 90000 tanger - maroc",
+              "phone": "05 39 95 31 97",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ifriquia%2C+44%2C+avenue+mly.+ali+ch%C3%A9rif%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Jirari",
+              "quartier": "Beni Makada",
+              "address": "77, avenue principale jirari iii, béni makada 90000 tanger - maroc",
+              "phone": "05 39 93 13 56",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Jirari%2C+77%2C+avenue+principale+jirari+iii%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Laazifat",
+              "quartier": "Beni Makada",
+              "address": "Rue fatima zohra, quartier bouhout béni makada 90000 tanger - maroc",
+              "phone": "05 39 95 67 58",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Laazifat%2C+Rue+fatima+zohra%2C+quartier+bouhout+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Fahs",
+              "quartier": "Beni Makada",
+              "address": "10, rue 36, jirari 2, béni makada, 90000 tanger - maroc",
+              "phone": "05 39 95 00 63",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Fahs%2C+10%2C+rue+36%2C+jirari+2%2C+b%C3%A9ni+makada%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Amalat Beni Makada",
+              "quartier": "Beni Makada",
+              "address": "Avenue principale gorziana, bir aharchoun, 90000 tanger - maroc",
+              "phone": "05 39 95 36 64",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Amalat+Beni+Makada%2C+Avenue+principale+gorziana%2C+bir+aharchoun%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Mabrouki",
+              "quartier": "Beni Makada",
+              "address": "16, avenue moulay ali chérif, béni makada 90000 tanger - maroc",
+              "phone": "05 39 95 88 78",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Mabrouki%2C+16%2C+avenue+moulay+ali+ch%C3%A9rif%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Zouitina",
+              "quartier": "Beni Makada",
+              "address": "Quartier farah nr.52, béni makada, 90000 tanger - maroc",
+              "phone": "05 39 35 25 51",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Zouitina%2C+Quartier+farah+nr.52%2C+b%C3%A9ni+makada%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Sania",
+              "quartier": "Beni Makada",
+              "address": "2 bis, rue 3 sania, béni makada 90000 tanger - maroc",
+              "phone": "05 39 36 13 30",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Sania%2C+2+bis%2C+rue+3+sania%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
           "slug": "mghogha",
           "name_fr": "Mghogha",
           "name_ar": "مغوغة",
-          "pharmacy_count": 9,
+          "pharmacy_count": 10,
           "pharmacies": [
+            {
+              "name": "Al Raha",
+              "quartier": "Mghogha",
+              "address": "140 b, route de tétouan, mghogha sghira, 90000 tanger - maroc",
+              "phone": "05 39 36 33 86",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Al+Raha%2C+140+b%2C+route+de+t%C3%A9touan%2C+mghogha+sghira%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
             {
               "name": "Masjid Mabrouka",
               "quartier": "Mghogha",
@@ -3569,95 +3731,10 @@
           ]
         },
         {
-          "slug": "beni-makada",
-          "name_fr": "Beni Makada",
-          "name_ar": "بني مكادة",
-          "pharmacy_count": 7,
-          "pharmacies": [
-            {
-              "name": "Beni Makada",
-              "quartier": "Beni Makada",
-              "address": "152, avenue mly slimane, béni makada 90000 tanger - maroc",
-              "phone": "05 39 95 18 38",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Beni+Makada%2C+152%2C+avenue+mly+slimane%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            },
-            {
-              "name": "Ibn Barrajan",
-              "quartier": "Beni Makada",
-              "address": "77, avenue principale jirari iii, béni makada 90000 tanger - maroc",
-              "phone": "05 39 95 44 23",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ibn+Barrajan%2C+77%2C+avenue+principale+jirari+iii%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            },
-            {
-              "name": "Ifriquia",
-              "quartier": "Beni Makada",
-              "address": "44, avenue mly. ali chérif, béni makada 90000 tanger - maroc",
-              "phone": "05 39 95 31 97",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ifriquia%2C+44%2C+avenue+mly.+ali+ch%C3%A9rif%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            },
-            {
-              "name": "Laazifat",
-              "quartier": "Beni Makada",
-              "address": "Rue fatima zohra, quartier bouhout béni makada 90000 tanger - maroc",
-              "phone": "05 39 95 67 58",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Laazifat%2C+Rue+fatima+zohra%2C+quartier+bouhout+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            },
-            {
-              "name": "Pharmacie Amalat Beni Makada",
-              "quartier": "Beni Makada",
-              "address": "Avenue principale gorziana, bir aharchoun, 90000 tanger - maroc",
-              "phone": "05 39 95 36 64",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Amalat+Beni+Makada%2C+Avenue+principale+gorziana%2C+bir+aharchoun%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            },
-            {
-              "name": "Pharmacie Zouitina",
-              "quartier": "Beni Makada",
-              "address": "Quartier farah nr.52, béni makada, 90000 tanger - maroc",
-              "phone": "05 39 35 25 51",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Zouitina%2C+Quartier+farah+nr.52%2C+b%C3%A9ni+makada%2C+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            },
-            {
-              "name": "Sania",
-              "quartier": "Beni Makada",
-              "address": "2 bis, rue 3 sania, béni makada 90000 tanger - maroc",
-              "phone": "05 39 36 13 30",
-              "website": "",
-              "lat": null,
-              "lon": null,
-              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Sania%2C+2+bis%2C+rue+3+sania%2C+b%C3%A9ni+makada+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
-              "sources": "ag_pharmacies"
-            }
-          ]
-        },
-        {
           "slug": "branes",
           "name_fr": "Branes",
           "name_ar": "البرانس",
-          "pharmacy_count": 6,
+          "pharmacy_count": 7,
           "pharmacies": [
             {
               "name": "Assafwa",
@@ -3701,6 +3778,17 @@
               "lat": null,
               "lon": null,
               "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ibn+Batouta%2C+134a+%2C+rue+ibn+ardounn%2C+branes+i+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Branes 2",
+              "quartier": "Branes",
+              "address": "Avenue, ibn abi zare, branes ii 90000 tanger - maroc",
+              "phone": "05 39 31 63 44",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Branes+2%2C+Avenue%2C+ibn+abi+zare%2C+branes+ii+90000+tanger+-+maroc%2C+Tanger%2C+Morocco",
               "sources": "ag_pharmacies"
             },
             {
@@ -7904,6 +7992,2021 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "meknes",
+      "name_fr": "Meknès",
+      "name_ar": "مكناس",
+      "center": [
+        33.8935,
+        -5.5473
+      ],
+      "quartiers_count": 7,
+      "quartiers": [
+        {
+          "slug": "wislane",
+          "name_fr": "Wislane",
+          "name_ar": "ويسلان",
+          "pharmacy_count": 9,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Al Hikma",
+              "quartier": "Wislane",
+              "address": "63, rue nador, hay salam, ouislane",
+              "phone": "05 35 54 88 35",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Hikma%2C+63%2C+rue+nador%2C+hay+salam%2C+ouislane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Mahaj",
+              "quartier": "Wislane",
+              "address": "120 lotiss. riad al omrane tranche 2 ouislane",
+              "phone": "06 24 58 98 24",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Mahaj%2C+120+lotiss.+riad+al+omrane+tranche+2+ouislane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Wahda",
+              "quartier": "Wislane",
+              "address": "hay ouislane lot el wahda n°692",
+              "phone": "05 35 54 94 42",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Wahda%2C+hay+ouislane+lot+el+wahda+n%C2%B0692%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Arrahma",
+              "quartier": "Wislane",
+              "address": "86 lotiss. riad ouislane -",
+              "phone": "06 25 09 42 44",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Arrahma%2C+86+lotiss.+riad+ouislane+-%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Arredouane",
+              "quartier": "Wislane",
+              "address": "606 lotiss. riad ouislane - mag.1",
+              "phone": "06 50 46 94 12",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Arredouane%2C+606+lotiss.+riad+ouislane+-+mag.1%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Asrar Assiha",
+              "quartier": "Wislane",
+              "address": "3 riad al omrane resid assafaa tranche 1 ouislane",
+              "phone": "06 65 10 49 22",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Asrar+Assiha%2C+3+riad+al+omrane+resid+assafaa+tranche+1+ouislane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Dkhissa Ouislane",
+              "quartier": "Wislane",
+              "address": "26 lotiss. addoha",
+              "phone": "06 63 28 98 28",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Dkhissa+Ouislane%2C+26+lotiss.+addoha%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ouislane",
+              "quartier": "Wislane",
+              "address": "47 bd massira el khadra ouislane",
+              "phone": "05 35 54 90 71",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ouislane%2C+47+bd+massira+el+khadra+ouislane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Espace Santé",
+              "quartier": "Wislane",
+              "address": "162 bd massira el khadra hay ouislane",
+              "phone": "",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Espace+Sant%C3%A9%2C+162+bd+massira+el+khadra+hay+ouislane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "bassatine",
+          "name_fr": "Bassatine",
+          "name_ar": "البساتين",
+          "pharmacy_count": 7,
+          "pharmacies": [
+            {
+              "name": "Pharmacie 15 Mars",
+              "quartier": "Bassatine",
+              "address": "23 lotiss. al bassatine - fathallah 3 wislame",
+              "phone": "05 35 50 60 00",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+15+Mars%2C+23+lotiss.+al+bassatine+-+fathallah+3+wislame%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Achouhada",
+              "quartier": "Bassatine",
+              "address": "hay al bassatine 7 tranche 3 rte bougaraa",
+              "phone": "05 35 50 29 72",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Achouhada%2C+hay+al+bassatine+7+tranche+3+rte+bougaraa%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ain Slougui",
+              "quartier": "Bassatine",
+              "address": "lotiss. al bassatine alem extention 5 n°16",
+              "phone": "05 35 50 15 41",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ain+Slougui%2C+lotiss.+al+bassatine+alem+extention+5+n%C2%B016%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Mouna",
+              "quartier": "Bassatine",
+              "address": "Hay al bassatine",
+              "phone": "05 35 50 05 70",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Mouna%2C+Hay+al+bassatine%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlAmane",
+              "quartier": "Bassatine",
+              "address": "Hay al bassatine, sect c rue 6, secteur c prés du dispensaire et de la percéption",
+              "phone": "05 35 50 30 87",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlAmane%2C+Hay+al+bassatine%2C+sect+c+rue+6%2C+secteur+c+pr%C3%A9s+du+dispensaire+et+de+la+perc%C3%A9ption%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Oum El Ghait",
+              "quartier": "Bassatine",
+              "address": "hay al bassatine rue 22 n°42 olm",
+              "phone": "05 35 50 13 53",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Oum+El+Ghait%2C+hay+al+bassatine+rue+22+n%C2%B042+olm%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie In Yansorkom Allah",
+              "quartier": "Bassatine",
+              "address": "35 lotiss. al bassatine",
+              "phone": "",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+In+Yansorkom+Allah%2C+35+lotiss.+al+bassatine%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "toulal",
+          "name_fr": "Toulal",
+          "name_ar": "تولال",
+          "pharmacy_count": 7,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Al Assil",
+              "quartier": "Toulal",
+              "address": "lotiss. el assil - autre ville addoha riad toulal",
+              "phone": "05 35 55 61 29",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Assil%2C+lotiss.+el+assil+-+autre+ville+addoha+riad+toulal%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Assakina 5",
+              "quartier": "Toulal",
+              "address": "2 hay toulal - autre ville imm e mag.20",
+              "phone": "06 48 56 99 43",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Assakina+5%2C+2+hay+toulal+-+autre+ville+imm+e+mag.20%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie du Croissant",
+              "quartier": "Toulal",
+              "address": "Hay toulal, rue 1 n°103/105",
+              "phone": "05 35 55 94 73",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+du+Croissant%2C+Hay+toulal%2C+rue+1+n%C2%B0103%2F105%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Pharmaassal",
+              "quartier": "Toulal",
+              "address": "Riad toulal 2 immeuble 3 saknia",
+              "phone": "05 35 55 31 12",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Pharmaassal%2C+Riad+toulal+2+immeuble+3+saknia%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Rhribi",
+              "quartier": "Toulal",
+              "address": "hay toulal rue 1 n°262",
+              "phone": "05 35 55 94 92",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Rhribi%2C+hay+toulal+rue+1+n%C2%B0262%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Toulal",
+              "quartier": "Toulal",
+              "address": "hay toulal lot el fath",
+              "phone": "05 35 55 48 21",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Toulal%2C+hay+toulal+lot+el+fath%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Bahajji",
+              "quartier": "Toulal",
+              "address": "655 x hay riad toulal",
+              "phone": "",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Bahajji%2C+655+x+hay+riad+toulal%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "zitoune",
+          "name_fr": "Zitoune",
+          "name_ar": "الزيتون",
+          "pharmacy_count": 6,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Chracher",
+              "quartier": "Zitoune",
+              "address": "Route côtoyant muraille my smail joignant fac des sciences bab kbich zitoune",
+              "phone": "05 35 53 92 79",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Chracher%2C+Route+c%C3%B4toyant+muraille+my+smail+joignant+fac+des+sciences+bab+kbich+zitoune%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Kettani",
+              "quartier": "Zitoune",
+              "address": "92 riad zitoune resid. omrane",
+              "phone": "05 35 46 43 55",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Kettani%2C+92+riad+zitoune+resid.+omrane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie L'universit?",
+              "quartier": "Zitoune",
+              "address": "Av ahmed ben hammad dighoussi entre jaber ibn hayane et la faculté des sciences - zitoune",
+              "phone": "05 35 53 74 35",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+L%27universit%3F%2C+Av+ahmed+ben+hammad+dighoussi+entre+jaber+ibn+hayane+et+la+facult%C3%A9+des+sciences+-+zitoune%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Le Jasmin",
+              "quartier": "Zitoune",
+              "address": "Lotiss. riad zitoune, b.e. n°7",
+              "phone": "05 35 46 77 78",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Le+Jasmin%2C+Lotiss.+riad+zitoune%2C+b.e.+n%C2%B07%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Palais AlMansour",
+              "quartier": "Zitoune",
+              "address": "Ex pharmacie m'hmdi avenue chaouia près de hri al mansour roua - zitoune",
+              "phone": "05 35 55 13 66",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Palais+AlMansour%2C+Ex+pharmacie+m%27hmdi+avenue+chaouia+pr%C3%A8s+de+hri+al+mansour+roua+-+zitoune%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Principal Zitoune",
+              "quartier": "Zitoune",
+              "address": "52 bd abdelkrim khattabi - autre ville",
+              "phone": "05 30 10 23 72",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Principal+Zitoune%2C+52+bd+abdelkrim+khattabi+-+autre+ville%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "sidi-said",
+          "name_fr": "Sidi Saïd",
+          "name_ar": "سيدي سعيد",
+          "pharmacy_count": 5,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Avenue de Hôpital S.S",
+              "quartier": "Sidi Saïd",
+              "address": "1, hay sidi bouzekri, dar alkorane",
+              "phone": "05 35 55 37 05",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Avenue+de+H%C3%B4pital+S.S%2C+1%2C+hay+sidi+bouzekri%2C+dar+alkorane%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Chorafas",
+              "quartier": "Sidi Saïd",
+              "address": "27 bd annasr sidi saîd",
+              "phone": "05 35 53 72 04",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Chorafas%2C+27+bd+annasr+sidi+sa%C3%AEd%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Faris",
+              "quartier": "Sidi Saïd",
+              "address": "30 lotiss. fares hay sidi said",
+              "phone": "05 35 45 11 68",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Faris%2C+30+lotiss.+fares+hay+sidi+said%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Gare Routière",
+              "quartier": "Sidi Saïd",
+              "address": "Lotiss oualili - a coté de la banque marocaine du commerce extérieur bmce-bank sidi said",
+              "phone": "05 35 55 54 74",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Gare+Routi%C3%A8re%2C+Lotiss+oualili+-+a+cot%C3%A9+de+la+banque+marocaine+du+commerce+ext%C3%A9rieur+bmce-bank+sidi+said%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Hay Assalam",
+              "quartier": "Sidi Saïd",
+              "address": "134 hay zerhounia extention iii sidi said",
+              "phone": "05 35 55 94 99",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Hay+Assalam%2C+134+hay+zerhounia+extention+iii+sidi+said%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "hamria",
+          "name_fr": "Hamria",
+          "name_ar": "حمرية",
+          "pharmacy_count": 4,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Al Masjid",
+              "quartier": "Hamria",
+              "address": "132, avenue des far face mosquée iran route des fès hamria",
+              "phone": "05 35 52 08 43",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Masjid%2C+132%2C+avenue+des+far+face+mosqu%C3%A9e+iran+route+des+f%C3%A8s+hamria%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Hassan 1er",
+              "quartier": "Hamria",
+              "address": "Résidnce 20 août (oncf) avenue hassan 1er à 300m du bain turc - hamria",
+              "phone": "05 35 40 13 32",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Hassan+1er%2C+R%C3%A9sidnce+20+ao%C3%BBt+%28oncf%29+avenue+hassan+1er+%C3%A0+300m+du+bain+turc+-+hamria%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Hôtel De Ville",
+              "quartier": "Hamria",
+              "address": "2 place 2 septembre face hôtel de ville hamria",
+              "phone": "05 35 52 25 50",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+H%C3%B4tel+De+Ville%2C+2+place+2+septembre+face+h%C3%B4tel+de+ville+hamria%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie La Santé",
+              "quartier": "Hamria",
+              "address": "Immeuble 60 avenue allal ben abdellah face assurances al wataniya - hamria",
+              "phone": "05 35 52 10 45",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+La+Sant%C3%A9%2C+Immeuble+60+avenue+allal+ben+abdellah+face+assurances+al+wataniya+-+hamria%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "marjane",
+          "name_fr": "Marjane",
+          "name_ar": "مرجان",
+          "pharmacy_count": 4,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Annajat",
+              "quartier": "Marjane",
+              "address": "Hay marjane 6, bab bettioui n°170. à coté bis de l'atlas. près maisons des vieillards, 20m de cimetière",
+              "phone": "05 35 53 62 87",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Annajat%2C+Hay+marjane+6%2C+bab+bettioui+n%C2%B0170.+%C3%A0+cot%C3%A9+bis+de+l%27atlas.+pr%C3%A8s+maisons+des+vieillards%2C+20m+de+cimeti%C3%A8re%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Basma",
+              "quartier": "Marjane",
+              "address": "59 hay marjane 2 rte agourai",
+              "phone": "05 35 46 72 33",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Basma%2C+59+hay+marjane+2+rte+agourai%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Granada",
+              "quartier": "Marjane",
+              "address": "Route marjane prés de café rozalinda de 100m et plus proche de café diamond - marjane 2",
+              "phone": "05 35 56 75 56",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Granada%2C+Route+marjane+pr%C3%A9s+de+caf%C3%A9+rozalinda+de+100m+et+plus+proche+de+caf%C3%A9+diamond+-+marjane+2%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Rabha",
+              "quartier": "Marjane",
+              "address": "hay marjane 1 tranche 1 n°22",
+              "phone": "05 35 46 77 98",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Rabha%2C+hay+marjane+1+tranche+1+n%C2%B022%2C+Mekn%C3%A8s%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "oujda",
+      "name_fr": "Oujda",
+      "name_ar": "وجدة",
+      "center": [
+        34.6814,
+        -1.9086
+      ],
+      "quartiers_count": 1,
+      "quartiers": [
+        {
+          "slug": "lazaret",
+          "name_fr": "Lazaret",
+          "name_ar": "لازاري",
+          "pharmacy_count": 8,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Abi Inane Lazaret",
+              "quartier": "Lazaret",
+              "address": "hay essalam lotiss. hamdi n°11 rte alfath",
+              "phone": "05 36 74 14 75",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Abi+Inane+Lazaret%2C+hay+essalam+lotiss.+hamdi+n%C2%B011+rte+alfath%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Afilal",
+              "quartier": "Lazaret",
+              "address": "352 hay lebyayed lazaret",
+              "phone": "05 36 74 74 23",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Afilal%2C+352+hay+lebyayed+lazaret%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlHikma",
+              "quartier": "Lazaret",
+              "address": "10 rue bouknadel lotiss. hila lazaret",
+              "phone": "05 36 74 32 84",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlHikma%2C+10+rue+bouknadel+lotiss.+hila+lazaret%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Dhar Lamhala Lazaret",
+              "quartier": "Lazaret",
+              "address": "55 bd. allal el fassi",
+              "phone": "05 36 74 02 25",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Dhar+Lamhala+Lazaret%2C+55+bd.+allal+el+fassi%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Mrabet",
+              "quartier": "Lazaret",
+              "address": "13 x lotiss. mouhoub rte el aouina lazaret",
+              "phone": "05 36 74 91 19",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Mrabet%2C+13+x+lotiss.+mouhoub+rte+el+aouina+lazaret%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Kabbaj du Rif",
+              "quartier": "Lazaret",
+              "address": "53 rue zaïr dhar lamhalla lazaret",
+              "phone": "05 36 74 86 32",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Kabbaj+du+Rif%2C+53+rue+za%C3%AFr+dhar+lamhalla+lazaret%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie les Jardins de Lazaret",
+              "quartier": "Lazaret",
+              "address": "66 dhar lamahala lot les jardins de lazaret",
+              "phone": "05 36 73 13 93",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+les+Jardins+de+Lazaret%2C+66+dhar+lamahala+lot+les+jardins+de+lazaret%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Oued Eddahab",
+              "quartier": "Lazaret",
+              "address": "7 bd. oued eddahab lot. el wafa hay lazaret",
+              "phone": "05 36 74 13 62",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Oued+Eddahab%2C+7+bd.+oued+eddahab+lot.+el+wafa+hay+lazaret%2C+Oujda%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "kenitra",
+      "name_fr": "Kénitra",
+      "name_ar": "القنيطرة",
+      "center": [
+        34.261,
+        -6.5802
+      ],
+      "quartiers_count": 3,
+      "quartiers": [
+        {
+          "slug": "saknia",
+          "name_fr": "Saknia",
+          "name_ar": "الساكنية",
+          "pharmacy_count": 40,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Al Ghofrane",
+              "quartier": "Saknia",
+              "address": "568 hay saknia wafaa3",
+              "phone": "05 37 38 53 23",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Ghofrane%2C+568+hay+saknia+wafaa3%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Ghofrane Saloua",
+              "quartier": "Saknia",
+              "address": "568 hay saknia wafaa3",
+              "phone": "06 30 73 43 70",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Ghofrane+Saloua%2C+568+hay+saknia+wafaa3%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Khayr",
+              "quartier": "Saknia",
+              "address": "hay saknia lotiss. alamal 1 n°1953 ouled arafa",
+              "phone": "05 30 13 69 45",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Khayr%2C+hay+saknia+lotiss.+alamal+1+n%C2%B01953+ouled+arafa%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Maghreb Arabi",
+              "quartier": "Saknia",
+              "address": "1791, bd massira el khadra, lotiss. alwafa i saknia",
+              "phone": "05 37 38 02 67",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Maghreb+Arabi%2C+1791%2C+bd+massira+el+khadra%2C+lotiss.+alwafa+i+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Masjid",
+              "quartier": "Saknia",
+              "address": "Rue 91. n° 90. bam. 8-ème arrondissement. labita",
+              "phone": "05 37 38 07 05",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Masjid%2C+Rue+91.+n%C2%B0+90.+bam.+8-%C3%A8me+arrondissement.+labita%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Moussala",
+              "quartier": "Saknia",
+              "address": "Mcdonalds, route sakniya, vers ista maamoura",
+              "phone": "07 00 80 52 67",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Moussala%2C+Mcdonalds%2C+route+sakniya%2C+vers+ista+maamoura%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Oumouma",
+              "quartier": "Saknia",
+              "address": "hay al irchad n°863 saknia",
+              "phone": "05 37 38 35 32",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Oumouma%2C+hay+al+irchad+n%C2%B0863+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Alhamdo-Lilah",
+              "quartier": "Saknia",
+              "address": "Lotiss. haj mansour, lot 12, sect. c, saknia",
+              "phone": "05 37 39 18 77",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Alhamdo-Lilah%2C+Lotiss.+haj+mansour%2C+lot+12%2C+sect.+c%2C+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlMaghrib (du Maroc)",
+              "quartier": "Saknia",
+              "address": "hay al fath n°1",
+              "phone": "05 37 38 15 25",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlMaghrib+%28du+Maroc%29%2C+hay+al+fath+n%C2%B01%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlMouna",
+              "quartier": "Saknia",
+              "address": "lotiss. assafa rue 5 lot. 155",
+              "phone": "05 37 39 06 92",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlMouna%2C+lotiss.+assafa+rue+5+lot.+155%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlMoustaoussaf",
+              "quartier": "Saknia",
+              "address": "hay ennour rue 100 lot. 909 n°52 saknia",
+              "phone": "05 37 38 60 65",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlMoustaoussaf%2C+hay+ennour+rue+100+lot.+909+n%C2%B052+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Arrohama",
+              "quartier": "Saknia",
+              "address": "454 lotiss. el wafa souk sebt",
+              "phone": "05 37 38 31 36",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Arrohama%2C+454+lotiss.+el+wafa+souk+sebt%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Arzak",
+              "quartier": "Saknia",
+              "address": "1208, lotiss. amal , ouled arafa saknia",
+              "phone": "05 37 39 14 16",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Arzak%2C+1208%2C+lotiss.+amal+%2C+ouled+arafa+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Assafar",
+              "quartier": "Saknia",
+              "address": "Avenue al alama, près du hammam talmouste",
+              "phone": "06 58 43 01 90",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Assafar%2C+Avenue+al+alama%2C+pr%C3%A8s+du+hammam+talmouste%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Assam Omar",
+              "quartier": "Saknia",
+              "address": "Route de tanger rue 2 n°5",
+              "phone": "05 37 37 72 84",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Assam+Omar%2C+Route+de+tanger+rue+2+n%C2%B05%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Badr",
+              "quartier": "Saknia",
+              "address": "3 bd massira el khadra",
+              "phone": "05 37 38 01 41",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Badr%2C+3+bd+massira+el+khadra%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Balsam",
+              "quartier": "Saknia",
+              "address": "hay arrajaa fi allah rue 57 n°2975 saknia",
+              "phone": "05 37 39 17 13",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Balsam%2C+hay+arrajaa+fi+allah+rue+57+n%C2%B02975+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Bella",
+              "quartier": "Saknia",
+              "address": "Marjane kénitra , b 9 km 120,29",
+              "phone": "05 37 39 56 39",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Bella%2C+Marjane+k%C3%A9nitra+%2C+b+9+km+120%2C29%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Chark Al Madina",
+              "quartier": "Saknia",
+              "address": "Lotiss. el wafa 1320 local n°4",
+              "phone": "06 08 55 61 41",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Chark+Al+Madina%2C+Lotiss.+el+wafa+1320+local+n%C2%B04%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Chiadmi",
+              "quartier": "Saknia",
+              "address": "lotiss. al amal 2 o/arfa n°2475",
+              "phone": "05 37 39 22 83",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Chiadmi%2C+lotiss.+al+amal+2+o%2Farfa+n%C2%B02475%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Dar Al Amal",
+              "quartier": "Saknia",
+              "address": "Immeuble al oumrane, ouled arfa, a coté du 9 eme arrondissement de police",
+              "phone": "05 37 38 14 97",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Dar+Al+Amal%2C+Immeuble+al+oumrane%2C+ouled+arfa%2C+a+cot%C3%A9+du+9+eme+arrondissement+de+police%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie de l'hôpital",
+              "quartier": "Saknia",
+              "address": "4 bd massira el khadra",
+              "phone": "05 37 38 10 37",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+de+l%27h%C3%B4pital%2C+4+bd+massira+el+khadra%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Doha Assam",
+              "quartier": "Saknia",
+              "address": "125 lotiss. assam résid. imane mag.4 q. el kartoune",
+              "phone": "05 30 13 21 02",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Doha+Assam%2C+125+lotiss.+assam+r%C3%A9sid.+imane+mag.4+q.+el+kartoune%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Kouweiti",
+              "quartier": "Saknia",
+              "address": "Lotiss. el wafa, souk sebt saknia",
+              "phone": "05 37 39 24 20",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Kouweiti%2C+Lotiss.+el+wafa%2C+souk+sebt+saknia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "ouled-oujih",
+          "name_fr": "Ouled Oujih",
+          "name_ar": "أولاد أوجيه",
+          "pharmacy_count": 37,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Al Masbah",
+              "quartier": "Ouled Oujih",
+              "address": "hay ouled oujih - autre ville",
+              "phone": "05 30 33 22 00",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Masbah%2C+hay+ouled+oujih+-+autre+ville%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Mowatene",
+              "quartier": "Ouled Oujih",
+              "address": "279, bd al maghrib al arabi, f2 chateau ouled oujih",
+              "phone": "05 37 32 21 68",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Mowatene%2C+279%2C+bd+al+maghrib+al+arabi%2C+f2+chateau+ouled+oujih%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Qods",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih, bloc g1 lot 106",
+              "phone": "05 37 35 11 30",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Qods%2C+Hay+ouled+oujih%2C+bloc+g1+lot+106%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Widad",
+              "quartier": "Ouled Oujih",
+              "address": "1435 lotiss. ismailia",
+              "phone": "05 37 35 11 25",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Widad%2C+1435+lotiss.+ismailia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Arrissala",
+              "quartier": "Ouled Oujih",
+              "address": "Hay el haouzia, bloc c n°78",
+              "phone": "05 30 00 59 30",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Arrissala%2C+Hay+el+haouzia%2C+bloc+c+n%C2%B078%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Basma",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih, bloc g1 n°7",
+              "phone": "05 37 35 41 22",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Basma%2C+Hay+ouled+oujih%2C+bloc+g1+n%C2%B07%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Benhaddou",
+              "quartier": "Ouled Oujih",
+              "address": "Rte de mehdia",
+              "phone": "05 37 32 20 49",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Benhaddou%2C+Rte+de+mehdia%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie De L'Ecole",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih bloc a lot 172",
+              "phone": "05 37 35 02 76",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+De+L%27Ecole%2C+Hay+ouled+oujih+bloc+a+lot+172%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie des Nations",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih bloc g n°61 bis",
+              "phone": "05 37 35 11 00",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+des+Nations%2C+Hay+ouled+oujih+bloc+g+n%C2%B061+bis%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie des Résidences",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih, ryad maâmora, imm.a n°1",
+              "phone": "05 37 35 25 57",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+des+R%C3%A9sidences%2C+Hay+ouled+oujih%2C+ryad+ma%C3%A2mora%2C+imm.a+n%C2%B01%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Echam",
+              "quartier": "Ouled Oujih",
+              "address": "Hay sayad coopératif el amal n°40",
+              "phone": "05 37 35 13 00",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Echam%2C+Hay+sayad+coop%C3%A9ratif+el+amal+n%C2%B040%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ezzahra",
+              "quartier": "Ouled Oujih",
+              "address": "Hay al maghrib al arabi n°567",
+              "phone": "05 37 35 50 71",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ezzahra%2C+Hay+al+maghrib+al+arabi+n%C2%B0567%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Granada",
+              "quartier": "Ouled Oujih",
+              "address": "Hay al maghrib al arabi n°74",
+              "phone": "05 37 37 26 06",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Granada%2C+Hay+al+maghrib+al+arabi+n%C2%B074%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ibn Baja",
+              "quartier": "Ouled Oujih",
+              "address": "hay ouled oujih bloc l n°7",
+              "phone": "05 37 35 22 43",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ibn+Baja%2C+hay+ouled+oujih+bloc+l+n%C2%B07%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ibn Baytar",
+              "quartier": "Ouled Oujih",
+              "address": "1399, lotiss. hadada",
+              "phone": "05 37 35 70 22",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ibn+Baytar%2C+1399%2C+lotiss.+hadada%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Jalale",
+              "quartier": "Ouled Oujih",
+              "address": "67 rte de mehdia lotiss haddadi",
+              "phone": "05 37 35 86 43",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Jalale%2C+67+rte+de+mehdia+lotiss+haddadi%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie L'Avenir",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih lot 29 sect. c",
+              "phone": "05 37 35 24 72",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+L%27Avenir%2C+Hay+ouled+oujih+lot+29+sect.+c%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie la Capitale du Gharb",
+              "quartier": "Ouled Oujih",
+              "address": "lot el haouzia bloc f n° 176 o.oujih",
+              "phone": "05 37 35 68 42",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+la+Capitale+du+Gharb%2C+lot+el+haouzia+bloc+f+n%C2%B0+176+o.oujih%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie la Santé",
+              "quartier": "Ouled Oujih",
+              "address": "lotiss. ibtissam n°22",
+              "phone": "05 37 30 55 29",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+la+Sant%C3%A9%2C+lotiss.+ibtissam+n%C2%B022%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Lhaddada",
+              "quartier": "Ouled Oujih",
+              "address": "Hay el haouzia, bloc n, n°199",
+              "phone": "05 37 35 68 54",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Lhaddada%2C+Hay+el+haouzia%2C+bloc+n%2C+n%C2%B0199%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Liya",
+              "quartier": "Ouled Oujih",
+              "address": "2286, lotiss. haddada",
+              "phone": "05 37 32 27 41",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Liya%2C+2286%2C+lotiss.+haddada%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Masjid Arrahma",
+              "quartier": "Ouled Oujih",
+              "address": "Hay ouled oujih, bloc h, n°155",
+              "phone": "05 37 35 57 00",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Masjid+Arrahma%2C+Hay+ouled+oujih%2C+bloc+h%2C+n%C2%B0155%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Melissa",
+              "quartier": "Ouled Oujih",
+              "address": "Rte de mehdia, lotis. haddada n°1765",
+              "phone": "05 37 35 86 94",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Melissa%2C+Rte+de+mehdia%2C+lotis.+haddada+n%C2%B01765%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Mohssine",
+              "quartier": "Ouled Oujih",
+              "address": "hay al maghrib al arabi b entension n°107",
+              "phone": "05 37 35 65 96",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Mohssine%2C+hay+al+maghrib+al+arabi+b+entension+n%C2%B0107%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "bir-rami",
+          "name_fr": "Bir Rami",
+          "name_ar": "بئر الرامي",
+          "pharmacy_count": 31,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Al Azhar",
+              "quartier": "Bir Rami",
+              "address": "Hay bir rami est villa n° 515",
+              "phone": "05 37 36 36 83",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Azhar%2C+Hay+bir+rami+est+villa+n%C2%B0+515%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Bahaa",
+              "quartier": "Bir Rami",
+              "address": "Z.i bir rami, ouled m'barek n°75",
+              "phone": "06 73 58 10 07",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Bahaa%2C+Z.i+bir+rami%2C+ouled+m%27barek+n%C2%B075%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Bahae",
+              "quartier": "Bir Rami",
+              "address": "Z.i bir rami, ouled m'barek n°75",
+              "phone": "05 37 36 57 32",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Bahae%2C+Z.i+bir+rami%2C+ouled+m%27barek+n%C2%B075%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Boustane",
+              "quartier": "Bir Rami",
+              "address": "Hay bir rami est, jnane 3 n°903",
+              "phone": "06 22 06 79 05",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Boustane%2C+Hay+bir+rami+est%2C+jnane+3+n%C2%B0903%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Hayat",
+              "quartier": "Bir Rami",
+              "address": "z.i bir rami lotiss. lahraichi n°162",
+              "phone": "05 37 37 70 15",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Hayat%2C+z.i+bir+rami+lotiss.+lahraichi+n%C2%B0162%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Houda",
+              "quartier": "Bir Rami",
+              "address": "hay bir rami rte de l'ecole n°323",
+              "phone": "06 37 02 94 80",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Houda%2C+hay+bir+rami+rte+de+l%27ecole+n%C2%B0323%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Manar",
+              "quartier": "Bir Rami",
+              "address": "Hay bir rami, rte des écoles, lotis. al manar n°42",
+              "phone": "05 37 39 50 33",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Manar%2C+Hay+bir+rami%2C+rte+des+%C3%A9coles%2C+lotis.+al+manar+n%C2%B042%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlOssra",
+              "quartier": "Bir Rami",
+              "address": "276 hay bir rami ouest",
+              "phone": "05 37 37 03 29",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlOssra%2C+276+hay+bir+rami+ouest%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Arredwan",
+              "quartier": "Bir Rami",
+              "address": "Z.i bir rami, grpe jennane 2 n°1842",
+              "phone": "06 18 60 34 76",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Arredwan%2C+Z.i+bir+rami%2C+grpe+jennane+2+n%C2%B01842%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Aswak Assalam",
+              "quartier": "Bir Rami",
+              "address": "hay bir rami aswak assalam n°2 et 3",
+              "phone": "05 37 37 64 78",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Aswak+Assalam%2C+hay+bir+rami+aswak+assalam+n%C2%B02+et+3%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Aya",
+              "quartier": "Bir Rami",
+              "address": "1111, lotiss. hadada (tel: 05 30 32 23 15)",
+              "phone": "05 37 35 82 33",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Aya%2C+1111%2C+lotiss.+hadada+%28tel%3A+05+30+32+23+15%29%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Badyine",
+              "quartier": "Bir Rami",
+              "address": "2, rue ibn benna, mosquée lalla khadija",
+              "phone": "05 37 37 35 73",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Badyine%2C+2%2C+rue+ibn+benna%2C+mosqu%C3%A9e+lalla+khadija%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Bassine",
+              "quartier": "Bir Rami",
+              "address": "995 hay bir rami est jnane 2",
+              "phone": "06 91 82 08 89",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Bassine%2C+995+hay+bir+rami+est+jnane+2%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie bir Rami",
+              "quartier": "Bir Rami",
+              "address": "rue zemzem mimosa bir rami",
+              "phone": "05 37 37 45 90",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+bir+Rami%2C+rue+zemzem+mimosa+bir+rami%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Bir Rami Sud",
+              "quartier": "Bir Rami",
+              "address": "gharb chrarda beni hssen",
+              "phone": "05 37 37 86 07",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Bir+Rami+Sud%2C+gharb+chrarda+beni+hssen%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Du Rif",
+              "quartier": "Bir Rami",
+              "address": "506, hay bir rami est",
+              "phone": "05 37 36 33 00",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Du+Rif%2C+506%2C+hay+bir+rami+est%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Felline",
+              "quartier": "Bir Rami",
+              "address": "736 hay bir rami - autre ville lot; jnane 4",
+              "phone": "06 38 81 48 67",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Felline%2C+736+hay+bir+rami+-+autre+ville+lot%3B+jnane+4%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ezzoubair",
+              "quartier": "Bir Rami",
+              "address": "1848 hay bir rami sud",
+              "phone": "05 30 21 07 75",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ezzoubair%2C+1848+hay+bir+rami+sud%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Falh",
+              "quartier": "Bir Rami",
+              "address": "hay bir rami douar el hancha n° 3",
+              "phone": "05 37 37 47 40",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Falh%2C+hay+bir+rami+douar+el+hancha+n%C2%B0+3%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "pharmacie fleur de printemps",
+              "quartier": "Bir Rami",
+              "address": "1117 jnane 4 - autre ville",
+              "phone": "07 01 51 08 08",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=pharmacie+fleur+de+printemps%2C+1117+jnane+4+-+autre+ville%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Jnane Ikbal",
+              "quartier": "Bir Rami",
+              "address": "301, hay bir rami, lotiss jnane",
+              "phone": "07 00 80 85 86",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Jnane+Ikbal%2C+301%2C+hay+bir+rami%2C+lotiss+jnane%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Kénitra",
+              "quartier": "Bir Rami",
+              "address": "hay bir rami est mosquée m'chiche elalami",
+              "phone": "05 37 37 68 99",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+K%C3%A9nitra%2C+hay+bir+rami+est+mosqu%C3%A9e+m%27chiche+elalami%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Le Jardin",
+              "quartier": "Bir Rami",
+              "address": "quartier industriiel bir rami",
+              "phone": "08 08 69 93 88",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Le+Jardin%2C+quartier+industriiel+bir+rami%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie les Orangers",
+              "quartier": "Bir Rami",
+              "address": "2447 jnane 2 - autre ville",
+              "phone": "07 06 05 56 66",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+les+Orangers%2C+2447+jnane+2+-+autre+ville%2C+K%C3%A9nitra%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tetouan",
+      "name_fr": "Tétouan",
+      "name_ar": "تطوان",
+      "center": [
+        35.5889,
+        -5.3626
+      ],
+      "quartiers_count": 2,
+      "quartiers": [
+        {
+          "slug": "touabel",
+          "name_fr": "Touabel",
+          "name_ar": "طوابل",
+          "pharmacy_count": 4,
+          "pharmacies": [
+            {
+              "name": "Pharmacie AlAndalous",
+              "quartier": "Touabel",
+              "address": "Av tarifa , rue a n°22 touabel soufla",
+              "phone": "05 39 99 49 47",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlAndalous%2C+Av+tarifa+%2C+rue+a+n%C2%B022+touabel+soufla%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Dream",
+              "quartier": "Touabel",
+              "address": "quartier touabel lotiss. ain melloul ii n°82",
+              "phone": "05 39 71 52 21",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Dream%2C+quartier+touabel+lotiss.+ain+melloul+ii+n%C2%B082%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Teknia",
+              "quartier": "Touabel",
+              "address": "21 x av. kaboul touabel",
+              "phone": "05 39 99 72 71",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Teknia%2C+21+x+av.+kaboul+touabel%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Touabel",
+              "quartier": "Touabel",
+              "address": "263 bis, av sidi mohamed elkharraz , touabel haute ii.",
+              "phone": "05 39 97 25 57",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Touabel%2C+263+bis%2C+av+sidi+mohamed+elkharraz+%2C+touabel+haute+ii.%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "m-hannech",
+          "name_fr": "M'Hannech",
+          "name_ar": "المحنش",
+          "pharmacy_count": 3,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Mestassi",
+              "quartier": "M'Hannech",
+              "address": "128 av. sebta m'hannech ii",
+              "phone": "05 39 99 91 49",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Mestassi%2C+128+av.+sebta+m%27hannech+ii%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Sidi Abdellah ElFakhar",
+              "quartier": "M'Hannech",
+              "address": "M'hannech ii , 2ème tranche n°79",
+              "phone": "05 39 99 65 85",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Sidi+Abdellah+ElFakhar%2C+M%27hannech+ii+%2C+2%C3%A8me+tranche+n%C2%B079%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Zamzam",
+              "quartier": "M'Hannech",
+              "address": "75 av. de casablanca m'hannech ii",
+              "phone": "05 39 99 04 45",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Zamzam%2C+75+av.+de+casablanca+m%27hannech+ii%2C+T%C3%A9touan%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mohammedia",
+      "name_fr": "Mohammedia",
+      "name_ar": "المحمدية",
+      "center": [
+        33.6866,
+        -7.383
+      ],
+      "quartiers_count": 2,
+      "quartiers": [
+        {
+          "slug": "el-alia",
+          "name_fr": "El Alia",
+          "name_ar": "العالية",
+          "pharmacy_count": 21,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Abderrahim",
+              "quartier": "El Alia",
+              "address": "169 lotissement moumen",
+              "phone": "05 23 31 61 36",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Abderrahim%2C+169+lotissement+moumen%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Fajr",
+              "quartier": "El Alia",
+              "address": "11, bd riad, lotiss. al fajr",
+              "phone": "05 23 28 06 01",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Fajr%2C+11%2C+bd+riad%2C+lotiss.+al+fajr%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Moqawama",
+              "quartier": "El Alia",
+              "address": "Numéro 16, bd de la résistance",
+              "phone": "05 23 31 43 04",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Moqawama%2C+Num%C3%A9ro+16%2C+bd+de+la+r%C3%A9sistance%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Al Mouna",
+              "quartier": "El Alia",
+              "address": "340 bis, derb chabab",
+              "phone": "05 23 32 36 87",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Al+Mouna%2C+340+bis%2C+derb+chabab%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlAkssa",
+              "quartier": "El Alia",
+              "address": "Bd palestine, lotiss. ben hamdoun n°5 el alia",
+              "phone": "05 23 28 10 80",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlAkssa%2C+Bd+palestine%2C+lotiss.+ben+hamdoun+n%C2%B05+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie AlMajd",
+              "quartier": "El Alia",
+              "address": "34, bd al moukaouama, riad i",
+              "phone": "05 23 31 29 92",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlMajd%2C+34%2C+bd+al+moukaouama%2C+riad+i%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Amina",
+              "quartier": "El Alia",
+              "address": "43, bd sebta, hay chhaouta el alia",
+              "phone": "05 23 28 52 12",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Amina%2C+43%2C+bd+sebta%2C+hay+chhaouta+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Assounah",
+              "quartier": "El Alia",
+              "address": "93, bd al moukaouama, derb elfath elalia",
+              "phone": "05 23 31 05 70",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Assounah%2C+93%2C+bd+al+moukaouama%2C+derb+elfath+elalia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Chabab",
+              "quartier": "El Alia",
+              "address": "N° 2, bd el houria (liberté) bloc castor 3",
+              "phone": "05 23 32 44 41",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Chabab%2C+N%C2%B0+2%2C+bd+el+houria+%28libert%C3%A9%29+bloc+castor+3%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Derb Marrakech",
+              "quartier": "El Alia",
+              "address": "Bd al maghrib al arabi, bloc 11 n°50, el alia",
+              "phone": "05 23 32 24 78",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Derb+Marrakech%2C+Bd+al+maghrib+al+arabi%2C+bloc+11+n%C2%B050%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Ahl",
+              "quartier": "El Alia",
+              "address": "394, bd la liberté lot. al houria",
+              "phone": "05 23 32 77 56",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Ahl%2C+394%2C+bd+la+libert%C3%A9+lot.+al+houria%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Idrissi",
+              "quartier": "El Alia",
+              "address": "Bd mokhtar soussi, hay ennasr n°1 elalia",
+              "phone": "05 23 28 03 85",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Idrissi%2C+Bd+mokhtar+soussi%2C+hay+ennasr+n%C2%B01+elalia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie ElWahda",
+              "quartier": "El Alia",
+              "address": "427, lotiss. al wahda, el alia",
+              "phone": "05 23 28 58 40",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+ElWahda%2C+427%2C+lotiss.+al+wahda%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Hamza",
+              "quartier": "El Alia",
+              "address": "Hay errachidia iii, bloc b n°314, el alia",
+              "phone": "05 23 28 00 71",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Hamza%2C+Hay+errachidia+iii%2C+bloc+b+n%C2%B0314%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ibn Rochd",
+              "quartier": "El Alia",
+              "address": "501, bd abdelkrim khattabi, el alia",
+              "phone": "05 23 32 31 29",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ibn+Rochd%2C+501%2C+bd+abdelkrim+khattabi%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Ibn Sina",
+              "quartier": "El Alia",
+              "address": "636 bis, bd abdelkrim khattabi, el alia",
+              "phone": "05 23 32 46 19",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Ibn+Sina%2C+636+bis%2C+bd+abdelkrim+khattabi%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie La Liberté",
+              "quartier": "El Alia",
+              "address": "Pharmacie la liberté, 336, hay el houria , 28820 el alia",
+              "phone": "05 23 32 40 50",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+La+Libert%C3%A9%2C+Pharmacie+la+libert%C3%A9%2C+336%2C+hay+el+houria+%2C+28820+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie La Santé",
+              "quartier": "El Alia",
+              "address": "Lotissement essedik 2, numero 107, el alia",
+              "phone": "05 23 32 26 07",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+La+Sant%C3%A9%2C+Lotissement+essedik+2%2C+numero+107%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Mohammedia",
+              "quartier": "El Alia",
+              "address": "1, bd chourafa, saada el alia",
+              "phone": "05 23 28 45 98",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Mohammedia%2C+1%2C+bd+chourafa%2C+saada+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Moumen",
+              "quartier": "El Alia",
+              "address": "Bd palestine, lotiss. moumen el alia",
+              "phone": "05 23 28 44 85",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Moumen%2C+Bd+palestine%2C+lotiss.+moumen+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Riad",
+              "quartier": "El Alia",
+              "address": "162, bd monastir, derb chabab",
+              "phone": "05 23 32 36 05",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Riad%2C+162%2C+bd+monastir%2C+derb+chabab%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        },
+        {
+          "slug": "hassania",
+          "name_fr": "Hassania",
+          "name_ar": "الحسنية",
+          "pharmacy_count": 8,
+          "pharmacies": [
+            {
+              "name": "Pharmacie AlFath",
+              "quartier": "Hassania",
+              "address": "Hay hassania i, rue g n°586 el alia",
+              "phone": "05 23 28 09 71",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+AlFath%2C+Hay+hassania+i%2C+rue+g+n%C2%B0586+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Chifa",
+              "quartier": "Hassania",
+              "address": "Hay hassania ii, bloc b, n°213",
+              "phone": "05 23 28 22 52",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Chifa%2C+Hay+hassania+ii%2C+bloc+b%2C+n%C2%B0213%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Hassania",
+              "quartier": "Hassania",
+              "address": "Pharmacie elhassania, n° 165 bd la résistance hay hassania",
+              "phone": "05 23 28 76 61",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Hassania%2C+Pharmacie+elhassania%2C+n%C2%B0+165+bd+la+r%C3%A9sistance+hay+hassania%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Hay Lasamir",
+              "quartier": "Hassania",
+              "address": "92, hay hassania ii, ecran samir, elalia",
+              "phone": "05 23 28 79 12",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Hay+Lasamir%2C+92%2C+hay+hassania+ii%2C+ecran+samir%2C+elalia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Imane",
+              "quartier": "Hassania",
+              "address": "628, bd al moukaouama, hassania 1",
+              "phone": "05 23 28 32 18",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Imane%2C+628%2C+bd+al+moukaouama%2C+hassania+1%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Mesbahiate",
+              "quartier": "Hassania",
+              "address": "13, bd kadi tazi, hassania 1, 28830, mohammedia 28830",
+              "phone": "05 23 28 15 61",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Mesbahiate%2C+13%2C+bd+kadi+tazi%2C+hassania+1%2C+28830%2C+mohammedia+28830%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Riad Essalam",
+              "quartier": "Hassania",
+              "address": "Hay hassania 2, bloc c n°122",
+              "phone": "05 23 28 43 38",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Riad+Essalam%2C+Hay+hassania+2%2C+bloc+c+n%C2%B0122%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Youssef",
+              "quartier": "Hassania",
+              "address": "138, hay hassania ii, el alia",
+              "phone": "05 23 28 77 57",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Youssef%2C+138%2C+hay+hassania+ii%2C+el+alia%2C+Mohammedia%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "el-jadida",
+      "name_fr": "El Jadida",
+      "name_ar": "الجديدة",
+      "center": [
+        33.2316,
+        -8.5007
+      ],
+      "quartiers_count": 1,
+      "quartiers": [
+        {
+          "slug": "mouilha",
+          "name_fr": "Mouilha",
+          "name_ar": "المويلحة",
+          "pharmacy_count": 4,
+          "pharmacies": [
+            {
+              "name": "Pharmacie Bir Anzarane",
+              "quartier": "Mouilha",
+              "address": "447 lotiss. mouilha",
+              "phone": "05 23 39 06 15",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Bir+Anzarane%2C+447+lotiss.+mouilha%2C+El+Jadida%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie Cotière",
+              "quartier": "Mouilha",
+              "address": "573, lotiss. mouilha",
+              "phone": "05 23 39 31 80",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Coti%C3%A8re%2C+573%2C+lotiss.+mouilha%2C+El+Jadida%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie la Victoire",
+              "quartier": "Mouilha",
+              "address": "1 lotiss. annasr mouilha",
+              "phone": "05 23 39 01 96",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+la+Victoire%2C+1+lotiss.+annasr+mouilha%2C+El+Jadida%2C+Morocco",
+              "sources": "ag_pharmacies"
+            },
+            {
+              "name": "Pharmacie El Khair",
+              "quartier": "Mouilha",
+              "address": "61 bd doukkala lotiss. mouilha",
+              "phone": "",
+              "website": "",
+              "lat": null,
+              "lon": null,
+              "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+El+Khair%2C+61+bd+doukkala+lotiss.+mouilha%2C+El+Jadida%2C+Morocco",
+              "sources": "ag_pharmacies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "beni-mellal",
+      "name_fr": "Beni Mellal",
+      "name_ar": "بني ملال",
+      "center": [
+        32.3373,
+        -6.3498
+      ],
+      "quartiers_count": 0,
+      "quartiers": []
+    },
+    {
+      "slug": "safi",
+      "name_fr": "Safi",
+      "name_ar": "آسفي",
+      "center": [
+        32.2994,
+        -9.2372
+      ],
+      "quartiers_count": 0,
+      "quartiers": []
+    },
+    {
+      "slug": "nador",
+      "name_fr": "Nador",
+      "name_ar": "الناظور",
+      "center": [
+        35.1681,
+        -2.9335
+      ],
+      "quartiers_count": 0,
+      "quartiers": []
     }
   ]
 }

@@ -44,19 +44,19 @@ HEADERS = {
 ALL_15_CITIES = [
     {"slug": "rabat", "name_fr": "Rabat", "name_ar": "الرباط", "center": [34.0209, -6.8416], "expand_quartiers": True, "pharma_pages": 15, "sante_pages": 6},
     {"slug": "marrakech", "name_fr": "Marrakech", "name_ar": "مراكش", "center": [31.6295, -7.9811], "expand_quartiers": True, "pharma_pages": 12, "sante_pages": 6},
-    {"slug": "tanger", "name_fr": "Tanger", "name_ar": "طنجة", "center": [35.7595, -5.8340], "expand_quartiers": True, "pharma_pages": 15, "sante_pages": 5},
+    {"slug": "tanger", "name_fr": "Tanger", "name_ar": "طنجة", "center": [35.7595, -5.8340], "expand_quartiers": True, "pharma_pages": 20, "sante_pages": 5},
     {"slug": "fes", "name_fr": "Fès", "name_ar": "فاس", "center": [34.0181, -5.0078], "expand_quartiers": True, "pharma_pages": 15, "sante_pages": 5},
     {"slug": "agadir", "name_fr": "Agadir", "name_ar": "أكادير", "center": [30.4278, -9.5981], "expand_quartiers": True, "pharma_pages": 15, "sante_pages": 5},
     {"slug": "sale", "name_fr": "Salé", "name_ar": "سلا", "center": [34.0531, -6.7985], "expand_quartiers": True, "pharma_pages": 12, "sante_pages": 4},
-    {"slug": "meknes", "name_fr": "Meknès", "name_ar": "مكناس", "center": [33.8935, -5.5473], "expand_quartiers": False, "pharma_pages": 5, "sante_pages": 3},
-    {"slug": "oujda", "name_fr": "Oujda", "name_ar": "وجدة", "center": [34.6814, -1.9086], "expand_quartiers": False, "pharma_pages": 5, "sante_pages": 3},
-    {"slug": "kenitra", "name_fr": "Kénitra", "name_ar": "القنيطرة", "center": [34.2610, -6.5802], "expand_quartiers": False, "pharma_pages": 5, "sante_pages": 3},
-    {"slug": "tetouan", "name_fr": "Tétouan", "name_ar": "تطوان", "center": [35.5889, -5.3626], "expand_quartiers": False, "pharma_pages": 4, "sante_pages": 2},
-    {"slug": "mohammedia", "name_fr": "Mohammedia", "name_ar": "المحمدية", "center": [33.6866, -7.3830], "expand_quartiers": False, "pharma_pages": 5, "sante_pages": 3},
-    {"slug": "el-jadida", "name_fr": "El Jadida", "name_ar": "الجديدة", "center": [33.2316, -8.5007], "expand_quartiers": False, "pharma_pages": 4, "sante_pages": 2},
-    {"slug": "beni-mellal", "name_fr": "Beni Mellal", "name_ar": "بني ملال", "center": [32.3373, -6.3498], "expand_quartiers": False, "pharma_pages": 3, "sante_pages": 2},
-    {"slug": "safi", "name_fr": "Safi", "name_ar": "آسفي", "center": [32.2994, -9.2372], "expand_quartiers": False, "pharma_pages": 3, "sante_pages": 2},
-    {"slug": "nador", "name_fr": "Nador", "name_ar": "الناظور", "center": [35.1681, -2.9335], "expand_quartiers": False, "pharma_pages": 3, "sante_pages": 2},
+    {"slug": "meknes", "name_fr": "Meknès", "name_ar": "مكناس", "center": [33.8935, -5.5473], "expand_quartiers": True, "pharma_pages": 10, "sante_pages": 3},
+    {"slug": "oujda", "name_fr": "Oujda", "name_ar": "وجدة", "center": [34.6814, -1.9086], "expand_quartiers": True, "pharma_pages": 10, "sante_pages": 3},
+    {"slug": "kenitra", "name_fr": "Kénitra", "name_ar": "القنيطرة", "center": [34.2610, -6.5802], "expand_quartiers": True, "pharma_pages": 10, "sante_pages": 3},
+    {"slug": "tetouan", "name_fr": "Tétouan", "name_ar": "تطوان", "center": [35.5889, -5.3626], "expand_quartiers": True, "pharma_pages": 10, "sante_pages": 2},
+    {"slug": "mohammedia", "name_fr": "Mohammedia", "name_ar": "المحمدية", "center": [33.6866, -7.3830], "expand_quartiers": True, "pharma_pages": 10, "sante_pages": 3},
+    {"slug": "el-jadida", "name_fr": "El Jadida", "name_ar": "الجديدة", "center": [33.2316, -8.5007], "expand_quartiers": True, "pharma_pages": 8, "sante_pages": 2},
+    {"slug": "beni-mellal", "name_fr": "Beni Mellal", "name_ar": "بني ملال", "center": [32.3373, -6.3498], "expand_quartiers": True, "pharma_pages": 8, "sante_pages": 2},
+    {"slug": "safi", "name_fr": "Safi", "name_ar": "آسفي", "center": [32.2994, -9.2372], "expand_quartiers": True, "pharma_pages": 8, "sante_pages": 2},
+    {"slug": "nador", "name_fr": "Nador", "name_ar": "الناظور", "center": [35.1681, -2.9335], "expand_quartiers": True, "pharma_pages": 8, "sante_pages": 2},
 ]
 
 CITY_BY_SLUG = {c["slug"]: c for c in ALL_15_CITIES}
@@ -195,6 +195,146 @@ QUARTIER_AR_MAP = {
     "Laayayda": "العيايدة",
     "Bab Lamrissa": "باب المريسة",
     "Moulay Ismail": "مولاي إسماعيل",
+    # Tanger extra
+    "Aouama": "العوامة",
+    "Charf": "الشرف",
+    "Marchane": "مرشان",
+    "Ziaten": "زياتن",
+    "Beni Touzine": "بني توزين",
+    "Bir Chifa": "بئر الشفاء",
+    "Ghandouri": "الغندوري",
+    "M'nar": "المنار",
+    "Mojamaa El Hassani": "المجمع الحسني",
+    "Plaza Toro": "بلازا طورو",
+    # Meknès
+    "Hamria": "حمرية",
+    "Marjane": "مرجان",
+    "Ouislane": "ويسلان",
+    "Zitoune": "الزيتون",
+    "Sidi Baba": "سيدي بابا",
+    "Belle Vue": "بيل فو",
+    "Bassatine": "البساتين",
+    "Sidi Bouzekri": "سيدي بوزكري",
+    "Sbata": "سباتة",
+    "Al Mansour": "المنصور",
+    "Plaisance": "بليزانس",
+    "Toulal": "تولال",
+    "Borj Moulay Omar": "برج مولاي عمر",
+    "Riad Toulal": "رياض تولال",
+    "El Hedim": "الهديم",
+    "Beni M'Hamed": "بني محمد",
+    # Oujda
+    "Lazaret": "لازاري",
+    "Al Qods": "القدس",
+    "Hay Al Qods": "حي القدس",
+    "Sidi Yahya": "سيدي يحيى",
+    "Sidi Maâfa": "سيدي معافة",
+    "Angad": "أنجاد",
+    "El Fath": "الفتح",
+    "Hay El Fath": "حي الفتح",
+    "Hay Al Irfane": "حي العرفان",
+    "Village Touba": "قرية طوبة",
+    "Boudir": "بودير",
+    "Hay El Amal": "حي الأمل",
+    "Bouknadel": "بوكنادل",
+    "Oued Nachef": "واد الناشف",
+    # Kénitra
+    "Bir Rami": "بئر الرامي",
+    "Mimosa": "ميموزا",
+    "Maâmora": "المعمورة",
+    "Saknia": "الساكنية",
+    "Ouled Oujih": "أولاد أوجيه",
+    "La Ville Haute": "المدينة العليا",
+    "Ville Haute": "المدينة العليا",
+    "Val Fleuri": "فال فلوري",
+    "Mehdia": "المهدية",
+    "Pam": "بام",
+    "Haddada": "حدادة",
+    "Khabbazat": "الخبازات",
+    "Diour Sniak": "ديور السنيك",
+    # Tétouan
+    "Touilaa": "طويلعة",
+    "Sania de Ramel": "سانية الرمل",
+    "Saniat Rmel": "سانية الرمل",
+    "Martil": "مرتيل",
+    "M'diq": "المضيق",
+    "Coelma": "كويلما",
+    "Bouanan": "بوعنان",
+    "Ensanche": "الإنسانشي",
+    "Mhannech": "المحنش",
+    "Dersa": "درسة",
+    "Tamsna": "تامسنا",
+    "Bario": "باريو",
+    "Safir": "السفير",
+    # Mohammedia
+    "Alia": "العالية",
+    "El Alia": "العالية",
+    "Monica": "مونيكا",
+    "La Siesta": "لا سييستا",
+    "Kasbah": "القصبة",
+    "Parc": "البارك",
+    "El Houria": "الحرية",
+    "Hay El Houria": "حي الحرية",
+    "Rachidia": "الرشيدية",
+    "Hassania": "الحسنية",
+    "Yasmina": "ياسمينة",
+    "Riad": "رياض",
+    "Beni Yakhlef": "بني يخلف",
+    # El Jadida
+    "Sidi Bouzid": "سيدي بوزيد",
+    "Plateau": "البلاتو",
+    "Saâda": "السعادة",
+    "Hay Essalam": "حي السلام",
+    "Al Matar": "المطار",
+    "Hay Al Matar": "حي المطار",
+    "Kouddia": "الكدية",
+    "Laâyoune": "العيون",
+    "Najd": "نجد",
+    "Nassim": "النسيم",
+    "Cité Portugaise": "الحي البرتغالي",
+    "Lalla Zahra": "لالة زهرة",
+    # Beni Mellal
+    "Ouled Hamdane": "أولاد حمدان",
+    "Aïn Asserdoun": "عين أسردون",
+    "Riad Salam": "رياض السلام",
+    "Charaf": "شرف",
+    "Taqaddoum": "التقدم",
+    "Mghila": "مغيلة",
+    "Hay El Atlas": "حي الأطلس",
+    "Hay El Massira": "حي المسيرة",
+    "Somaa": "الصومعة",
+    "Sidi Aïssa": "سيدي عيسى",
+    # Safi
+    "Sidi Bouzid": "سيدي بوزيد",
+    "Biada": "بياضة",
+    "Kaouki": "كاوكي",
+    "Plateau": "البلاتو",
+    "Sidi Ouassel": "سيدي واصل",
+    "Lalla Hnia Hamria": "لالة هنية حمرية",
+    "Miftah El Kheir": "مفتاح الخير",
+    "Azib Derai": "عزيب الدرعي",
+    "Jrifat": "الجريفات",
+    "Korsa": "كورسة",
+    # Nador
+    "Al Aaroui": "العروي",
+    "Beni Ansar": "بني أنصار",
+    "Selouane": "سلوان",
+    "Laâri Cheikh": "لعري الشيخ",
+    "Ouled Mimoun": "أولاد ميمون",
+    "Hay El Matar": "حي المطار",
+    "Tirakaa": "تيرقاع",
+    "Pablos": "بابلو",
+    "Bouyzazaren": "بويزارزارن",
+    # Exact AG quartier spellings verified from live scrape
+    "Salam": "حي السلام",
+    "Hay Chmaou": "حي شماعو",
+    "Wislane": "ويسلان",
+    "Sidi Saïd": "سيدي سعيد",
+    "Touabel": "طوابل",
+    "M'Hannech": "المحنش",
+    "Mouilha": "المويلحة",
+    "Marchan": "مرشان",
+    "Al Andalous": "الأندلس",
 }
 
 PARA_RE = re.compile(
@@ -211,6 +351,18 @@ def clean_text(s: str) -> str:
     s = html_mod.unescape(s).replace("\xa0", " ")
     s = re.sub(r"\b([ldLD])\s*039\s*", r"\1'", s)
     s = re.sub(r"\s*039\s*", "'", s)
+    for bad, good in (
+        ("caf?", "café"),
+        ("Mekn?s", "Meknès"),
+        ("F?s", "Fès"),
+        ("K?nitra", "Kénitra"),
+        ("T?touan", "Tétouan"),
+        ("Sal?", "Salé"),
+        ("A?n ", "Aïn "),
+        ("Sa?d", "Saïd"),
+        ("Ma?rif", "Maârif"),
+    ):
+        s = s.replace(bad, good)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -419,17 +571,21 @@ def collect_marocannuaire_national_paras() -> list[dict]:
 
 
 def collect_osm_national_chemists() -> list[dict]:
-    q = '[out:json][timeout:18];(node["shop"="chemist"](29.5,-10.5,36.0,-1.5);way["shop"="chemist"](29.5,-10.5,36.0,-1.5););out center tags;'
+    q = '[out:json][timeout:8];(node["shop"="chemist"](29.5,-10.5,36.0,-1.5);way["shop"="chemist"](29.5,-10.5,36.0,-1.5););out center tags;'
     body = fetch_url(
         "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
         data=urllib.parse.urlencode({"data": q}).encode("utf-8"),
-        timeout=22,
-        retries=2,
+        timeout=8,
+        retries=1,
     )
     if not body or not body.lstrip().startswith("{"):
         print("[osm_national_chemists] skipped (mirror timeout)")
         return []
-    els = json.loads(body).get("elements", [])
+    try:
+        els = json.loads(body).get("elements", [])
+    except Exception:
+        print("[osm_national_chemists] skipped (invalid json)")
+        return []
     casa_center = (33.5731, -7.5898)
     out = []
     for e in els:
@@ -628,27 +784,29 @@ def main():
     with open(PARAS_OUT, "w", encoding="utf-8") as f:
         json.dump(para_payload, f, ensure_ascii=False, indent=2)
 
-    # Build public/data/morocco_national_quartiers.json for Top 6 expansion cities
+    # Build public/data/morocco_national_quartiers.json for all 15 expansion cities
+    TOP_6_SLUGS = {"rabat", "marrakech", "tanger", "fes", "agadir", "sale"}
     quartier_cities_out = []
     total_quartiers = 0
     for c in ALL_15_CITIES:
         if not c["expand_quartiers"]:
             continue
         slug = c["slug"]
+        min_items = 4 if slug in TOP_6_SLUGS else 3
         deduped_ph = dedupe_records(ag_pharmas_by_city.get(slug, []), c["name_fr"])
         by_q = defaultdict(list)
         for rec in deduped_ph:
             q = clean_text(rec.get("quartier", ""))
-            if not q or q.lower() == c["name_fr"].lower() or len(q) < 3 or "?" in q:
+            if not q or norm_key(q) == norm_key(c["name_fr"]) or slugify(q) == slug or len(q) < 3 or "?" in q:
                 continue
             by_q[q].append(rec)
 
-        # Keep top major quartiers with >= 4 verified establishments (max 14 per city -> zero thin pages!)
+        # Keep top major quartiers (>= 4 for Top 6, >= 3 for Cities 8-16; max 14 per city -> zero thin pages!)
         ranked_qs = sorted(by_q.items(), key=lambda kv: (-len(kv[1]), kv[0]))
         chosen_qs = []
         seen_q_slugs = set()
         for q_name, items in ranked_qs:
-            if len(items) < 4:
+            if len(items) < min_items:
                 continue
             qs = slugify(q_name)
             if not qs or qs in seen_q_slugs or qs == slug:

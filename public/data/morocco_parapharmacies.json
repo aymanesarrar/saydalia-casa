@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-22T19:12:54.657134+00:00",
+  "generated_at_utc": "2026-12-24T23:12:11.603496+00:00",
   "cities_count": 9,
-  "total_parapharmacies_outside_casablanca": 13,
+  "total_parapharmacies_outside_casablanca": 15,
   "cities": [
     {
       "slug": "rabat",
@@ -206,8 +206,38 @@
         33.6866,
         -7.383
       ],
-      "count": 1,
+      "count": 3,
       "parapharmacies": [
+        {
+          "name": "Parapharmacie Fedala",
+          "quartier": "Mohammedia",
+          "address": "Parapharmacie fedala",
+          "phone": "05 23 30 30 29",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+Fedala%2C+Parapharmacie+fedala%2C+Mohammedia%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-MOHAMMEDIA-001",
+          "city_slug": "mohammedia",
+          "city_fr": "Mohammedia",
+          "city_ar": "المحمدية"
+        },
+        {
+          "name": "Parapharmacie la Gare",
+          "quartier": "Mohammedia",
+          "address": "Parapharmacie la gare",
+          "phone": "05 23 32 66 34",
+          "website": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Parapharmacie+la+Gare%2C+Parapharmacie+la+gare%2C+Mohammedia%2C+Morocco",
+          "sources": "ag_pharmacies",
+          "id": "PARA-MOHAMMEDIA-002",
+          "city_slug": "mohammedia",
+          "city_fr": "Mohammedia",
+          "city_ar": "المحمدية"
+        },
         {
           "name": "PARAPHARMACIE LARA",
           "quartier": "Mohammedia",
@@ -218,7 +248,7 @@
           "lon": null,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=PARAPHARMACIE+LARA%2C+Mohammedia%2C+Mohammedia%2C+Morocco",
           "sources": "marocannuaire_parapharmacie",
-          "id": "PARA-MOHAMMEDIA-001",
+          "id": "PARA-MOHAMMEDIA-003",
           "city_slug": "mohammedia",
           "city_fr": "Mohammedia",
           "city_ar": "المحمدية"

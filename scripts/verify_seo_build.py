@@ -44,7 +44,7 @@ def main():
         u_locs = [x.text for x in el.iter() if x.tag.endswith("loc")]
         assert len(u_locs) > 0, f"Empty sitemap {sm}"
         total_urls += len(u_locs)
-    assert total_urls >= 1980, f"Expected >= 1980 indexed URLs, got {total_urls}"
+    assert total_urls >= 2000, f"Expected >= 2000 indexed URLs, got {total_urls}"
 
     # 2B. Verify National Morocco 15-city data integrity (zero junk names, all cities > 0)
     morocco_json_path = os.path.join(ROOT, "public", "data", "morocco_cities_garde.json")
@@ -98,7 +98,9 @@ def main():
         ("pharmacies-de-garde/casablanca/index.html", "fr", "ltr", True),
         ("ar/pharmacies-de-garde/casablanca/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/casablanca/maarif/index.html", "fr", "ltr", True),
-        ("ar/pharmacies-de-garde/casablanca/maarif/index.html", "ar", "rtl", False),
+        ("ar/pharmacies-de-garde/casablanca/maarif/index.html", "ar", "rtl", True),
+        ("ar/pharmacies-de-garde/casablanca/bouskoura/index.html", "ar", "rtl", True),
+        ("ar/pharmacies-de-garde/casablanca/sbata/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/rabat/agdal/index.html", "fr", "ltr", True),
         ("ar/pharmacies-de-garde/rabat/agdal/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/marrakech/gueliz/index.html", "fr", "ltr", True),
@@ -111,12 +113,24 @@ def main():
         ("ar/pharmacies-de-garde/agadir/founty/index.html", "ar", "rtl", True),
         ("pharmacies-de-garde/sale/bettana/index.html", "fr", "ltr", True),
         ("ar/pharmacies-de-garde/sale/bettana/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/meknes/hamria/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/meknes/hamria/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/oujda/lazaret/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/oujda/lazaret/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/kenitra/saknia/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/kenitra/saknia/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/tetouan/touabel/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/tetouan/touabel/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/mohammedia/el-alia/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/mohammedia/el-alia/index.html", "ar", "rtl", True),
+        ("pharmacies-de-garde/el-jadida/mouilha/index.html", "fr", "ltr", True),
+        ("ar/pharmacies-de-garde/el-jadida/mouilha/index.html", "ar", "rtl", True),
         ("parapharmacies/maroc/index.html", "fr", "ltr", True),
         ("ar/parapharmacies/maroc/index.html", "ar", "rtl", True),
         ("parapharmacies/rabat/index.html", "fr", "ltr", True),
         ("ar/parapharmacies/rabat/index.html", "ar", "rtl", True),
         ("parapharmacies/casablanca/index.html", "fr", "ltr", True),
-        ("ar/parapharmacies/casablanca/index.html", "ar", "rtl", False),
+        ("ar/parapharmacies/casablanca/index.html", "ar", "rtl", True),
         ("urgences-casablanca/index.html", "fr", "ltr", False),
         ("ar/urgences-casablanca/index.html", "ar", "rtl", False),
         ("partenaires-parapharmacie/index.html", "fr", "ltr", True),
@@ -139,11 +153,33 @@ def main():
     partner = check_file("partenaires-parapharmacie/index.html")
     assert "17-04" in partner and "hors médicaments" in partner, "Partner page missing Loi 17-04 boundary!"
     assert "acheter des médicaments" not in partner.lower(), "Loi 17-04 violation detected!"
+    assert 'id="shop-ctx"' in partner and "textContent" in partner, "Partner page missing safe ?shop= context banner"
     partner_ar = check_file("ar/partenaires-parapharmacie/index.html")
     assert "17-04" in partner_ar and "خارج الأدوية" in partner_ar, "Arabic partner page missing Loi 17-04 boundary!"
     assert "saydalia" not in partner_ar.lower(), "Arabic partner page leaked legacy trademark 'saydalia'!"
+    assert 'id="shop-ctx"' in partner_ar and "textContent" in partner_ar, "AR partner page missing safe ?shop= context banner"
 
-    # Sample individual pharmacy + parapharmacy profile schemas
+    # 5B. Arabic CTR Sniper checks ("مفتوح الآن" in <title>, <= 75 chars)
+    ar_ctr_targets = [
+        "ar/pharmacies-de-garde/maroc/index.html",
+        "ar/pharmacies-de-garde/casablanca/index.html",
+        "ar/pharmacies-de-garde/casablanca/bouskoura/index.html",
+        "ar/pharmacies-de-garde/casablanca/sbata/index.html",
+        "ar/pharmacies-de-garde/casablanca/derb-el-kabir/index.html",
+        "ar/pharmacies-de-garde/rabat/index.html",
+        "ar/pharmacies-de-garde/meknes/index.html",
+        "ar/pharmacies-de-garde/meknes/hamria/index.html",
+        "ar/pharmacies-de-garde/kenitra/saknia/index.html",
+    ]
+    for rel in ar_ctr_targets:
+        h = check_file(rel)
+        tm = re.search(r"<title>(.*?)</title>", h, re.S)
+        assert tm, f"{rel}: missing <title>"
+        title_txt = tm.group(1)
+        assert "مفتوح الآن" in title_txt, f"{rel}: missing 'مفتوح الآن' in <title>: {title_txt}"
+        assert len(title_txt) <= 75, f"{rel}: <title> exceeds 75 chars ({len(title_txt)}): {title_txt}"
+
+    # Sample individual pharmacy + parapharmacy profile schemas + Loi 17-04 <main> separation
     pharma_dir = os.path.join(DIST, "pharmacie")
     para_dir = os.path.join(DIST, "parapharmacie")
     first_ph = sorted(os.listdir(pharma_dir))[0]
@@ -154,6 +190,10 @@ def main():
     pa_ld = json.loads(re.findall(r'<script type="application/ld\+json">(.*?)</script>', pa_html, re.S)[0])
     assert ph_ld["@type"] == "Pharmacy", f"Expected Pharmacy schema, got {ph_ld['@type']}"
     assert pa_ld["@type"] == "HealthAndBeautyBusiness", f"Expected HealthAndBeautyBusiness schema, got {pa_ld['@type']}"
+    ph_main = re.search(r"<main>(.*?)</main>", ph_html, re.S)
+    assert ph_main and "partenaires-parapharmacie" not in ph_main.group(1), "Loi 17-04 violation: partner link in pharmacy <main>"
+    assert "partenaires-parapharmacie/?shop=" in pa_html, "Parapharmacy profile missing ?shop= inbound partner link"
+    assert "Fiche pratique" in pa_html, "Parapharmacy profile missing Fiche pratique summary box"
 
     print(
         f"INDEPENDENT VERIFIER PASS | domain=https://pharmacie24.ma | total_sitemap_urls={total_urls} | "
