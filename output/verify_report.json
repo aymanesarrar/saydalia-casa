@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T01:45:25.985532+00:00",
+  "generated_at_utc": "2026-12-26T14:04:59.194244+00:00",
   "garde_date": "2026-12-26",
   "city": "Casablanca, Morocco",
   "total_records": 1711,
@@ -9,9 +9,9 @@
     "pharmacy": 1503
   },
   "garde_shifts_today": {
-    "24h/24": 39,
-    "Nuit": 7,
-    "Jour (9h-23h)": 15,
+    "24h/24": 41,
+    "Nuit": 6,
+    "Jour (9h-23h)": 14,
     "Garde": 2
   },
   "with_exact_gps": {
@@ -44,7 +44,7 @@
     },
     {
       "quartier": "Hay Mohammadi",
-      "count": 87
+      "count": 88
     },
     {
       "quartier": "Oulfa",
@@ -76,7 +76,7 @@
     },
     {
       "quartier": "Maârif",
-      "count": 60
+      "count": 59
     },
     {
       "quartier": "Al Fida",

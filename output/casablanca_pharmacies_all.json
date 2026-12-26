@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at_utc": "2026-12-26T01:45:25.985532+00:00",
+    "generated_at_utc": "2026-12-26T14:04:59.194244+00:00",
     "garde_date": "2026-12-26",
     "city": "Casablanca, Morocco",
     "total_records": 1711,
@@ -10,9 +10,9 @@
       "pharmacy": 1503
     },
     "garde_shifts_today": {
-      "24h/24": 39,
-      "Nuit": 7,
-      "Jour (9h-23h)": 15,
+      "24h/24": 41,
+      "Nuit": 6,
+      "Jour (9h-23h)": 14,
       "Garde": 2
     },
     "with_exact_gps": {
@@ -45,7 +45,7 @@
       },
       {
         "quartier": "Hay Mohammadi",
-        "count": 87
+        "count": 88
       },
       {
         "quartier": "Oulfa",
@@ -77,7 +77,7 @@
       },
       {
         "quartier": "Maârif",
-        "count": 60
+        "count": 59
       },
       {
         "quartier": "Al Fida",
@@ -125,7 +125,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Al Azhar",
       "address": "Lotissement Al Azhar GH11 - Immeuble 6 - Magasin 1 - Residence Madinati",
       "city": "Casablanca",
@@ -144,7 +144,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Ancienne Médina",
       "address": "Derb Chorfa Tolba, rue 23 n 50/52, Nouvelle Médina",
       "city": "Casablanca",
@@ -182,7 +182,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit",
+      "garde_sources": "Annuaire-Gratuit + Telecontact",
       "quartier": "Aïn Chock",
       "address": "lotiss. Alidaa rue 33 n°35 Aïn Chok Casablanca",
       "city": "Casablanca",
@@ -201,7 +201,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Aïn Chock",
       "address": "LOTISSEMENT VIOLETTE 57, RUE 2 N 51 - AL INARA AIN CHOCK",
       "city": "Casablanca",
@@ -239,15 +239,15 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Aïn Sebaâ",
       "address": "253, allée des Mimosas (Aïn Sebâa) Casablanca",
       "city": "Casablanca",
       "phone": "05 22 67 46 67",
-      "lat": 33.610891,
-      "lon": -7.529741,
+      "lat": 33.604112,
+      "lon": -7.528258,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.610891,-7.529741",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.604112,-7.528258",
       "sources": "Annuaire-Gratuit, OpenStreetMap, PharmacieGarde24, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ghouziel-s248695.html"
     },
@@ -258,15 +258,15 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Aïn Sebaâ",
       "address": "1 X rue El Gara (Oukacha) bd. Mly Slimane Oukacha Casablanca",
       "city": "Casablanca",
       "phone": "05 22 67 30 06",
-      "lat": 33.609335,
-      "lon": -7.564707,
+      "lat": 33.6098,
+      "lon": -7.56486,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.609335,-7.564707",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.609800,-7.564860",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jacaranda-s235036.html"
     },
@@ -277,7 +277,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Belvédère",
       "address": "221 bd Emile Zola Belvédère Casablanca",
       "city": "Casablanca",
@@ -296,26 +296,45 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Bourgogne",
       "address": "635 bd de Goulmima Quartier bourgogne",
       "city": "Casablanca",
       "phone": "05 22 26 21 04",
-      "lat": 33.600758,
-      "lon": -7.635332,
+      "lat": 33.60069,
+      "lon": -7.635274,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.600758,-7.635332",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.600690,-7.635274",
       "sources": "Annuaire-Gratuit, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-laayoune-s244990.html"
     },
     {
       "id": "CASA-0011",
+      "name": "Pharmacie Nice",
+      "name_ar": "",
+      "category": "pharmacy_de_garde",
+      "garde_shift": "24h/24",
+      "garde_date": "2026-12-26",
+      "garde_sources": "PharmacieGarde24 + Pharmap",
+      "quartier": "Bourgogne",
+      "address": "1, avenue de Nice . près marché lehjajma",
+      "city": "Casablanca",
+      "phone": "05 22 94 93 39",
+      "lat": 33.5983,
+      "lon": -7.64958,
+      "has_exact_gps": true,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.598300,-7.649580",
+      "sources": "Annuaire-Gratuit, PharmacieGarde24, Pharmap",
+      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-nice-s241811.html"
+    },
+    {
+      "id": "CASA-0012",
       "name": "Pharmacie le Projet",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Centre-Ville",
       "address": "Bd dr mohamed jennaoui -ex mostachfa med v, projet hassan ii, bloc 11, n°61-62",
       "city": "Casablanca",
@@ -328,13 +347,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-le-projet-s234996.html"
     },
     {
-      "id": "CASA-0012",
+      "id": "CASA-0013",
       "name": "Pharmacie Faouz",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Cité Djemaa / Jamila",
       "address": "138, bd de Dakhla, Jamila 5 Casablanca",
       "city": "Casablanca",
@@ -347,13 +366,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-faouz-s238650.html"
     },
     {
-      "id": "CASA-0013",
+      "id": "CASA-0014",
       "name": "Pharmacie Ghallef",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Derb Ghallef",
       "address": "121, RUE JABIR AL ANSARI - ZAOUIA - DERB GHALLEF (ANGLE RUE SOUMAYA & RUE JABIR AL ANSARI - CONSULAT RUSSIE)",
       "city": "Casablanca",
@@ -366,13 +385,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ghallef-s247912.html"
     },
     {
-      "id": "CASA-0014",
+      "id": "CASA-0015",
       "name": "Pharmacie De L'Etoile",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Farah",
       "address": "hay Omar Ibn Khattab rue 29 n°82 Hay El Farah Casablanca",
       "city": "Casablanca",
@@ -385,13 +404,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-de-l-039-etoile-s254725.html"
     },
     {
-      "id": "CASA-0015",
+      "id": "CASA-0016",
       "name": "Pharmacie Alouati",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Mohammadi",
       "address": "bd du fouarat lot.16 capeluto rue 1 hay mohammadi Casablanca",
       "city": "Casablanca",
@@ -404,13 +423,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-alouati-s234971.html"
     },
     {
-      "id": "CASA-0016",
+      "id": "CASA-0017",
       "name": "Pharmacie ElMorakab Ettakafi",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Mohammadi",
       "address": "RUE N° 6 - DERB EL AMAL - 74 BIS - HAY MOHAMMADI (COMPLEXE CULTUREL)",
       "city": "Casablanca",
@@ -423,32 +442,32 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elmorakab-ettakafi-s234999.html"
     },
     {
-      "id": "CASA-0017",
+      "id": "CASA-0018",
       "name": "Pharmacie Ibn Sina",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Mohammadi",
       "address": "319 bd. Chouhada (hay Mohammadi) bloc 15 Hay Mohammadi Casablanca",
       "city": "Casablanca",
       "phone": "05 22 62 07 31",
-      "lat": 33.589203,
-      "lon": -7.567844,
+      "lat": 33.58919,
+      "lon": -7.567784,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.589203,-7.567844",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.589190,-7.567784",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ibn-sina-s234990.html"
     },
     {
-      "id": "CASA-0018",
+      "id": "CASA-0019",
       "name": "Pharmacie la Villette",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Mohammadi",
       "address": "23 angle rues abou bakr al wahrani et youssef el mezdaghi",
       "city": "Casablanca",
@@ -461,32 +480,51 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-la-villette-s234980.html"
     },
     {
-      "id": "CASA-0019",
+      "id": "CASA-0020",
+      "name": "Pharmacie Lamia",
+      "name_ar": "",
+      "category": "pharmacy_de_garde",
+      "garde_shift": "24h/24",
+      "garde_date": "2026-12-26",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
+      "quartier": "Hay Mohammadi",
+      "address": "lot. Lamia (bd Fouarat), bloc 10 n°7 Casablanca",
+      "city": "Casablanca",
+      "phone": "05 22 60 46 30",
+      "lat": 33.576373,
+      "lon": -7.562732,
+      "has_exact_gps": true,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.576373,-7.562732",
+      "sources": "Annuaire-Gratuit, Telecontact",
+      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-lamia-s234976.html"
+    },
+    {
+      "id": "CASA-0021",
       "name": "Pharmacie Tissir 2",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Mohammadi",
       "address": "hay Tissir II Bd de la grande ceinture Lot n°169 Casablanca",
       "city": "Casablanca",
       "phone": "05 22 62 67 01",
-      "lat": 33.573374,
-      "lon": -7.578175,
+      "lat": 33.573381,
+      "lon": -7.577978,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.573374,-7.578175",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.573381,-7.577978",
       "sources": "Annuaire-Gratuit, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-tissir-2-s236495.html"
     },
     {
-      "id": "CASA-0020",
+      "id": "CASA-0022",
       "name": "Pharmacie des Sciences",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Lissasfa",
       "address": "route d' El jadida, c. com. Alaimoune II Casablanca",
       "city": "Casablanca",
@@ -499,7 +537,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-des-sciences-s237033.html"
     },
     {
-      "id": "CASA-0021",
+      "id": "CASA-0023",
       "name": "Pharmacie Sun Square Almaz",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -518,13 +556,13 @@
       "source_url": "https://pharmaciegarde24.ma/casablanca/pharmacie-sun-square-almaz-e9960dd7"
     },
     {
-      "id": "CASA-0022",
+      "id": "CASA-0024",
       "name": "Pharmacie Touati",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Lissasfa",
       "address": "zone ind. Lissasfa Riad Sofia T2 n°223 Lissasfa Casablanca",
       "city": "Casablanca",
@@ -537,45 +575,45 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-touati-s235024.html"
     },
     {
-      "id": "CASA-0023",
-      "name": "Pharmacie Lamia",
-      "name_ar": "",
-      "category": "pharmacy_de_garde",
-      "garde_shift": "24h/24",
-      "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
-      "quartier": "Maârif",
-      "address": "lot. Lamia (bd Fouarat), bloc 10 n°7 Casablanca",
-      "city": "Casablanca",
-      "phone": "05 22 60 46 30",
-      "lat": 33.576495,
-      "lon": -7.562771,
-      "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.576495,-7.562771",
-      "sources": "Annuaire-Gratuit, Telecontact",
-      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-lamia-s234976.html"
-    },
-    {
-      "id": "CASA-0024",
+      "id": "CASA-0025",
       "name": "Pharmacie Zerktouni",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Maârif",
       "address": "252 bd Moukaouama - ex Résistance, Casablanca",
       "city": "Casablanca",
       "phone": "05 22 22 22 82",
-      "lat": 33.583633,
-      "lon": -7.612836,
+      "lat": 33.58864,
+      "lon": -7.633608,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.583633,-7.612836",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.588640,-7.633608",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-zerktouni-s245541.html"
     },
     {
-      "id": "CASA-0025",
+      "id": "CASA-0026",
+      "name": "Pharmacie Zerktouni",
+      "name_ar": "",
+      "category": "pharmacy_de_garde",
+      "garde_shift": "24h/24",
+      "garde_date": "2026-12-26",
+      "garde_sources": "Annuaire-Gratuit",
+      "quartier": "Maârif",
+      "address": "252 bd Moukaouama - ex Résistance",
+      "city": "Casablanca",
+      "phone": "",
+      "lat": 33.583528,
+      "lon": -7.612777,
+      "has_exact_gps": true,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.583528,-7.612777",
+      "sources": "Annuaire-Gratuit",
+      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-zerktouni-s238291.html"
+    },
+    {
+      "id": "CASA-0027",
       "name": "Pharmacie Dawdia",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -586,21 +624,21 @@
       "address": "hay El Wifak 1 rue 13 n°85 Oulfa Casablanca",
       "city": "Casablanca",
       "phone": "05 22 90 14 24",
-      "lat": 33.555358,
-      "lon": -7.689902,
+      "lat": 33.555522,
+      "lon": -7.68963,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.555358,-7.689902",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.555522,-7.689630",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Pharmap",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-dawdia-s241817.html"
     },
     {
-      "id": "CASA-0026",
+      "id": "CASA-0028",
       "name": "Pharmacie du Caf",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Oulfa",
       "address": "1 rue Oukhouane - ex Capit. Portalis, Casablanca",
       "city": "Casablanca",
@@ -613,13 +651,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-du-caf-s241989.html"
     },
     {
-      "id": "CASA-0027",
+      "id": "CASA-0029",
       "name": "Pharmacie Oum Errabii",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Oulfa",
       "address": "49, boulevard Oum Errabia, quartier Oulfa",
       "city": "Casablanca",
@@ -632,13 +670,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-oum-errabii-s241991.html"
     },
     {
-      "id": "CASA-0028",
+      "id": "CASA-0030",
       "name": "Pharmacie Tam",
       "name_ar": "صيدلية طام",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Oulfa",
       "address": "N 302, ANGLE BOULEVARD OUED SEBOU & OUED TASSAOUT EL OULFA",
       "city": "Casablanca",
@@ -651,13 +689,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-tam-s241818.html"
     },
     {
-      "id": "CASA-0029",
+      "id": "CASA-0031",
       "name": "Pharmacie Wouroud Essaada",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Oulfa",
       "address": "hay El Oulfa résid. Essaada GH 1 mag.n° 11/12 Oulfa Casablanca",
       "city": "Casablanca",
@@ -670,13 +708,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-wouroud-essaada-s241819.html"
     },
     {
-      "id": "CASA-0030",
+      "id": "CASA-0032",
       "name": "Pharmacie des Mausolées",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Quartier des Hôpitaux",
       "address": "BD. MOULAY DRISS 1ER - 30, RUE DES MAUSOLEES - QUARTIER DES HOPITAUX (DERRIERE 86.28.99 GENDARMERIE ROYALE)",
       "city": "Casablanca",
@@ -689,13 +727,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-des-mausolees-s240952.html"
     },
     {
-      "id": "CASA-0031",
+      "id": "CASA-0033",
       "name": "Pharmacie Moubaraka",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Bernoussi",
       "address": "cité Sidi Bernoussi 6 bloc 1 hay Moubaraka Sidi Bernoussi Casablanca",
       "city": "Casablanca",
@@ -708,7 +746,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-moubaraka-s235158.html"
     },
     {
-      "id": "CASA-0032",
+      "id": "CASA-0034",
       "name": "Pharmacie Route de Rabat",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -719,21 +757,21 @@
       "address": "Route de Rabat (rond-point1), Résidence. Al Manare N°4. Bloc B. Bernoussi.",
       "city": "Casablanca",
       "phone": "05 22 66 32 78",
-      "lat": 33.602154,
-      "lon": -7.524098,
+      "lat": 33.602193,
+      "lon": -7.524384,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.602154,-7.524098",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.602193,-7.524384",
       "sources": "Annuaire-Gratuit, OpenStreetMap, PharmacieGarde24, Pharmap",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-route-de-rabat-s235029.html"
     },
     {
-      "id": "CASA-0033",
+      "id": "CASA-0035",
       "name": "Pharmacie Mahmoud",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Maârouf",
       "address": "34, lotiss. Saâda III , Sidi Maârouf Casablanca",
       "city": "Casablanca",
@@ -746,7 +784,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-mahmoud-s238312.html"
     },
     {
-      "id": "CASA-0034",
+      "id": "CASA-0036",
       "name": "Pharmacie Chadili",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -765,13 +803,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-chadili-s235100.html"
     },
     {
-      "id": "CASA-0035",
+      "id": "CASA-0037",
       "name": "Pharmacie Fakhir",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "PharmacieGarde24 + Pharmap",
+      "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Moumen",
       "address": "hay Sidi Moumen, lotiss. Erribh, rue 1, n°14 Casablanca",
       "city": "Casablanca",
@@ -784,7 +822,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-fakhir-s235103.html"
     },
     {
-      "id": "CASA-0036",
+      "id": "CASA-0038",
       "name": "Pharmacie Fakhir",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -803,13 +841,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-fakhir-s235103.html"
     },
     {
-      "id": "CASA-0037",
+      "id": "CASA-0039",
       "name": "Pharmacie Jobrani",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Moumen",
       "address": "hay Sidi Moumen, lotiss. Le Sarazin, rue 2 n°28 Casablanca",
       "city": "Casablanca",
@@ -822,13 +860,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jobrani-s235048.html"
     },
     {
-      "id": "CASA-0038",
+      "id": "CASA-0040",
       "name": "Pharmacie ElMansour",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "24h/24",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Othmane",
       "address": "106 Bd El Joulane Hay El Mansour Sidi Othmane",
       "city": "Casablanca",
@@ -841,7 +879,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elmansour-s234836.html"
     },
     {
-      "id": "CASA-0039",
+      "id": "CASA-0041",
       "name": "Pharmacie Moussaoui",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -860,7 +898,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-moussaoui-s246410.html"
     },
     {
-      "id": "CASA-0040",
+      "id": "CASA-0042",
       "name": "Pharmacie Mouad",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -879,7 +917,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-mouad-s234892.html"
     },
     {
-      "id": "CASA-0041",
+      "id": "CASA-0043",
       "name": "Pharmacie Mçalla",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -898,7 +936,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-mcalla-s247579.html"
     },
     {
-      "id": "CASA-0042",
+      "id": "CASA-0044",
       "name": "Pharmacie Moulay Slimane",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -917,26 +955,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-moulay-slimane-s234782.html"
     },
     {
-      "id": "CASA-0043",
-      "name": "Pharmacie Nice",
-      "name_ar": "",
-      "category": "pharmacy_de_garde",
-      "garde_shift": "Nuit",
-      "garde_date": "2026-12-26",
-      "garde_sources": "PharmacieGarde24 + Pharmap",
-      "quartier": "Bourgogne",
-      "address": "1, avenue de Nice . près marché lehjajma",
-      "city": "Casablanca",
-      "phone": "05 22 94 93 39",
-      "lat": 33.598189,
-      "lon": -7.647628,
-      "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.598189,-7.647628",
-      "sources": "Annuaire-Gratuit, PharmacieGarde24, Pharmap",
-      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-nice-s241811.html"
-    },
-    {
-      "id": "CASA-0044",
+      "id": "CASA-0045",
       "name": "Pharmacie AlAndalous",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -955,7 +974,7 @@
       "source_url": "https://pharmap.ma/pharmacie/pharmacie-alandalous-5001"
     },
     {
-      "id": "CASA-0045",
+      "id": "CASA-0046",
       "name": "Pharmacie Jnane Californie",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -974,13 +993,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jnane-californie-s235207.html"
     },
     {
-      "id": "CASA-0046",
+      "id": "CASA-0047",
       "name": "Pharmacie Abrar Laaonate",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "Nuit",
       "garde_date": "2026-12-26",
-      "garde_sources": "PharmacieGarde24 + Pharmap",
+      "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Moumen",
       "address": "quartier Ahl Loghlam GH A rue 7 n°42 Salam 2 Sidi Moumen Casablanca",
       "city": "Casablanca",
@@ -993,7 +1012,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-abrar-laaonate-s235133.html"
     },
     {
-      "id": "CASA-0047",
+      "id": "CASA-0048",
       "name": "Pharmacie Abrar Laaonate",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1012,7 +1031,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-abrar-laaonate-s235133.html"
     },
     {
-      "id": "CASA-0048",
+      "id": "CASA-0049",
       "name": "Pharmacie la Grande Artère",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1031,26 +1050,26 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-la-grande-artere-s238779.html"
     },
     {
-      "id": "CASA-0049",
+      "id": "CASA-0050",
       "name": "Pharmacie hay Makam",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Aïn Borja",
       "address": "Bd Hassan el Alaoui quartier Aïn Borja hay makam n°117. Casablanca",
       "city": "Casablanca",
       "phone": "05 22 63 87 87",
-      "lat": 33.580984,
-      "lon": -7.586897,
+      "lat": 33.580634,
+      "lon": -7.586596,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.580984,-7.586897",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.580634,-7.586596",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hay-makam-s235010.html"
     },
     {
-      "id": "CASA-0050",
+      "id": "CASA-0051",
       "name": "Pharmacie Garden California",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1069,7 +1088,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-garden-california-s252524.html"
     },
     {
-      "id": "CASA-0051",
+      "id": "CASA-0052",
       "name": "Pharmacie Hayfa",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1088,7 +1107,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hayfa-s247226.html"
     },
     {
-      "id": "CASA-0052",
+      "id": "CASA-0053",
       "name": "Pharmacie Krimat",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1099,15 +1118,15 @@
       "address": "341 boulevard Panoramique Aïn Chok Casablanca",
       "city": "Casablanca",
       "phone": "05 22 52 71 35",
-      "lat": 33.552385,
-      "lon": -7.607489,
+      "lat": 33.552528,
+      "lon": -7.607446,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.552385,-7.607489",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.552528,-7.607446",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Pharmap",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-krimat-s234919.html"
     },
     {
-      "id": "CASA-0053",
+      "id": "CASA-0054",
       "name": "Pharmacie La Fontaine du Mall",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1126,7 +1145,7 @@
       "source_url": "https://pharmaciegarde24.ma/casablanca/pharmacie-la-fontaine-du-mall-829ffa58"
     },
     {
-      "id": "CASA-0054",
+      "id": "CASA-0055",
       "name": "Pharmacie Du Phare",
       "name_ar": "",
       "category": "pharmacy_de_garde",
@@ -1145,13 +1164,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-du-phare-s237038.html"
     },
     {
-      "id": "CASA-0055",
+      "id": "CASA-0056",
       "name": "Pharmacie Andalous",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
       "quartier": "Californie",
       "address": "394 boulevard Panoramique ang. av. 2 Mars, Casablanca",
       "city": "Casablanca",
@@ -1164,13 +1183,13 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-andalous-s234602.html"
     },
     {
-      "id": "CASA-0056",
+      "id": "CASA-0057",
       "name": "Pharmacie de la poste",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Centre-Ville",
       "address": "53 bd de Paris Centre Ville Casablanca",
       "city": "Casablanca",
@@ -1183,61 +1202,42 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-de-la-poste-s238130.html"
     },
     {
-      "id": "CASA-0057",
+      "id": "CASA-0058",
       "name": "Pharmacie Naïma",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Hay Hassani",
       "address": "124 bd Sidi Abderrahman derb Elhouria bloc 211 Hay Hassani Casablanca",
       "city": "Casablanca",
       "phone": "05 22 90 31 00",
-      "lat": 33.575965,
-      "lon": -7.672727,
+      "lat": 33.597506,
+      "lon": -7.603235,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.575965,-7.672727",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.597506,-7.603235",
       "sources": "Annuaire-Gratuit, OpenStreetMap, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-naima-s248139.html"
     },
     {
-      "id": "CASA-0058",
+      "id": "CASA-0059",
       "name": "Pharmacie Derb Elkabir",
       "name_ar": "",
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Mers Sultan",
       "address": "262 bd de Croix lot.Ouled Ziane Hay El Farah Casablanca",
       "city": "Casablanca",
       "phone": "05 22 80 41 69",
-      "lat": 33.577244,
+      "lat": 33.57727,
       "lon": -7.58899,
       "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.577244,-7.588990",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.577270,-7.588990",
       "sources": "Annuaire-Gratuit, PharmacieGarde24, Telecontact",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-derb-elkabir-s235168.html"
-    },
-    {
-      "id": "CASA-0059",
-      "name": "Pharmacie Naïma",
-      "name_ar": "",
-      "category": "pharmacy_de_garde",
-      "garde_shift": "Jour (9h-23h)",
-      "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit",
-      "quartier": "Oulfa",
-      "address": "124 bd Sidi Abderrahman derb Elhouria bloc 211 Farah 1",
-      "city": "Casablanca",
-      "phone": "",
-      "lat": 33.597506,
-      "lon": -7.603235,
-      "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.597506,-7.603235",
-      "sources": "Annuaire-Gratuit",
-      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-naima-s235230.html"
     },
     {
       "id": "CASA-0060",
@@ -1246,7 +1246,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Bernoussi",
       "address": "20 hay el qods (sidi bernoussi) résid. mansouria sidi bernoussi",
       "city": "Casablanca",
@@ -1265,7 +1265,7 @@
       "category": "pharmacy_de_garde",
       "garde_shift": "Jour (9h-23h)",
       "garde_date": "2026-12-26",
-      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+      "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
       "quartier": "Sidi Maârouf",
       "address": "127 lotiss. mandarona sidi maârouf sidi maarouf Casablanca",
       "city": "Casablanca",
@@ -22730,25 +22730,6 @@
     },
     {
       "id": "CASA-1191",
-      "name": "Pharmacie Zerktouni",
-      "name_ar": "",
-      "category": "pharmacy",
-      "garde_shift": "",
-      "garde_date": "",
-      "garde_sources": "",
-      "quartier": "Maârif",
-      "address": "252 bd Moukaouama - ex Résistance",
-      "city": "Casablanca",
-      "phone": "",
-      "lat": 33.583528,
-      "lon": -7.612777,
-      "has_exact_gps": true,
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.583528,-7.612777",
-      "sources": "Annuaire-Gratuit",
-      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-zerktouni-s238291.html"
-    },
-    {
-      "id": "CASA-1192",
       "name": "Grande Pharmacie de Lisbonne",
       "name_ar": "",
       "category": "pharmacy",
@@ -22767,7 +22748,7 @@
       "source_url": "https://www.openstreetmap.org/node/5650301253"
     },
     {
-      "id": "CASA-1193",
+      "id": "CASA-1192",
       "name": "Pharmacie Abou Soulaimane",
       "name_ar": "",
       "category": "pharmacy",
@@ -22786,7 +22767,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-abou-soulaimane-s244277.html"
     },
     {
-      "id": "CASA-1194",
+      "id": "CASA-1193",
       "name": "Pharmacie Al Boudour",
       "name_ar": "",
       "category": "pharmacy",
@@ -22805,7 +22786,7 @@
       "source_url": "https://www.openstreetmap.org/node/5650301263"
     },
     {
-      "id": "CASA-1195",
+      "id": "CASA-1194",
       "name": "Pharmacie Alhambra",
       "name_ar": "",
       "category": "pharmacy",
@@ -22824,7 +22805,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-alhambra-s238142.html"
     },
     {
-      "id": "CASA-1196",
+      "id": "CASA-1195",
       "name": "Pharmacie AlHikam",
       "name_ar": "",
       "category": "pharmacy",
@@ -22843,7 +22824,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-alhikam-s234702.html"
     },
     {
-      "id": "CASA-1197",
+      "id": "CASA-1196",
       "name": "Pharmacie Alkhansa",
       "name_ar": "",
       "category": "pharmacy",
@@ -22862,7 +22843,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-alkhansa-s241539.html"
     },
     {
-      "id": "CASA-1198",
+      "id": "CASA-1197",
       "name": "Pharmacie Azerktouni",
       "name_ar": "",
       "category": "pharmacy",
@@ -22881,7 +22862,7 @@
       "source_url": "https://www.openstreetmap.org/node/5657167279"
     },
     {
-      "id": "CASA-1199",
+      "id": "CASA-1198",
       "name": "Pharmacie De L'Hopital",
       "name_ar": "",
       "category": "pharmacy",
@@ -22900,7 +22881,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-de-l-039-hopital-s253530.html"
     },
     {
-      "id": "CASA-1200",
+      "id": "CASA-1199",
       "name": "Pharmacie de la Gironde",
       "name_ar": "",
       "category": "pharmacy",
@@ -22919,7 +22900,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-de-la-gironde-s237577.html"
     },
     {
-      "id": "CASA-1201",
+      "id": "CASA-1200",
       "name": "Pharmacie Elhouda",
       "name_ar": "",
       "category": "pharmacy",
@@ -22938,7 +22919,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elhouda-s246537.html"
     },
     {
-      "id": "CASA-1202",
+      "id": "CASA-1201",
       "name": "Pharmacie ElYousr",
       "name_ar": "",
       "category": "pharmacy",
@@ -22957,7 +22938,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elyousr-s234861.html"
     },
     {
-      "id": "CASA-1203",
+      "id": "CASA-1202",
       "name": "Pharmacie Gare Routière Ouled Ziane",
       "name_ar": "",
       "category": "pharmacy",
@@ -22976,7 +22957,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-gare-routiere-ouled-ziane-s237756.html"
     },
     {
-      "id": "CASA-1204",
+      "id": "CASA-1203",
       "name": "Pharmacie Jardin Isesco",
       "name_ar": "",
       "category": "pharmacy",
@@ -22995,7 +22976,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jardin-isesco-s234727.html"
     },
     {
-      "id": "CASA-1205",
+      "id": "CASA-1204",
       "name": "Pharmacie Jihane",
       "name_ar": "",
       "category": "pharmacy",
@@ -23014,7 +22995,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jihane-s237322.html"
     },
     {
-      "id": "CASA-1206",
+      "id": "CASA-1205",
       "name": "Pharmacie La Prairie",
       "name_ar": "",
       "category": "pharmacy",
@@ -23033,7 +23014,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-la-prairie-s234865.html"
     },
     {
-      "id": "CASA-1207",
+      "id": "CASA-1206",
       "name": "Pharmacie la Résidence",
       "name_ar": "",
       "category": "pharmacy",
@@ -23052,7 +23033,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-la-residence-s234860.html"
     },
     {
-      "id": "CASA-1208",
+      "id": "CASA-1207",
       "name": "Pharmacie le Galien",
       "name_ar": "",
       "category": "pharmacy",
@@ -23071,7 +23052,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-le-galien-s235171.html"
     },
     {
-      "id": "CASA-1209",
+      "id": "CASA-1208",
       "name": "Pharmacie Lycée Med V",
       "name_ar": "",
       "category": "pharmacy",
@@ -23090,7 +23071,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-lycee-med-v-s243413.html"
     },
     {
-      "id": "CASA-1210",
+      "id": "CASA-1209",
       "name": "Pharmacie Mersultan",
       "name_ar": "",
       "category": "pharmacy",
@@ -23109,7 +23090,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-mersultan-s246412.html"
     },
     {
-      "id": "CASA-1211",
+      "id": "CASA-1210",
       "name": "Pharmacie Moulay Idriss 1er",
       "name_ar": "",
       "category": "pharmacy",
@@ -23128,7 +23109,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-moulay-idriss-1er-s234701.html"
     },
     {
-      "id": "CASA-1212",
+      "id": "CASA-1211",
       "name": "Pharmacie Nabila",
       "name_ar": "",
       "category": "pharmacy",
@@ -23147,7 +23128,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-nabila-s237955.html"
     },
     {
-      "id": "CASA-1213",
+      "id": "CASA-1212",
       "name": "Pharmacie OMAR IBNOU EL KHATTAB",
       "name_ar": "",
       "category": "pharmacy",
@@ -23166,7 +23147,7 @@
       "source_url": "https://pharmaciegarde24.ma/casablanca/omar-ibnou-el-khattab-9cda8c67"
     },
     {
-      "id": "CASA-1214",
+      "id": "CASA-1213",
       "name": "Pharmacie Principale",
       "name_ar": "",
       "category": "pharmacy",
@@ -23185,7 +23166,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-principale-s234632.html"
     },
     {
-      "id": "CASA-1215",
+      "id": "CASA-1214",
       "name": "Pharmacie Al Andalous",
       "name_ar": "",
       "category": "pharmacy",
@@ -23204,7 +23185,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-al-andalous-s252049.html"
     },
     {
-      "id": "CASA-1216",
+      "id": "CASA-1215",
       "name": "Pharmacie Al Fadila",
       "name_ar": "",
       "category": "pharmacy",
@@ -23223,7 +23204,7 @@
       "source_url": "https://www.openstreetmap.org/node/5626812136"
     },
     {
-      "id": "CASA-1217",
+      "id": "CASA-1216",
       "name": "Pharmacie Al Falah",
       "name_ar": "",
       "category": "pharmacy",
@@ -23242,7 +23223,7 @@
       "source_url": "https://www.openstreetmap.org/node/5633328212"
     },
     {
-      "id": "CASA-1218",
+      "id": "CASA-1217",
       "name": "Pharmacie Al Maâli",
       "name_ar": "",
       "category": "pharmacy",
@@ -23261,7 +23242,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-al-maali-s235082.html"
     },
     {
-      "id": "CASA-1219",
+      "id": "CASA-1218",
       "name": "Pharmacie AlBouchra",
       "name_ar": "",
       "category": "pharmacy",
@@ -23280,7 +23261,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-albouchra-s35906.html"
     },
     {
-      "id": "CASA-1220",
+      "id": "CASA-1219",
       "name": "Pharmacie Alfalah",
       "name_ar": "",
       "category": "pharmacy",
@@ -23299,7 +23280,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-alfalah-s247439.html"
     },
     {
-      "id": "CASA-1221",
+      "id": "CASA-1220",
       "name": "Pharmacie AlJawda",
       "name_ar": "",
       "category": "pharmacy",
@@ -23318,7 +23299,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-aljawda-s241369.html"
     },
     {
-      "id": "CASA-1222",
+      "id": "CASA-1221",
       "name": "Pharmacie AlMadina AlJadida",
       "name_ar": "",
       "category": "pharmacy",
@@ -23337,7 +23318,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-almadina-aljadida-s238771.html"
     },
     {
-      "id": "CASA-1223",
+      "id": "CASA-1222",
       "name": "Pharmacie Assabr",
       "name_ar": "",
       "category": "pharmacy",
@@ -23356,7 +23337,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-assabr-s241577.html"
     },
     {
-      "id": "CASA-1224",
+      "id": "CASA-1223",
       "name": "Pharmacie Assala",
       "name_ar": "",
       "category": "pharmacy",
@@ -23375,7 +23356,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-assala-s156122.html"
     },
     {
-      "id": "CASA-1225",
+      "id": "CASA-1224",
       "name": "Pharmacie Assidk",
       "name_ar": "",
       "category": "pharmacy",
@@ -23394,7 +23375,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-assidk-s237761.html"
     },
     {
-      "id": "CASA-1226",
+      "id": "CASA-1225",
       "name": "Pharmacie Bensalah",
       "name_ar": "",
       "category": "pharmacy",
@@ -23413,7 +23394,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-bensalah-s246232.html"
     },
     {
-      "id": "CASA-1227",
+      "id": "CASA-1226",
       "name": "Pharmacie Bournazel",
       "name_ar": "",
       "category": "pharmacy",
@@ -23432,7 +23413,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-bournazel-s237030.html"
     },
     {
-      "id": "CASA-1228",
+      "id": "CASA-1227",
       "name": "Pharmacie Charai",
       "name_ar": "",
       "category": "pharmacy",
@@ -23451,7 +23432,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-charai-s235096.html"
     },
     {
-      "id": "CASA-1229",
+      "id": "CASA-1228",
       "name": "Pharmacie Cosmos",
       "name_ar": "",
       "category": "pharmacy",
@@ -23470,7 +23451,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-cosmos-s247005.html"
     },
     {
-      "id": "CASA-1230",
+      "id": "CASA-1229",
       "name": "Pharmacie Dokkala",
       "name_ar": "",
       "category": "pharmacy",
@@ -23489,7 +23470,7 @@
       "source_url": "https://www.openstreetmap.org/node/5081797762"
     },
     {
-      "id": "CASA-1231",
+      "id": "CASA-1230",
       "name": "Pharmacie du 10 Mars",
       "name_ar": "",
       "category": "pharmacy",
@@ -23508,7 +23489,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-du-10-mars-s247716.html"
     },
     {
-      "id": "CASA-1232",
+      "id": "CASA-1231",
       "name": "Pharmacie du Grand Maghreb",
       "name_ar": "",
       "category": "pharmacy",
@@ -23527,7 +23508,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-du-grand-maghreb-s235074.html"
     },
     {
-      "id": "CASA-1233",
+      "id": "CASA-1232",
       "name": "Pharmacie ElIrfane",
       "name_ar": "",
       "category": "pharmacy",
@@ -23546,7 +23527,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elirfane-s235095.html"
     },
     {
-      "id": "CASA-1234",
+      "id": "CASA-1233",
       "name": "Pharmacie Essa-Egh",
       "name_ar": "",
       "category": "pharmacy",
@@ -23565,7 +23546,7 @@
       "source_url": "https://www.openstreetmap.org/node/5626813100"
     },
     {
-      "id": "CASA-1235",
+      "id": "CASA-1234",
       "name": "Pharmacie Hay Al Abrar",
       "name_ar": "",
       "category": "pharmacy",
@@ -23584,7 +23565,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hay-al-abrar-s254354.html"
     },
     {
-      "id": "CASA-1236",
+      "id": "CASA-1235",
       "name": "Pharmacie Hilal Sakane",
       "name_ar": "",
       "category": "pharmacy",
@@ -23603,7 +23584,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hilal-sakane-s235101.html"
     },
     {
-      "id": "CASA-1237",
+      "id": "CASA-1236",
       "name": "Pharmacie Jawad",
       "name_ar": "صيدلية جواد",
       "category": "pharmacy",
@@ -23622,7 +23603,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jawad-s246858.html"
     },
     {
-      "id": "CASA-1238",
+      "id": "CASA-1237",
       "name": "Pharmacie Joudar",
       "name_ar": "",
       "category": "pharmacy",
@@ -23641,7 +23622,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-joudar-s235097.html"
     },
     {
-      "id": "CASA-1239",
+      "id": "CASA-1238",
       "name": "Pharmacie Ksikes",
       "name_ar": "",
       "category": "pharmacy",
@@ -23660,7 +23641,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ksikes-s77585.html"
     },
     {
-      "id": "CASA-1240",
+      "id": "CASA-1239",
       "name": "Pharmacie l'Eucalyptus",
       "name_ar": "",
       "category": "pharmacy",
@@ -23679,7 +23660,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-l-eucalyptus-s245844.html"
     },
     {
-      "id": "CASA-1241",
+      "id": "CASA-1240",
       "name": "Pharmacie la Faculté",
       "name_ar": "",
       "category": "pharmacy",
@@ -23698,7 +23679,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-la-faculte-s235079.html"
     },
     {
-      "id": "CASA-1242",
+      "id": "CASA-1241",
       "name": "Pharmacie Laaziza",
       "name_ar": "",
       "category": "pharmacy",
@@ -23717,7 +23698,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-laaziza-s130906.html"
     },
     {
-      "id": "CASA-1243",
+      "id": "CASA-1242",
       "name": "Pharmacie Lamrissi",
       "name_ar": "",
       "category": "pharmacy",
@@ -23736,7 +23717,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-lamrissi-s235099.html"
     },
     {
-      "id": "CASA-1244",
+      "id": "CASA-1243",
       "name": "Pharmacie Lilia",
       "name_ar": "",
       "category": "pharmacy",
@@ -23755,7 +23736,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-lilia-s236473.html"
     },
     {
-      "id": "CASA-1245",
+      "id": "CASA-1244",
       "name": "Pharmacie Louza",
       "name_ar": "",
       "category": "pharmacy",
@@ -23774,7 +23755,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-louza-s235080.html"
     },
     {
-      "id": "CASA-1246",
+      "id": "CASA-1245",
       "name": "Pharmacie Masjid El Madina",
       "name_ar": "",
       "category": "pharmacy",
@@ -23793,7 +23774,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-masjid-el-madina-s238638.html"
     },
     {
-      "id": "CASA-1247",
+      "id": "CASA-1246",
       "name": "Pharmacie Rabea",
       "name_ar": "",
       "category": "pharmacy",
@@ -23812,7 +23793,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-rabea-s235081.html"
     },
     {
-      "id": "CASA-1248",
+      "id": "CASA-1247",
       "name": "Pharmacie Zaitoun",
       "name_ar": "",
       "category": "pharmacy",
@@ -23831,7 +23812,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-zaitoun-s235098.html"
     },
     {
-      "id": "CASA-1249",
+      "id": "CASA-1248",
       "name": "Pharmacie Zone Industrielle",
       "name_ar": "",
       "category": "pharmacy",
@@ -23850,7 +23831,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-zone-industrielle-s235072.html"
     },
     {
-      "id": "CASA-1250",
+      "id": "CASA-1249",
       "name": "Pharmacie Afriquia",
       "name_ar": "",
       "category": "pharmacy",
@@ -23869,7 +23850,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-afriquia-s234821.html"
     },
     {
-      "id": "CASA-1251",
+      "id": "CASA-1250",
       "name": "Pharmacie Faris El Baida",
       "name_ar": "",
       "category": "pharmacy",
@@ -23888,7 +23869,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-faris-el-baida-s244226.html"
     },
     {
-      "id": "CASA-1252",
+      "id": "CASA-1251",
       "name": "Pharmacie Médiouna",
       "name_ar": "",
       "category": "pharmacy",
@@ -23907,7 +23888,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-mediouna-s234713.html"
     },
     {
-      "id": "CASA-1253",
+      "id": "CASA-1252",
       "name": "Pharmacie Riff",
       "name_ar": "",
       "category": "pharmacy",
@@ -23926,7 +23907,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-riff-s238642.html"
     },
     {
-      "id": "CASA-1254",
+      "id": "CASA-1253",
       "name": "Pharmacie & Para Care Oasis",
       "name_ar": "",
       "category": "pharmacy",
@@ -23945,7 +23926,7 @@
       "source_url": "https://www.openstreetmap.org/node/13158416142"
     },
     {
-      "id": "CASA-1255",
+      "id": "CASA-1254",
       "name": "Pharmacie Barra",
       "name_ar": "",
       "category": "pharmacy",
@@ -23964,7 +23945,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-barra-s251149.html"
     },
     {
-      "id": "CASA-1256",
+      "id": "CASA-1255",
       "name": "Pharmacie de l'Oasis",
       "name_ar": "",
       "category": "pharmacy",
@@ -23983,7 +23964,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-de-l-oasis-s234671.html"
     },
     {
-      "id": "CASA-1257",
+      "id": "CASA-1256",
       "name": "Pharmacie des Cygnes",
       "name_ar": "",
       "category": "pharmacy",
@@ -24002,7 +23983,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-des-cygnes-s247166.html"
     },
     {
-      "id": "CASA-1258",
+      "id": "CASA-1257",
       "name": "Pharmacie Gare de l'oasis",
       "name_ar": "",
       "category": "pharmacy",
@@ -24021,7 +24002,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-gare-de-l-oasis-s240942.html"
     },
     {
-      "id": "CASA-1259",
+      "id": "CASA-1258",
       "name": "Pharmacie Ibork",
       "name_ar": "",
       "category": "pharmacy",
@@ -24040,7 +24021,7 @@
       "source_url": "https://www.openstreetmap.org/node/5652534522"
     },
     {
-      "id": "CASA-1260",
+      "id": "CASA-1259",
       "name": "pharmacie lysere",
       "name_ar": "",
       "category": "pharmacy",
@@ -24059,7 +24040,7 @@
       "source_url": "https://www.openstreetmap.org/way/222801907"
     },
     {
-      "id": "CASA-1261",
+      "id": "CASA-1260",
       "name": "Pharmacie Odyssée",
       "name_ar": "صيدلية أوديسي",
       "category": "pharmacy",
@@ -24078,7 +24059,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-odyssee-s245608.html"
     },
     {
-      "id": "CASA-1262",
+      "id": "CASA-1261",
       "name": "Pharmacie Pont de l'Oasis",
       "name_ar": "",
       "category": "pharmacy",
@@ -24097,7 +24078,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-pont-de-l-oasis-s74522.html"
     },
     {
-      "id": "CASA-1263",
+      "id": "CASA-1262",
       "name": "Pharmacie Rivièra",
       "name_ar": "",
       "category": "pharmacy",
@@ -24116,7 +24097,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-riviera-s237942.html"
     },
     {
-      "id": "CASA-1264",
+      "id": "CASA-1263",
       "name": "annasim النسيم",
       "name_ar": "النسيم",
       "category": "pharmacy",
@@ -24135,7 +24116,7 @@
       "source_url": "https://www.openstreetmap.org/node/5427334321"
     },
     {
-      "id": "CASA-1265",
+      "id": "CASA-1264",
       "name": "Avenue Nachi Ouverte",
       "name_ar": "",
       "category": "pharmacy",
@@ -24154,7 +24135,7 @@
       "source_url": "https://www.openstreetmap.org/node/5673177167"
     },
     {
-      "id": "CASA-1266",
+      "id": "CASA-1265",
       "name": "Pharmacie Abi Regrag",
       "name_ar": "",
       "category": "pharmacy",
@@ -24173,7 +24154,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-abi-regrag-s235239.html"
     },
     {
-      "id": "CASA-1267",
+      "id": "CASA-1266",
       "name": "Pharmacie Ahmed Rayan",
       "name_ar": "",
       "category": "pharmacy",
@@ -24192,7 +24173,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ahmed-rayan-s245099.html"
     },
     {
-      "id": "CASA-1268",
+      "id": "CASA-1267",
       "name": "Pharmacie Al Atfal",
       "name_ar": "",
       "category": "pharmacy",
@@ -24211,7 +24192,7 @@
       "source_url": "https://www.openstreetmap.org/node/5682882937"
     },
     {
-      "id": "CASA-1269",
+      "id": "CASA-1268",
       "name": "Pharmacie Al Hakim",
       "name_ar": "",
       "category": "pharmacy",
@@ -24230,7 +24211,7 @@
       "source_url": "https://www.openstreetmap.org/node/5670602712"
     },
     {
-      "id": "CASA-1270",
+      "id": "CASA-1269",
       "name": "Pharmacie Al Miza",
       "name_ar": "",
       "category": "pharmacy",
@@ -24249,7 +24230,7 @@
       "source_url": "https://www.openstreetmap.org/node/5686129286"
     },
     {
-      "id": "CASA-1271",
+      "id": "CASA-1270",
       "name": "Pharmacie Al Motahida",
       "name_ar": "",
       "category": "pharmacy",
@@ -24268,7 +24249,7 @@
       "source_url": "https://www.openstreetmap.org/node/5685795243"
     },
     {
-      "id": "CASA-1272",
+      "id": "CASA-1271",
       "name": "Pharmacie Al Warda",
       "name_ar": "",
       "category": "pharmacy",
@@ -24287,7 +24268,7 @@
       "source_url": "https://www.openstreetmap.org/node/5670372033"
     },
     {
-      "id": "CASA-1273",
+      "id": "CASA-1272",
       "name": "Pharmacie AlMotahida",
       "name_ar": "",
       "category": "pharmacy",
@@ -24306,7 +24287,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-almotahida-s235219.html"
     },
     {
-      "id": "CASA-1274",
+      "id": "CASA-1273",
       "name": "Pharmacie Annasr",
       "name_ar": "",
       "category": "pharmacy",
@@ -24325,7 +24306,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-annasr-s235253.html"
     },
     {
-      "id": "CASA-1275",
+      "id": "CASA-1274",
       "name": "Pharmacie Annia",
       "name_ar": "",
       "category": "pharmacy",
@@ -24344,7 +24325,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-annia-s247508.html"
     },
     {
-      "id": "CASA-1276",
+      "id": "CASA-1275",
       "name": "Pharmacie Assorour",
       "name_ar": "",
       "category": "pharmacy",
@@ -24363,7 +24344,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-assorour-s244275.html"
     },
     {
-      "id": "CASA-1277",
+      "id": "CASA-1276",
       "name": "Pharmacie Avenue Naciri",
       "name_ar": "",
       "category": "pharmacy",
@@ -24382,7 +24363,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-avenue-naciri-s248092.html"
     },
     {
-      "id": "CASA-1278",
+      "id": "CASA-1277",
       "name": "Pharmacie Azhar Essalam",
       "name_ar": "",
       "category": "pharmacy",
@@ -24401,7 +24382,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-azhar-essalam-s253862.html"
     },
     {
-      "id": "CASA-1279",
+      "id": "CASA-1278",
       "name": "Pharmacie Azhar Oulfa",
       "name_ar": "",
       "category": "pharmacy",
@@ -24420,7 +24401,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-azhar-oulfa-s247712.html"
     },
     {
-      "id": "CASA-1280",
+      "id": "CASA-1279",
       "name": "Pharmacie Azzahra",
       "name_ar": "",
       "category": "pharmacy",
@@ -24439,7 +24420,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-azzahra-s246224.html"
     },
     {
-      "id": "CASA-1281",
+      "id": "CASA-1280",
       "name": "Pharmacie Bayti Oulfa",
       "name_ar": "",
       "category": "pharmacy",
@@ -24458,7 +24439,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-bayti-oulfa-s241911.html"
     },
     {
-      "id": "CASA-1282",
+      "id": "CASA-1281",
       "name": "Pharmacie Boukhari",
       "name_ar": "",
       "category": "pharmacy",
@@ -24477,7 +24458,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-boukhari-s235236.html"
     },
     {
-      "id": "CASA-1283",
+      "id": "CASA-1282",
       "name": "Pharmacie Dar Assalam",
       "name_ar": "",
       "category": "pharmacy",
@@ -24496,7 +24477,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-dar-assalam-s237564.html"
     },
     {
-      "id": "CASA-1284",
+      "id": "CASA-1283",
       "name": "Pharmacie Dattier",
       "name_ar": "",
       "category": "pharmacy",
@@ -24515,7 +24496,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-dattier-s238521.html"
     },
     {
-      "id": "CASA-1285",
+      "id": "CASA-1284",
       "name": "Pharmacie de la Wilaya",
       "name_ar": "",
       "category": "pharmacy",
@@ -24534,7 +24515,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-de-la-wilaya-s235235.html"
     },
     {
-      "id": "CASA-1286",
+      "id": "CASA-1285",
       "name": "Pharmacie De L′Olivier",
       "name_ar": "",
       "category": "pharmacy",
@@ -24553,7 +24534,7 @@
       "source_url": "https://pharmaciegarde24.ma/casablanca/de-l-olivier-3e73ba00"
     },
     {
-      "id": "CASA-1287",
+      "id": "CASA-1286",
       "name": "Pharmacie du Lys",
       "name_ar": "",
       "category": "pharmacy",
@@ -24572,7 +24553,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-du-lys-s237771.html"
     },
     {
-      "id": "CASA-1288",
+      "id": "CASA-1287",
       "name": "Pharmacie El Feddane",
       "name_ar": "",
       "category": "pharmacy",
@@ -24591,7 +24572,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-el-feddane-s235225.html"
     },
     {
-      "id": "CASA-1289",
+      "id": "CASA-1288",
       "name": "Pharmacie El Jaoui",
       "name_ar": "",
       "category": "pharmacy",
@@ -24610,7 +24591,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-el-jaoui-s11838.html"
     },
     {
-      "id": "CASA-1290",
+      "id": "CASA-1289",
       "name": "Pharmacie El Lotf",
       "name_ar": "",
       "category": "pharmacy",
@@ -24629,7 +24610,7 @@
       "source_url": "https://www.openstreetmap.org/node/5682995977"
     },
     {
-      "id": "CASA-1291",
+      "id": "CASA-1290",
       "name": "Pharmacie El Manal",
       "name_ar": "",
       "category": "pharmacy",
@@ -24648,7 +24629,7 @@
       "source_url": "https://www.openstreetmap.org/node/5664725432"
     },
     {
-      "id": "CASA-1292",
+      "id": "CASA-1291",
       "name": "Pharmacie el Oulfa",
       "name_ar": "",
       "category": "pharmacy",
@@ -24667,7 +24648,7 @@
       "source_url": "https://www.openstreetmap.org/node/5673630773"
     },
     {
-      "id": "CASA-1293",
+      "id": "CASA-1292",
       "name": "Pharmacie ElKawtar",
       "name_ar": "",
       "category": "pharmacy",
@@ -24686,7 +24667,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elkawtar-s238145.html"
     },
     {
-      "id": "CASA-1294",
+      "id": "CASA-1293",
       "name": "Pharmacie Ellotf",
       "name_ar": "",
       "category": "pharmacy",
@@ -24705,7 +24686,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ellotf-s246406.html"
     },
     {
-      "id": "CASA-1295",
+      "id": "CASA-1294",
       "name": "Pharmacie ElManal",
       "name_ar": "",
       "category": "pharmacy",
@@ -24724,7 +24705,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elmanal-s234585.html"
     },
     {
-      "id": "CASA-1296",
+      "id": "CASA-1295",
       "name": "Pharmacie Eloulfa",
       "name_ar": "",
       "category": "pharmacy",
@@ -24743,7 +24724,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-eloulfa-s251792.html"
     },
     {
-      "id": "CASA-1297",
+      "id": "CASA-1296",
       "name": "Pharmacie ElRhazi",
       "name_ar": "",
       "category": "pharmacy",
@@ -24762,7 +24743,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elrhazi-s238770.html"
     },
     {
-      "id": "CASA-1298",
+      "id": "CASA-1297",
       "name": "Pharmacie ElWifak",
       "name_ar": "",
       "category": "pharmacy",
@@ -24781,7 +24762,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-elwifak-s237037.html"
     },
     {
-      "id": "CASA-1299",
+      "id": "CASA-1298",
       "name": "Pharmacie Fatma",
       "name_ar": "",
       "category": "pharmacy",
@@ -24800,7 +24781,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-fatma-s235249.html"
     },
     {
-      "id": "CASA-1300",
+      "id": "CASA-1299",
       "name": "Pharmacie Haj Fateh",
       "name_ar": "",
       "category": "pharmacy",
@@ -24819,7 +24800,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-haj-fateh-s247963.html"
     },
     {
-      "id": "CASA-1301",
+      "id": "CASA-1300",
       "name": "Pharmacie Hay ElWiam",
       "name_ar": "",
       "category": "pharmacy",
@@ -24838,7 +24819,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hay-elwiam-s238522.html"
     },
     {
-      "id": "CASA-1302",
+      "id": "CASA-1301",
       "name": "Pharmacie Hay Kenza",
       "name_ar": "",
       "category": "pharmacy",
@@ -24857,7 +24838,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hay-kenza-s241077.html"
     },
     {
-      "id": "CASA-1303",
+      "id": "CASA-1302",
       "name": "Pharmacie Hôpital Cheikh Khalifa",
       "name_ar": "",
       "category": "pharmacy",
@@ -24876,7 +24857,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-hopital-cheikh-khalifa-s237311.html"
     },
     {
-      "id": "CASA-1304",
+      "id": "CASA-1303",
       "name": "Pharmacie Ibn Zaidoune",
       "name_ar": "",
       "category": "pharmacy",
@@ -24895,7 +24876,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-ibn-zaidoune-s236492.html"
     },
     {
-      "id": "CASA-1305",
+      "id": "CASA-1304",
       "name": "Pharmacie Jamai",
       "name_ar": "صيدلية الجامعي",
       "category": "pharmacy",
@@ -24914,7 +24895,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jamai-s245098.html"
     },
     {
-      "id": "CASA-1306",
+      "id": "CASA-1305",
       "name": "Pharmacie Jnane Oulfa",
       "name_ar": "",
       "category": "pharmacy",
@@ -24933,7 +24914,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-jnane-oulfa-s248186.html"
     },
     {
-      "id": "CASA-1307",
+      "id": "CASA-1306",
       "name": "Pharmacie Lamiz",
       "name_ar": "",
       "category": "pharmacy",
@@ -24952,7 +24933,7 @@
       "source_url": "https://www.openstreetmap.org/node/5664898340"
     },
     {
-      "id": "CASA-1308",
+      "id": "CASA-1307",
       "name": "Pharmacie Lausinne",
       "name_ar": "",
       "category": "pharmacy",
@@ -24971,7 +24952,7 @@
       "source_url": "https://www.openstreetmap.org/node/5664415399"
     },
     {
-      "id": "CASA-1309",
+      "id": "CASA-1308",
       "name": "Pharmacie Laya",
       "name_ar": "",
       "category": "pharmacy",
@@ -24990,7 +24971,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-laya-s234672.html"
     },
     {
-      "id": "CASA-1310",
+      "id": "CASA-1309",
       "name": "Pharmacie Laymoune",
       "name_ar": "",
       "category": "pharmacy",
@@ -25009,7 +24990,7 @@
       "source_url": "https://www.openstreetmap.org/node/8755743387"
     },
     {
-      "id": "CASA-1311",
+      "id": "CASA-1310",
       "name": "Pharmacie Lixus",
       "name_ar": "",
       "category": "pharmacy",
@@ -25028,7 +25009,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-lixus-s248004.html"
     },
     {
-      "id": "CASA-1312",
+      "id": "CASA-1311",
       "name": "Pharmacie Loukkos",
       "name_ar": "",
       "category": "pharmacy",
@@ -25047,7 +25028,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-loukkos-s246596.html"
     },
     {
-      "id": "CASA-1313",
+      "id": "CASA-1312",
       "name": "Pharmacie Masjid Abou Bakr",
       "name_ar": "",
       "category": "pharmacy",
@@ -25066,7 +25047,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-masjid-abou-bakr-s244274.html"
     },
     {
-      "id": "CASA-1314",
+      "id": "CASA-1313",
       "name": "Pharmacie Menjra",
       "name_ar": "",
       "category": "pharmacy",
@@ -25085,7 +25066,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-menjra-s116881.html"
     },
     {
-      "id": "CASA-1315",
+      "id": "CASA-1314",
       "name": "Pharmacie Mohamed Guessous",
       "name_ar": "",
       "category": "pharmacy",
@@ -25104,7 +25085,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-mohamed-guessous-s247507.html"
     },
     {
-      "id": "CASA-1316",
+      "id": "CASA-1315",
       "name": "Pharmacie Moulay Ahmed",
       "name_ar": "",
       "category": "pharmacy",
@@ -25123,7 +25104,7 @@
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-moulay-ahmed-s247306.html"
     },
     {
-      "id": "CASA-1317",
+      "id": "CASA-1316",
       "name": "Pharmacie Nasri",
       "name_ar": "",
       "category": "pharmacy",
@@ -25140,6 +25121,25 @@
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.562025,-7.672435",
       "sources": "Annuaire-Gratuit, OpenStreetMap, PharmacieGarde24, Pharmap",
       "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-nasri-s238146.html"
+    },
+    {
+      "id": "CASA-1317",
+      "name": "Pharmacie Naïma",
+      "name_ar": "",
+      "category": "pharmacy",
+      "garde_shift": "",
+      "garde_date": "",
+      "garde_sources": "",
+      "quartier": "Oulfa",
+      "address": "124 bd Sidi Abderrahman derb Elhouria bloc 211 Farah 1",
+      "city": "Casablanca",
+      "phone": "",
+      "lat": 33.597506,
+      "lon": -7.603235,
+      "has_exact_gps": true,
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.597506,-7.603235",
+      "sources": "Annuaire-Gratuit",
+      "source_url": "https://www.annuaire-gratuit.ma/pharmacies/pharmacie-naima-s235230.html"
     },
     {
       "id": "CASA-1318",
