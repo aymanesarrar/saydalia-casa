@@ -322,12 +322,16 @@ function renderShell({ lang, dir, title, description, canonicalPath, altFrPath, 
       <nav class="chips" aria-label="${isAr ? "روابط سريعة" : "Liens rapides"}">
         <a class="chip" href="/pharmacies-de-garde/maroc/">Maroc (16 villes)</a>
         <a class="chip" href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a>
+        <a class="chip" href="/pharmacie-de-garde-autour-de-moi/">Garde autour de moi (GPS)</a>
+        <a class="chip" href="/ar/pharmacie-de-garde-autour-de-moi/">أقرب صيدلية حراسة مني</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/">Garde Casablanca</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/24h-24/">24h/24</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/nuit/">Garde de nuit</a>
         <a class="chip" href="/pharmacies-de-garde/casablanca/jour/">Garde de jour</a>
         <a class="chip" href="/parapharmacies/maroc/">Parapharmacies Maroc</a>
         <a class="chip" href="/ar/parapharmacies/maroc/">بارافارماسي المغرب</a>
+        <a class="chip" href="/parapharmacie-autour-de-moi/">Parapharmacie autour de moi</a>
+        <a class="chip" href="/ar/parapharmacie-autour-de-moi/">أقرب بارافارماسي مني</a>
         <a class="chip" href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a>
         <a class="chip" href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a>
         <a class="chip" href="/urgences-casablanca/">Urgences 141 / 15 / 19</a>
@@ -423,6 +427,217 @@ function buildEstablishmentSchema(r, canonicalUrl, cityFr = "Casablanca") {
     schema.geo = { "@type": "GeoCoordinates", latitude: r.lat, longitude: r.lon };
   }
   return schema;
+}
+
+function buildNearMeLocatorScript({ mode, isAr, btnLabel }) {
+  const isPara = mode === "para";
+  const linkLbl = isPara
+    ? (isAr ? "عرض البطاقة ←" : "Voir fiche →")
+    : (isAr ? "عرض التفاصيل ←" : "Voir détails →");
+  const approxLbl = isAr ? " (تقريبي)" : " (approx.)";
+  const loadLbl = isAr ? "⏳ جاري تحديد موقعك..." : "⏳ Localisation GPS en cours...";
+  const noGeoMsg = isAr
+    ? "المتصفح لا يدعم تحديد الموقع GPS. اختر مدينتك أو الحي أسفله."
+    : "Géolocalisation non supportée par votre navigateur. Choisissez votre ville ci-dessous.";
+  const errMsg = isAr
+    ? "تعذر تحديد موقعك (يرجى السماح بالوصول إلى GPS أو اختيار مدينتك أسفله)."
+    : "Impossible d'obtenir votre position GPS (autorisez la localisation ou choisissez votre ville ci-dessous).";
+
+  return `(function(){
+  var btn=document.getElementById("near-me-btn");
+  var st=document.getElementById("near-me-status");
+  var wrap=document.getElementById("near-me-results-wrap");
+  var grid=document.getElementById("near-me-results");
+  var raw=document.getElementById("near-me-data");
+  if(!btn||!st||!wrap||!grid||!raw)return;
+  var items=[];
+  try{items=JSON.parse(raw.textContent||"[]");}catch(e){items=[];}
+  var isAr=${isAr ? "true" : "false"};
+  var cardCls=${JSON.stringify(isPara ? "card para" : "card garde")};
+  var tagCls=${JSON.stringify(isPara ? "tag t-p" : "tag t-g")};
+  var linkLbl=${JSON.stringify(linkLbl)};
+  var approxLbl=${JSON.stringify(approxLbl)};
+  var idleLbl=${JSON.stringify(btnLabel)};
+  var loadLbl=${JSON.stringify(loadLbl)};
+  var noGeoMsg=${JSON.stringify(noGeoMsg)};
+  var errMsg=${JSON.stringify(errMsg)};
+  var modeName=${JSON.stringify(mode)};
+  var rad=0.017453292519943295;
+  function haversine(a1,o1,a2,o2){
+    var dA=(a2-a1)*rad,dO=(o2-o1)*rad;
+    var sA=Math.sin(dA*0.5),sO=Math.sin(dO*0.5);
+    var x=sA*sA+Math.cos(a1*rad)*Math.cos(a2*rad)*sO*sO;
+    return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+  }
+  function fmtDist(km){
+    if(km<1)return Math.round(km*1000)+" m";
+    return km.toFixed(1)+" km";
+  }
+  function safeUrl(u){
+    if(!u)return "";
+    if(u.indexOf("https:")===0||u.indexOf("http:")===0||u.charAt(0)==="/")return u;
+    return "";
+  }
+  function el(tag,cls,txt){
+    var node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(txt!==undefined&&txt!==null)node.textContent=String(txt);
+    return node;
+  }
+  function renderNearest(lat,lon){
+    var ranked=[];
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      if(typeof it.lat!=="number"||typeof it.lon!=="number")continue;
+      ranked.push({it:it,d:haversine(lat,lon,it.lat,it.lon)});
+    }
+    ranked.sort(function(a,b){return a.d-b.d;});
+    var top=ranked.slice(0,12);
+    var frag=document.createDocumentFragment();
+    for(var j=0;j<top.length;j++){
+      var entry=top[j],r=entry.it,dStr=fmtDist(entry.d)+(r.x?approxLbl:"");
+      var card=el("article",cardCls);
+      var topRow=el("div","");
+      topRow.appendChild(el("span",tagCls,r.s));
+      topRow.appendChild(document.createTextNode(" "));
+      topRow.appendChild(el("span","tag t-s",r.l));
+      topRow.appendChild(document.createTextNode(" "));
+      var distBadge=el("span","tag t-s","");
+      distBadge.appendChild(el("span","num",dStr));
+      topRow.appendChild(distBadge);
+      card.appendChild(topRow);
+      var h3=el("h3","");
+      var uHref=safeUrl(r.u);
+      if(uHref){
+        var titleLink=el("a","",r.n);
+        titleLink.setAttribute("href",uHref);
+        h3.appendChild(titleLink);
+      }else{
+        h3.textContent=r.n;
+      }
+      card.appendChild(h3);
+      card.appendChild(el("p","addr",r.a));
+      var acts=el("div","acts");
+      if(r.p){
+        var telClean=r.p.split(" ").join("");
+        var callA=el("a","call","📞 ");
+        callA.setAttribute("href","tel:"+telClean);
+        callA.appendChild(el("span","num",r.p));
+        acts.appendChild(callA);
+      }
+      var gHref=safeUrl(r.g);
+      if(gHref){
+        var gA=el("a","","📍 Google Maps");
+        gA.setAttribute("href",gHref);
+        gA.setAttribute("target","_blank");
+        gA.setAttribute("rel","noopener noreferrer");
+        acts.appendChild(gA);
+      }
+      var wHref=safeUrl(r.w);
+      if(wHref){
+        var wA=el("a","","🧭 Waze");
+        wA.setAttribute("href",wHref);
+        wA.setAttribute("target","_blank");
+        wA.setAttribute("rel","noopener noreferrer");
+        acts.appendChild(wA);
+      }
+      if(uHref){
+        var pA=el("a","",linkLbl);
+        pA.setAttribute("href",uHref);
+        acts.appendChild(pA);
+      }
+      card.appendChild(acts);
+      frag.appendChild(card);
+    }
+    grid.replaceChildren(frag);
+    wrap.style.display="block";
+    if(top.length>0){
+      var first=top[0];
+      st.textContent=isAr
+        ? ("تم عرض أقرب "+top.length+" نتائج من موقعك — الأقرب: "+first.it.n+" ("+fmtDist(first.d)+")")
+        : (top.length+" adresses les plus proches — Plus proche : "+first.it.n+" ("+fmtDist(first.d)+")");
+    }
+    st.style.display="block";
+    if(window.va)window.va("event",{name:"near_me_gps",data:{mode:modeName}});
+  }
+  btn.addEventListener("click",function(){
+    if(!navigator.geolocation){
+      st.textContent=noGeoMsg;
+      st.style.display="block";
+      return;
+    }
+    btn.disabled=true;
+    btn.textContent=loadLbl;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      btn.disabled=false;
+      btn.textContent=idleLbl;
+      renderNearest(pos.coords.latitude,pos.coords.longitude);
+    },function(){
+      btn.disabled=false;
+      btn.textContent=idleLbl;
+      st.textContent=errMsg;
+      st.style.display="block";
+    },{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+  });
+})();`;
+}
+
+function buildNearMePageHtml({
+  lang,
+  mode,
+  crumbRoot,
+  crumbLabel,
+  h1,
+  lead,
+  btnLabel,
+  ctaHtml,
+  noticeHtml,
+  resultsTitle,
+  linksSectionHtml,
+  staticTitle,
+  staticCardsHtml,
+  faqTitle,
+  faqItems,
+  geoItems,
+}) {
+  const isAr = lang === "ar";
+  const isPara = mode === "para";
+  const btnCls = isPara ? "btn btn-p" : "btn btn-g";
+  const scriptBody = buildNearMeLocatorScript({ mode, isAr, btnLabel });
+
+  return `<main>
+    <section class="hero"><div class="wrap">
+      <div class="crumb"><a href="/">${esc(crumbRoot)}</a> / <span>${esc(crumbLabel)}</span></div>
+      <h1>${esc(h1)}</h1>
+      <p class="lead">${esc(lead)}</p>
+      <div class="cta-row">
+        <button id="near-me-btn" type="button" class="${btnCls}" style="cursor:pointer">${esc(btnLabel)}</button>
+        ${ctaHtml}
+      </div>
+      <div id="near-me-status" class="notice" style="display:none;margin-top:12px${isPara ? ";background:var(--pa-s);border-color:#D8C8F6" : ""}"></div>
+    </div></section>
+    <div class="wrap">
+      <section id="near-me-results-wrap" style="display:none">
+        <h2>${esc(resultsTitle)}</h2>
+        <div id="near-me-results" class="grid"></div>
+      </section>
+      ${noticeHtml}
+      ${linksSectionHtml}
+      <h2>${esc(staticTitle)}</h2>
+      <div class="grid">${staticCardsHtml}</div>
+      <section class="faq">
+        <h2>${esc(faqTitle)}</h2>
+        ${faqItems
+          .map(
+            (q, idx) =>
+              `<details${idx === 0 ? " open" : ""}><summary>${esc(q.name)}</summary><p>${esc(q.acceptedAnswer.text)}</p></details>`
+          )
+          .join("")}
+      </section>
+    </div>
+    <script type="application/json" id="near-me-data">${jsonLdSafe(geoItems)}</script>
+    <script>${scriptBody}</script>
+  </main>`;
 }
 
 function main() {
@@ -642,6 +857,7 @@ function main() {
         <p class="lead">${esc(hub.descFr)}</p>
         <div class="cta-row">
           <a class="btn btn-g" href="${hub.mapQuery}">🗺️ Ouvrir sur la carte interactive</a>
+          ${hub.pathFr === "/pharmacies-de-garde/casablanca/" ? `<a class="btn" href="/pharmacie-de-garde-autour-de-moi/">📍 Garde autour de moi (GPS)</a>` : ""}
           <a class="btn" href="/pharmacies-de-garde/casablanca/24h-24/">24h/24</a>
           <a class="btn" href="/pharmacies-de-garde/casablanca/nuit/">Nuit</a>
           <a class="btn" href="/pharmacies-de-garde/casablanca/jour/">Jour (9h–23h)</a>
@@ -674,6 +890,7 @@ function main() {
           <p class="lead">${esc(hub.descAr)}</p>
           <div class="cta-row">
             <a class="btn btn-g" href="${hub.mapQuery}">🗺️ فتح الخريطة التفاعلية المباشرة</a>
+            <a class="btn" href="/ar/pharmacie-de-garde-autour-de-moi/">📍 أقرب صيدلية حراسة مني (GPS)</a>
             <a class="btn" href="/ar/parapharmacies/casablanca/">البارافارماسي في الدار البيضاء (${paras.length})</a>
           </div>
         </div></section>
@@ -727,6 +944,7 @@ function main() {
       <p class="lead">Annuaire complet des ${paras.length} parapharmacies à Casablanca (Bourgogne, Maârif, Gauthier, Sidi Maârouf, Aïn Chock...) : dermo-cosmétique, soins bébé, solaires et bien-être avec adresses et itinéraires.</p>
       <div class="cta-row">
         <a class="btn btn-p" href="/?cat=parapharmacy">🗺️ Voir sur la carte interactive</a>
+        <a class="btn" href="/parapharmacie-autour-de-moi/">📍 Autour de moi (GPS)</a>
         <a class="btn" href="/parapharmacies/maroc/">🇲🇦 Parapharmacies au Maroc (${totalAllParas})</a>
         <a class="btn" href="/partenaires-parapharmacie/">Vous gérez une parapharmacie ?</a>
       </div>
@@ -740,7 +958,7 @@ function main() {
     "parapharmacies/casablanca/index.html",
     renderShell({
       lang: "fr", dir: "ltr",
-      title: `Parapharmacies à Casablanca (${paras.length} adresses par quartier) — ${BRAND_FR}`,
+      title: `Parapharmacie Casablanca (${paras.length} Adresses) — Autour de moi & Quartiers`,
       description: `Trouvez une parapharmacie à Casablanca (Bourgogne, Maârif, Gauthier, Aïn Chock, Sidi Maârouf) avec adresse, téléphone et itinéraire Google Maps / Waze.`,
       canonicalPath: "/parapharmacies/casablanca/",
       altFrPath: "/parapharmacies/casablanca/",
@@ -764,6 +982,7 @@ function main() {
       <p class="lead">تصفح ${paras.length} بارافارماسي في أحياء الدار البيضاء (بورغون، المعاريف، غوتييه، سيدي معروف، عين الشق...) لمنتجات العناية بالبشرة والأطفال مع العناوين والخرائط.</p>
       <div class="cta-row">
         <a class="btn btn-p" href="/?cat=parapharmacy">🗺️ عرض على الخريطة التفاعلية</a>
+        <a class="btn" href="/ar/parapharmacie-autour-de-moi/">📍 أقرب بارافارماسي مني (GPS)</a>
         <a class="btn" href="/ar/parapharmacies/maroc/">🇲🇦 البارافارماسي في المغرب (${totalAllParas})</a>
         <a class="btn" href="/ar/partenaires-parapharmacie/">هل تمتلك بارافارماسي؟ أضف متجرك</a>
       </div>
@@ -777,7 +996,7 @@ function main() {
     "ar/parapharmacies/casablanca/index.html",
     renderShell({
       lang: "ar", dir: "rtl",
-      title: `البارافارماسي في الدار البيضاء (${paras.length} عنوان حسب الأحياء) — ${BRAND_AR}`,
+      title: `بارافارماسي الدار البيضاء (${paras.length} عنوان) — أقرب متجر حسب الأحياء`,
       description: `دليل شامل للبارافارماسي في الدار البيضاء مع العناوين وأرقام الهاتف وروابط Google Maps و Waze.`,
       canonicalPath: "/ar/parapharmacies/casablanca/",
       altFrPath: "/parapharmacies/casablanca/",
@@ -1315,6 +1534,7 @@ function main() {
         <p class="lead">${totalNationalGarde} pharmacies de garde vérifiées aujourd'hui dans les ${all16Cities.length} principales villes du Maroc (Casablanca, Rabat, Salé, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda, Kénitra, Tétouan, Mohammedia, El Jadida, Beni Mellal, Safi, Nador) avec téléphone direct, Google Maps, Waze et partage WhatsApp.</p>
         <div class="cta-row">
           <a class="btn btn-g" href="/pharmacies-de-garde/casablanca/">Casablanca (${gardes.length} gardes)</a>
+          <a class="btn" href="/pharmacie-de-garde-autour-de-moi/">📍 Autour de moi (GPS)</a>
           <a class="btn" href="/ar/pharmacies-de-garde/maroc/">النسخة العربية (16 مدينة)</a>
           <a class="btn" href="/urgences-casablanca/">Numéros d'urgence (141 / 15 / 19)</a>
         </div>
@@ -1377,6 +1597,7 @@ function main() {
         <p class="lead">القائمة المحدثة لـ ${totalNationalGarde} صيدلية حراسة مفتوحة اليوم في أكبر ${all16Cities.length} مدينة مغربية (الدار البيضاء، الرباط، سلا، مراكش، طنجة، فاس، أكادير، مكناس، وجدة، القنيطرة، تطوان، المحمدية، الجديدة، بني ملال، آسفي والناظور) مع الهاتف المباشر و GPS ومشاركة واتساب.</p>
         <div class="cta-row">
           <a class="btn btn-g" href="/ar/pharmacies-de-garde/casablanca/">الدار البيضاء (${gardes.length} صيدلية)</a>
+          <a class="btn" href="/ar/pharmacie-de-garde-autour-de-moi/">📍 أقرب صيدلية حراسة مني (GPS)</a>
           <a class="btn" href="/pharmacies-de-garde/maroc/">Version Française</a>
           <a class="btn" href="/ar/urgences-casablanca/">أرقام الطوارئ (141 / 15 / 19)</a>
         </div>
@@ -1837,6 +2058,7 @@ function main() {
         <p class="lead">Annuaire national vérifié des ${totalAllParas} parapharmacies au Maroc (Casablanca ${paras.length} + ${totalNationalParas} dans ${nationalParaCities.length} autres grandes villes) : dermo-cosmétique, solaires, soins bébé et bien-être hors médicaments.</p>
         <div class="cta-row">
           <a class="btn btn-p" href="/parapharmacies/casablanca/">Casablanca (${paras.length} parapharmacies)</a>
+          <a class="btn" href="/parapharmacie-autour-de-moi/">📍 Autour de moi (GPS)</a>
           <a class="btn" href="/partenaires-parapharmacie/">Vous gérez une parapharmacie ? (Dès 290 DH/mois)</a>
           <a class="btn" href="${paraMarocAr}">النسخة العربية</a>
         </div>
@@ -1906,6 +2128,7 @@ function main() {
         <p class="lead">الدليل الوطني لـ ${totalAllParas} بارافارماسي في المغرب (الدار البيضاء ${paras.length} + ${totalNationalParas} في ${nationalParaCities.length} مدن أخرى) لمنتجات العناية بالبشرة والأطفال والرفاهية خارج الأدوية.</p>
         <div class="cta-row">
           <a class="btn btn-p" href="/ar/parapharmacies/casablanca/">الدار البيضاء (${paras.length} بارافارماسي)</a>
+          <a class="btn" href="/ar/parapharmacie-autour-de-moi/">📍 أقرب بارافارماسي مني (GPS)</a>
           <a class="btn" href="/ar/partenaires-parapharmacie/">هل تمتلك بارافارماسي؟ أضف متجرك</a>
           <a class="btn" href="${paraMarocFr}">Version Française</a>
         </div>
@@ -2165,6 +2388,542 @@ function main() {
   }
 
   // ------------------------------------------------------------------
+  // 4E. High-Intent Bilingual GPS "Autour de moi" Hubs (4 URLs -> sitemapHubs)
+  // ------------------------------------------------------------------
+  {
+    const allParaEntries = [
+      ...paras.map((r) => {
+        const hasExact = r.lat != null && r.lon != null;
+        const fallback = QUARTIER_CENTERS[r.quartier] || QUARTIER_CENTERS.Casablanca;
+        const lat = hasExact ? r.lat : fallback[0];
+        const lon = hasExact ? r.lon : fallback[1];
+        return {
+          r,
+          cityFr: "Casablanca",
+          cityAr: "الدار البيضاء",
+          profileUrl: profilePathById.get(r.id),
+          lat: Number(lat.toFixed(5)),
+          lon: Number(lon.toFixed(5)),
+          approx: !hasExact,
+        };
+      }),
+      ...nationalParaCities.flatMap((c) =>
+        (c.parapharmacies || []).map((p) => {
+          const hasExact = p.lat != null && p.lon != null;
+          const fallback = QUARTIER_CENTERS[p.quartier] || c.center;
+          const lat = hasExact ? p.lat : fallback[0];
+          const lon = hasExact ? p.lon : fallback[1];
+          return {
+            r: { ...p, category: "parapharmacy", name_ar: "" },
+            cityFr: c.name_fr,
+            cityAr: c.name_ar,
+            profileUrl: nationalParaProfilePathById.get(p.id),
+            lat: Number(lat.toFixed(5)),
+            lon: Number(lon.toFixed(5)),
+            approx: !hasExact,
+          };
+        })
+      ),
+    ];
+
+    const paraCityLinks = [
+      { slug: "casablanca", name_fr: "Casablanca", name_ar: "الدار البيضاء", count: paras.length },
+      ...nationalParaCities.map((c) => ({
+        slug: c.slug,
+        name_fr: c.name_fr,
+        name_ar: c.name_ar,
+        count: (c.parapharmacies || []).length,
+      })),
+    ];
+    const topCasaParaQuartiers = [
+      "Maârif",
+      "Hay Mohammadi",
+      "Aïn Sebaâ",
+      "Bourgogne",
+      "Anfa",
+      "Sidi Maârouf",
+      "Oulfa",
+      "Hay Hassani",
+    ];
+    const featuredParas = [
+      ...allParaEntries.filter((x) => !x.approx).slice(0, 14),
+      ...allParaEntries.filter((x) => x.cityFr !== "Casablanca").slice(0, 10),
+    ].slice(0, 24);
+
+    const paraNearFr = "/parapharmacie-autour-de-moi/";
+    const paraNearAr = "/ar/parapharmacie-autour-de-moi/";
+
+    const paraGeoItemsFr = allParaEntries.map((x) => ({
+      n: x.r.name,
+      l: x.r.quartier && normMatch(x.r.quartier) !== normMatch(x.cityFr)
+        ? `${x.r.quartier} · ${x.cityFr}`
+        : x.cityFr,
+      a: x.r.address || x.cityFr,
+      p: x.r.phone || "",
+      lat: x.lat,
+      lon: x.lon,
+      x: x.approx ? 1 : 0,
+      g: x.r.google_maps_url || "",
+      w: wazeUrl(x.r, x.cityFr),
+      u: x.profileUrl,
+      s: "Parapharmacie",
+    }));
+
+    const paraGeoItemsAr = allParaEntries.map((x) => {
+      const qAr = x.r.quartier === x.cityFr ? x.cityAr : (QUARTIER_AR[x.r.quartier] || x.r.quartier);
+      return {
+        n: x.r.name,
+        l: qAr && qAr !== x.cityAr ? `${qAr} · ${x.cityAr}` : x.cityAr,
+        a: x.r.address || x.cityAr,
+        p: x.r.phone || "",
+        lat: x.lat,
+        lon: x.lon,
+        x: x.approx ? 1 : 0,
+        g: x.r.google_maps_url || "",
+        w: wazeUrl(x.r, x.cityFr),
+        u: x.profileUrl,
+        s: "بارافارماسي",
+      };
+    });
+
+    const paraFaqFr = [
+      {
+        "@type": "Question",
+        name: "Comment trouver la parapharmacie la plus proche autour de moi au Maroc ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Cliquez sur « Localiser la parapharmacie la plus proche » pour calculer instantanément la distance GPS vers les ${allParaEntries.length} parapharmacies indexées dans ${paraCityLinks.length} villes marocaines (avec itinéraire Google Maps, Waze et téléphone).`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Quelle est la différence entre une pharmacie et une parapharmacie au Maroc (Loi 17-04) ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Conformément à la Loi marocaine n° 17-04, une parapharmacie commercialise des produits dermo-cosmétiques, d'hygiène, de soins bébé, solaires et compléments bien-être, mais ne délivre pas de médicaments sur ordonnance.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Quelles villes et quels quartiers sont couverts par la recherche autour de moi ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `L'outil couvre ${paraCityLinks.length} villes (${paraCityLinks.map((c) => c.name_fr).join(", ")}) ainsi que les principaux quartiers de Casablanca comme Maârif, Bourgogne, Anfa, Hay Mohammadi, Aïn Sebaâ, Sidi Maârouf, Oulfa et Hay Hassani.`,
+        },
+      },
+    ];
+
+    const paraItemListFr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `Parapharmacie autour de moi au Maroc (${allParaEntries.length} adresses)`,
+      numberOfItems: allParaEntries.length,
+      itemListElement: featuredParas.map((x, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: x.r.name,
+        url: `${SITE_URL}${x.profileUrl}`,
+      })),
+    };
+    const paraBcFr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Parapharmacies Maroc", item: `${SITE_URL}/parapharmacies/maroc/` },
+        { "@type": "ListItem", position: 3, name: "Autour de moi", item: `${SITE_URL}${paraNearFr}` },
+      ],
+    };
+    const paraFaqSchemaFr = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: paraFaqFr };
+
+    writePage(
+      "parapharmacie-autour-de-moi/index.html",
+      renderShell({
+        lang: "fr",
+        dir: "ltr",
+        title: `Parapharmacie autour de moi au Maroc — ${allParaEntries.length} Adresses & GPS`,
+        description: `Trouvez la parapharmacie la plus proche autour de moi au Maroc (${allParaEntries.length} adresses dans ${paraCityLinks.length} villes) : géolocalisation GPS en 1 clic, téléphone, Google Maps et Waze.`,
+        canonicalPath: paraNearFr,
+        altFrPath: paraNearFr,
+        altArPath: paraNearAr,
+        schemas: [paraItemListFr, paraBcFr, paraFaqSchemaFr],
+        bodyHtml: buildNearMePageHtml({
+          lang: "fr",
+          mode: "para",
+          crumbRoot: "Accueil",
+          crumbLabel: "Parapharmacie autour de moi",
+          h1: `Parapharmacie autour de moi au Maroc (${allParaEntries.length} adresses GPS)`,
+          lead: `Activez le GPS en 1 clic pour afficher les 12 parapharmacies les plus proches autour de votre position parmi ${allParaEntries.length} adresses vérifiées dans ${paraCityLinks.length} villes du Maroc (dermo-cosmétique, solaires, soins bébé et bien-être hors médicaments).`,
+          btnLabel: "📍 Localiser la parapharmacie la plus proche",
+          ctaHtml: `<a class="btn" href="/?cat=parapharmacy">🗺️ Carte interactive</a><a class="btn" href="/parapharmacies/maroc/">Annuaire Maroc (${allParaEntries.length})</a><a class="btn" href="${paraNearAr}">العربية</a>`,
+          noticeHtml: `<div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>Espace Parapharmacies (Loi 17-04) :</strong> Vous gérez une parapharmacie ? <a href="/partenaires-parapharmacie/">Activez votre fiche vérifiée et bouton WhatsApp dès 290 DH/mois</a>.</div>`,
+          resultsTitle: "Les 12 parapharmacies les plus proches de vous",
+          linksSectionHtml: `<h2>Parapharmacies par ville (${paraCityLinks.length} villes)</h2>
+            <div class="chips">${paraCityLinks.map((c) => `<a class="chip" href="/parapharmacies/${c.slug}/">${esc(c.name_fr)} (${c.count})</a>`).join("")}</div>
+            <h2>Top quartiers à Casablanca</h2>
+            <div class="chips">${topCasaParaQuartiers.map((q) => `<a class="chip" href="/pharmacies-de-garde/casablanca/${slugify(q)}/">${esc(q)}</a>`).join("")}</div>`,
+          staticTitle: `Sélection de parapharmacies géolocalisées au Maroc (${featuredParas.length})`,
+          staticCardsHtml: featuredParas.map((x) => renderCard(x.r, x.profileUrl, false, null, x.cityFr, x.cityAr)).join(""),
+          faqTitle: "Questions fréquentes — Parapharmacie autour de moi",
+          faqItems: paraFaqFr,
+          geoItems: paraGeoItemsFr,
+        }),
+        gardeDate,
+      })
+    );
+    sitemapHubs.push(`${SITE_URL}${paraNearFr}`);
+
+    const paraFaqAr = [
+      {
+        "@type": "Question",
+        name: "كيف أجد أقرب بارافارماسي مني في المغرب عبر GPS؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `اضغط على زر «تحديد أقرب بارافارماسي مني الآن» ليتم حساب المسافة فوراً من موقعك نحو ${allParaEntries.length} متجر بارافارماسي في ${paraCityLinks.length} مدينة مغربية مع الهاتف و Google Maps و Waze.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "ما الفرق بين الصيدلية والبارافارماسي حسب القانون المغربي 17-04؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "وفق القانون رقم 17-04، يبيع البارافارماسي منتجات التجميل الطبي، العناية بالبشرة، مستلزمات الأطفال والرفاهية الصحية (خارج الأدوية)، ولا يبيع الأدوية الطبية التي تستلزم وصفة أو صيدلانياً.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "ما هي المدن والأحياء المغطاة في البحث؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `تغطي الخدمة ${paraCityLinks.length} مدينة (${paraCityLinks.map((c) => c.name_ar).join("، ")}) بالإضافة إلى أهم أحياء الدار البيضاء مثل المعاريف، الحي المحمدي، عين السبع، بورغون، أنفا، سيدي معروف، الألفة والحي الحسني.`,
+        },
+      },
+    ];
+    const paraItemListAr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `أقرب بارافارماسي مني في المغرب (${allParaEntries.length} متجر)`,
+      numberOfItems: allParaEntries.length,
+      itemListElement: featuredParas.map((x, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: x.r.name,
+        url: `${SITE_URL}${x.profileUrl}`,
+      })),
+    };
+    const paraBcAr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "البارافارماسي المغرب", item: `${SITE_URL}/ar/parapharmacies/maroc/` },
+        { "@type": "ListItem", position: 3, name: "أقرب بارافارماسي مني", item: `${SITE_URL}${paraNearAr}` },
+      ],
+    };
+    const paraFaqSchemaAr = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: paraFaqAr };
+
+    writePage(
+      "ar/parapharmacie-autour-de-moi/index.html",
+      renderShell({
+        lang: "ar",
+        dir: "rtl",
+        title: `أقرب بارافارماسي مني في المغرب · GPS والعناوين (${allParaEntries.length} متجر)`,
+        description: `ابحث عن أقرب بارافارماسي منك الآن في المغرب (${allParaEntries.length} متجر في ${paraCityLinks.length} مدينة) باستخدام GPS مع العنوان والهاتف و Google Maps و Waze.`,
+        canonicalPath: paraNearAr,
+        altFrPath: paraNearFr,
+        altArPath: paraNearAr,
+        schemas: [paraItemListAr, paraBcAr, paraFaqSchemaAr],
+        bodyHtml: buildNearMePageHtml({
+          lang: "ar",
+          mode: "para",
+          crumbRoot: "الرئيسية",
+          crumbLabel: "أقرب بارافارماسي مني",
+          h1: `أقرب بارافارماسي مني في المغرب · مفتوحة الآن (${allParaEntries.length} متجر مع GPS)`,
+          lead: `اضغط مرة واحدة لتحديد موقعك وعرض أقرب 12 متجر بارافارماسي منك في المغرب (${allParaEntries.length} عنوان في ${paraCityLinks.length} مدينة) لمنتجات التجميل الطبي والعناية بالبشرة والأطفال.`,
+          btnLabel: "📍 تحديد أقرب بارافارماسي مني الآن",
+          ctaHtml: `<a class="btn" href="/?cat=parapharmacy">🗺️ الخريطة التفاعلية</a><a class="btn" href="/ar/parapharmacies/maroc/">دليل المغرب (${allParaEntries.length})</a><a class="btn" href="${paraNearFr}">Français</a>`,
+          noticeHtml: `<div class="notice" style="background:var(--pa-s);border-color:#D8C8F6;"><strong>فضاء البارافارماسي (القانون 17-04) :</strong> هل تمتلك بارافارماسي؟ <a href="/ar/partenaires-parapharmacie/">أضف متجرك وزر واتساب ابتداءً من 290 درهم/شهر</a>.</div>`,
+          resultsTitle: "أقرب 12 بارافارماسي من موقعك",
+          linksSectionHtml: `<h2>البارافارماسي حسب المدن (${paraCityLinks.length} مدينة)</h2>
+            <div class="chips">${paraCityLinks.map((c) => `<a class="chip" href="/ar/parapharmacies/${c.slug}/">${esc(c.name_ar)} (${c.count})</a>`).join("")}</div>
+            <h2>أشهر أحياء الدار البيضاء</h2>
+            <div class="chips">${topCasaParaQuartiers.map((q) => `<a class="chip" href="/ar/pharmacies-de-garde/casablanca/${slugify(q)}/">${esc(QUARTIER_AR[q] || q)}</a>`).join("")}</div>`,
+          staticTitle: `مختارات من البارافارماسي الموثقة في المغرب (${featuredParas.length})`,
+          staticCardsHtml: featuredParas.map((x) => renderCard(x.r, x.profileUrl, true, null, x.cityFr, x.cityAr)).join(""),
+          faqTitle: "أسئلة شائعة — أقرب بارافارماسي مني",
+          faqItems: paraFaqAr,
+          geoItems: paraGeoItemsAr,
+        }),
+        gardeDate,
+      })
+    );
+    sitemapHubs.push(`${SITE_URL}${paraNearAr}`);
+
+    // Pair B: Pharmacie de garde autour de moi (FR + AR) — STRICT LOI 17-04 (ZERO partner links inside <main>!)
+    const allGardeEntries = [
+      ...gardes.map((g) => {
+        const hasExact = g.lat != null && g.lon != null;
+        const fallback = QUARTIER_CENTERS[g.quartier] || QUARTIER_CENTERS.Casablanca;
+        const lat = hasExact ? g.lat : fallback[0];
+        const lon = hasExact ? g.lon : fallback[1];
+        return {
+          r: g,
+          citySlug: "casablanca",
+          cityFr: "Casablanca",
+          cityAr: "الدار البيضاء",
+          profileUrl: profilePathById.get(g.id),
+          lat: Number(lat.toFixed(5)),
+          lon: Number(lon.toFixed(5)),
+          approx: !hasExact,
+        };
+      }),
+      ...nationalCities.flatMap((c) =>
+        (c.gardes || []).map((g) => {
+          const hasExact = g.lat != null && g.lon != null;
+          const lat = hasExact ? g.lat : c.center[0];
+          const lon = hasExact ? g.lon : c.center[1];
+          return {
+            r: { ...g, category: "pharmacy_de_garde", name_ar: "" },
+            citySlug: c.slug,
+            cityFr: c.name_fr,
+            cityAr: c.name_ar,
+            profileUrl: null,
+            lat: Number(lat.toFixed(5)),
+            lon: Number(lon.toFixed(5)),
+            approx: !hasExact,
+          };
+        })
+      ),
+    ];
+
+    const gardeNearFr = "/pharmacie-de-garde-autour-de-moi/";
+    const gardeNearAr = "/ar/pharmacie-de-garde-autour-de-moi/";
+    const dayFrCap = dayFr.charAt(0).toUpperCase() + dayFr.slice(1);
+
+    const gardeGeoItemsFr = allGardeEntries.map((x) => ({
+      n: x.r.name,
+      l: x.r.quartier && normMatch(x.r.quartier) !== normMatch(x.cityFr)
+        ? `${x.r.quartier} · ${x.cityFr}`
+        : x.cityFr,
+      a: x.r.address || x.cityFr,
+      p: x.r.phone || "",
+      lat: x.lat,
+      lon: x.lon,
+      x: x.approx ? 1 : 0,
+      g: x.r.google_maps_url || "",
+      w: wazeUrl(x.r, x.cityFr),
+      u: x.profileUrl || `/pharmacies-de-garde/${x.citySlug}/`,
+      s: `De garde · ${x.r.garde_shift || "Garde"}`,
+    }));
+
+    const gardeGeoItemsAr = allGardeEntries.map((x) => {
+      const qAr = x.r.quartier === x.cityFr ? x.cityAr : (QUARTIER_AR[x.r.quartier] || x.r.quartier);
+      return {
+        n: x.r.name,
+        l: qAr && qAr !== x.cityAr ? `${qAr} · ${x.cityAr}` : x.cityAr,
+        a: x.r.address || x.cityAr,
+        p: x.r.phone || "",
+        lat: x.lat,
+        lon: x.lon,
+        x: x.approx ? 1 : 0,
+        g: x.r.google_maps_url || "",
+        w: wazeUrl(x.r, x.cityFr),
+        u: x.profileUrl || `/ar/pharmacies-de-garde/${x.citySlug}/`,
+        s: shiftLabelAr(x.r.garde_shift),
+      };
+    });
+
+    const featuredGardes = [
+      ...allGardeEntries.filter((x) => x.citySlug === "casablanca").slice(0, 12),
+      ...nationalCities.slice(0, 12).flatMap((c) => {
+        const first = allGardeEntries.find((x) => x.citySlug === c.slug);
+        return first ? [first] : [];
+      }),
+    ];
+
+    const gardeFaqFr = [
+      {
+        "@type": "Question",
+        name: "Comment localiser la pharmacie de garde la plus proche autour de moi ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `Appuyez sur « Localiser la pharmacie de garde la plus proche » pour calculer la distance GPS en temps réel vers les ${allGardeEntries.length} pharmacies de garde ouvertes aujourd'hui (${dateFr}) dans 16 villes du Maroc.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Quels sont les horaires des pharmacies de garde (jour, nuit, 24h/24) ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "La garde de jour couvre généralement 9h à 23h, la garde de nuit 23h à 9h, et les officines 24h/24 assurent une permanence continue. Appelez toujours par téléphone avant de vous déplacer la nuit.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Que faire en cas d'urgence médicale vitale au Maroc ?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "En cas d'urgence médicale grave, appelez immédiatement le SAMU au 141, les Sapeurs-Pompiers / Protection Civile au 15, ou la Police au 19.",
+        },
+      },
+    ];
+
+    const gardeItemListFr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `Pharmacies de garde autour de moi aujourd'hui (${gardeDate})`,
+      numberOfItems: allGardeEntries.length,
+      itemListElement: featuredGardes.map((x, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: x.r.name,
+        url: `${SITE_URL}${x.profileUrl || `/pharmacies-de-garde/${x.citySlug}/`}`,
+      })),
+    };
+    const gardeBcFr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Pharmacies de garde Maroc", item: `${SITE_URL}/pharmacies-de-garde/maroc/` },
+        { "@type": "ListItem", position: 3, name: "Autour de moi", item: `${SITE_URL}${gardeNearFr}` },
+      ],
+    };
+    const gardeFaqSchemaFr = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: gardeFaqFr };
+
+    writePage(
+      "pharmacie-de-garde-autour-de-moi/index.html",
+      renderShell({
+        lang: "fr",
+        dir: "ltr",
+        title: `Pharmacie de Garde autour de moi Aujourd'hui (${dayFrCap}) — GPS`,
+        description: `Trouvez la pharmacie de garde ouverte autour de moi aujourd'hui (${dateFr}) parmi ${allGardeEntries.length} officines dans 16 villes du Maroc : 24h/24, nuit, téléphone et GPS.`,
+        canonicalPath: gardeNearFr,
+        altFrPath: gardeNearFr,
+        altArPath: gardeNearAr,
+        schemas: [gardeItemListFr, gardeBcFr, gardeFaqSchemaFr],
+        bodyHtml: buildNearMePageHtml({
+          lang: "fr",
+          mode: "garde",
+          crumbRoot: "Accueil",
+          crumbLabel: "Pharmacie de garde autour de moi",
+          h1: `Pharmacie de garde autour de moi aujourd'hui (${dateFr}) — ${allGardeEntries.length} ouvertes`,
+          lead: `Géolocalisez en 1 clic les 12 pharmacies de garde les plus proches de votre position parmi ${allGardeEntries.length} officines de garde actives aujourd'hui dans 16 villes du Maroc (24h/24, nuit et jour).`,
+          btnLabel: "📍 Localiser la pharmacie de garde la plus proche",
+          ctaHtml: `<a class="btn" href="/?cat=pharmacy_de_garde">🗺️ Carte interactive</a><a class="btn" href="/pharmacies-de-garde/maroc/">Maroc (16 villes)</a><a class="btn" href="/pharmacies-de-garde/casablanca/">Casablanca (${gardes.length})</a><a class="btn" href="${gardeNearAr}">العربية</a>`,
+          noticeHtml: `<div class="notice"><strong>Information publique (Loi 17-04) :</strong> Appelez toujours l'officine avant de vous déplacer la nuit pour confirmer sa permanence. En cas d'urgence vitale : <strong>SAMU 141</strong> · Pompiers <strong>15</strong>.</div>`,
+          resultsTitle: "Les 12 pharmacies de garde les plus proches de vous",
+          linksSectionHtml: `<h2>Accès direct par ville (16 villes du Maroc)</h2>
+            <div class="chips">${all16Cities.map((c) => `<a class="chip" href="/pharmacies-de-garde/${c.slug}/">${esc(c.name_fr)} (${c.garde_count})</a>`).join("")}</div>`,
+          staticTitle: `Pharmacies de garde ouvertes aujourd'hui (${featuredGardes.length} exemples Casablanca & Maroc)`,
+          staticCardsHtml: featuredGardes
+            .map((x) =>
+              x.profileUrl
+                ? renderCard(x.r, x.profileUrl, false, null, x.cityFr, x.cityAr)
+                : renderCityGardeCard(x.r, x.cityFr, x.cityAr, false)
+            )
+            .join(""),
+          faqTitle: "Questions fréquentes — Pharmacie de garde autour de moi",
+          faqItems: gardeFaqFr,
+          geoItems: gardeGeoItemsFr,
+        }),
+        gardeDate,
+      })
+    );
+    sitemapHubs.push(`${SITE_URL}${gardeNearFr}`);
+
+    const gardeFaqAr = [
+      {
+        "@type": "Question",
+        name: "كيف أجد أقرب صيدلية حراسة مني مفتوحة الآن؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: `اضغط على زر «تحديد أقرب صيدلية حراسة مني الآن» لعرض أقرب 12 صيدلية حراسة من موقعك من بين ${allGardeEntries.length} صيدلية مفتوحة اليوم (${dateAr}) في 16 مدينة مغربية مع الهاتف و Google Maps و Waze.`,
+        },
+      },
+      {
+        "@type": "Question",
+        name: "ما هي أوقات الحراسة النهارية والليلية و 24/24؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "تعمل الحراسة النهارية غالباً من 9 صباحاً إلى 11 ليلاً، والحراسة الليلية من 11 ليلاً إلى 9 صباحاً، بينما تظل صيدليات 24/24 مفتوحة طوال اليوم. يُنصح بالاتصال هاتفياً قبل التنقل ليلاً.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "ما هي أرقام الطوارئ الطبية في المغرب؟",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "في الحالات الطبية المستعجلة اتصل فوراً بالإسعاف SAMU على الرقم 141، الوقاية المدنية على 15، أو الشرطة على 19.",
+        },
+      },
+    ];
+    const gardeItemListAr = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `أقرب صيدلية حراسة مني اليوم ${dayAr} (${gardeDate})`,
+      numberOfItems: allGardeEntries.length,
+      itemListElement: featuredGardes.map((x, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: x.r.name,
+        url: `${SITE_URL}${x.profileUrl || `/ar/pharmacies-de-garde/${x.citySlug}/`}`,
+      })),
+    };
+    const gardeBcAr = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "صيدليات الحراسة المغرب", item: `${SITE_URL}/ar/pharmacies-de-garde/maroc/` },
+        { "@type": "ListItem", position: 3, name: "أقرب صيدلية حراسة مني", item: `${SITE_URL}${gardeNearAr}` },
+      ],
+    };
+    const gardeFaqSchemaAr = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: gardeFaqAr };
+
+    writePage(
+      "ar/pharmacie-de-garde-autour-de-moi/index.html",
+      renderShell({
+        lang: "ar",
+        dir: "rtl",
+        title: `أقرب صيدلية حراسة مني اليوم ${dayAr} · مفتوح الآن (GPS)`,
+        description: `حدّد أقرب صيدلية حراسة مفتوحة منك الآن اليوم ${dayAr} (${dateAr}) من بين ${allGardeEntries.length} صيدلية في 16 مدينة مغربية مع الهاتف و Google Maps و Waze.`,
+        canonicalPath: gardeNearAr,
+        altFrPath: gardeNearFr,
+        altArPath: gardeNearAr,
+        schemas: [gardeItemListAr, gardeBcAr, gardeFaqSchemaAr],
+        bodyHtml: buildNearMePageHtml({
+          lang: "ar",
+          mode: "garde",
+          crumbRoot: "الرئيسية",
+          crumbLabel: "أقرب صيدلية حراسة مني",
+          h1: `أقرب صيدلية حراسة مني اليوم ${dayAr} · مفتوح الآن (${allGardeEntries.length} صيدلية)`,
+          lead: `اضغط مرة واحدة لتحديد موقعك عبر GPS وعرض أقرب 12 صيدلية حراسة مفتوحة منك اليوم (${dateAr}) عبر 16 مدينة مغربية (24/24، الليل والنهار).`,
+          btnLabel: "📍 تحديد أقرب صيدلية حراسة مني الآن",
+          ctaHtml: `<a class="btn" href="/?cat=pharmacy_de_garde">🗺️ الخريطة التفاعلية</a><a class="btn" href="/ar/pharmacies-de-garde/maroc/">مدن المغرب (16)</a><a class="btn" href="/ar/pharmacies-de-garde/casablanca/">الدار البيضاء (${gardes.length})</a><a class="btn" href="${gardeNearFr}">Français</a>`,
+          noticeHtml: `<div class="notice"><strong>خدمة عمومية محايدة (القانون 17-04) :</strong> يُفضّل دائماً الاتصال بالصيدلية هاتفياً قبل التنقل ليلاً. لحالات الاستعجال الطبي: <strong>SAMU 141</strong> · الوقاية المدنية <strong>15</strong>.</div>`,
+          resultsTitle: "أقرب 12 صيدلية حراسة من موقعك الآن",
+          linksSectionHtml: `<h2>صيدليات الحراسة حسب المدن (16 مدينة)</h2>
+            <div class="chips">${all16Cities.map((c) => `<a class="chip" href="/ar/pharmacies-de-garde/${c.slug}/">${esc(c.name_ar)} (${c.garde_count})</a>`).join("")}</div>`,
+          staticTitle: `صيدليات الحراسة المفتوحة اليوم (${featuredGardes.length} نموذج في الدار البيضاء والمغرب)`,
+          staticCardsHtml: featuredGardes
+            .map((x) =>
+              x.profileUrl
+                ? renderCard(x.r, x.profileUrl, true, null, x.cityFr, x.cityAr)
+                : renderCityGardeCard(x.r, x.cityFr, x.cityAr, true)
+            )
+            .join(""),
+          faqTitle: "أسئلة شائعة — أقرب صيدلية حراسة مني",
+          faqItems: gardeFaqAr,
+          geoItems: gardeGeoItemsAr,
+        }),
+        gardeDate,
+      })
+    );
+    sitemapHubs.push(`${SITE_URL}${gardeNearAr}`);
+  }
+
+  // ------------------------------------------------------------------
   // 5. Upgrade Root dist/index.html (Canonical, OG, hreflang, JSON-LD, <noscript> SEO graph)
   // ------------------------------------------------------------------
   const rootPath = path.join(DIST_DIR, "index.html");
@@ -2212,7 +2971,7 @@ function main() {
       <p>${gardes.length} pharmacies de garde à Casablanca (${totalNationalGarde} dans 16 villes du Maroc), ${paras.length} parapharmacies et ${pharmas.length} pharmacies.</p>
       <nav aria-label="Villes du Maroc et quartiers de Casablanca">
         <h2>Accès direct Maroc &amp; Casablanca</h2>
-        <p><a href="/pharmacies-de-garde/maroc/">Pharmacies de garde Maroc (16 villes)</a> · <a href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a> · <a href="/pharmacies-de-garde/casablanca/">Pharmacies de garde Casablanca</a> · <a href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a> · <a href="/parapharmacies/maroc/">Parapharmacies Maroc (${totalAllParas})</a> · <a href="/ar/parapharmacies/maroc/">بارافارماسي المغرب</a> · <a href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a> · <a href="/urgences-casablanca/">Urgences 141</a> · <a href="/partenaires-parapharmacie/">Partenaires Parapharmacies</a> · <a href="/ar/partenaires-parapharmacie/">شركاء البارافارماسي</a></p>
+        <p><a href="/pharmacies-de-garde/maroc/">Pharmacies de garde Maroc (16 villes)</a> · <a href="/ar/pharmacies-de-garde/maroc/">صيدليات الحراسة المغرب</a> · <a href="/pharmacie-de-garde-autour-de-moi/">Pharmacie de garde autour de moi</a> · <a href="/ar/pharmacie-de-garde-autour-de-moi/">أقرب صيدلية حراسة مني</a> · <a href="/pharmacies-de-garde/casablanca/">Pharmacies de garde Casablanca</a> · <a href="/ar/pharmacies-de-garde/casablanca/">صيدليات الحراسة الدار البيضاء</a> · <a href="/parapharmacies/maroc/">Parapharmacies Maroc (${totalAllParas})</a> · <a href="/ar/parapharmacies/maroc/">بارافارماسي المغرب</a> · <a href="/parapharmacie-autour-de-moi/">Parapharmacie autour de moi</a> · <a href="/ar/parapharmacie-autour-de-moi/">أقرب بارافارماسي مني</a> · <a href="/parapharmacies/casablanca/">Parapharmacies Casablanca</a> · <a href="/urgences-casablanca/">Urgences 141</a> · <a href="/partenaires-parapharmacie/">Partenaires Parapharmacies</a> · <a href="/ar/partenaires-parapharmacie/">شركاء البارافارماسي</a></p>
         <ul>${nationalCities.map((c) => `<li><a href="/pharmacies-de-garde/${c.slug}/">Pharmacies de garde ${esc(c.name_fr)} (${c.garde_count})</a> (<a href="/ar/pharmacies-de-garde/${c.slug}/">${esc(c.name_ar)}</a>)</li>`).join("")}</ul>
         <ul>${namedQuartiers.map((q) => `<li><a href="/pharmacies-de-garde/casablanca/${slugify(q)}/">Pharmacie de garde ${esc(q)} Casablanca</a> (<a href="/ar/pharmacies-de-garde/casablanca/${slugify(q)}/">${esc(QUARTIER_AR[q] || q)}</a>)</li>`).join("")}</ul>
       </nav>

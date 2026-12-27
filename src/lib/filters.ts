@@ -54,14 +54,14 @@ export function formatDistance(km: number | null): string {
   return `${km.toFixed(1)} km`;
 }
 
-/** Find the closest pharmacy_de_garde with valid WGS84 coordinates. */
-export function findNearestGarde(
+function findNearestByCategory(
   records: PharmacyRecord[],
-  userCoords: UserCoordinates
+  userCoords: UserCoordinates,
+  category: PharmacyCategory
 ): EnrichedPharmacy | null {
   let best: EnrichedPharmacy | null = null;
   for (const r of records) {
-    if (r.category !== "pharmacy_de_garde") continue;
+    if (r.category !== category) continue;
     if (r.lat == null || r.lon == null) continue;
     const dist = distanceKm(userCoords.lat, userCoords.lon, r.lat, r.lon);
     if (best === null || dist < (best.distanceKm ?? Infinity)) {
@@ -69,6 +69,22 @@ export function findNearestGarde(
     }
   }
   return best;
+}
+
+/** Find the closest pharmacy_de_garde with valid WGS84 coordinates. */
+export function findNearestGarde(
+  records: PharmacyRecord[],
+  userCoords: UserCoordinates
+): EnrichedPharmacy | null {
+  return findNearestByCategory(records, userCoords, "pharmacy_de_garde");
+}
+
+/** Find the closest parapharmacy with valid WGS84 coordinates. */
+export function findNearestParapharmacy(
+  records: PharmacyRecord[],
+  userCoords: UserCoordinates
+): EnrichedPharmacy | null {
+  return findNearestByCategory(records, userCoords, "parapharmacy");
 }
 
 export function buildWazeUrl(record: PharmacyRecord): string {

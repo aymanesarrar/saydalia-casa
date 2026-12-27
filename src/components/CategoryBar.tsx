@@ -13,6 +13,7 @@ interface CategoryBarProps {
   onShiftChange: (shift: ShiftFilter) => void;
   shiftCounts: Record<string, number>;
   onNearestGarde?: () => void;
+  onNearestParapharmacy?: () => void;
   locating?: boolean;
 }
 
@@ -77,6 +78,7 @@ export function CategoryBar({
   onShiftChange,
   shiftCounts,
   onNearestGarde,
+  onNearestParapharmacy,
   locating = false,
 }: CategoryBarProps) {
   const showShifts =
@@ -168,28 +170,52 @@ export function CategoryBar({
             })}
           </div>
 
-          {onNearestGarde && (
+          {category === "parapharmacy" && onNearestParapharmacy ? (
             <button
               type="button"
-              onClick={onNearestGarde}
+              onClick={onNearestParapharmacy}
               disabled={locating}
               className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-bold sm:px-3 sm:py-1.5 sm:text-[0.82rem]"
               style={{
-                background: "var(--garde-soft)",
-                borderColor: "var(--garde-border)",
-                color: "var(--garde)",
+                background: "var(--para-soft)",
+                borderColor: "var(--para-border)",
+                color: "var(--para)",
               }}
-              title="Trouver la pharmacie de garde la plus proche par GPS — أقرب صيدلية حراسة"
+              title="Trouver la parapharmacie la plus proche par GPS — أقرب بارافارماسي"
             >
               <Navigation
                 className={`h-3.5 w-3.5 ${locating ? "animate-pulse" : ""}`}
                 aria-hidden="true"
               />
-              <span>Garde la plus proche</span>
+              <span>Parapharmacie la plus proche</span>
               <span className="hidden md:inline opacity-80" dir="rtl">
-                · أقرب حراسة
+                · أقرب بارافارماسي
               </span>
             </button>
+          ) : (
+            onNearestGarde && (
+              <button
+                type="button"
+                onClick={onNearestGarde}
+                disabled={locating}
+                className="pressable inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-bold sm:px-3 sm:py-1.5 sm:text-[0.82rem]"
+                style={{
+                  background: "var(--garde-soft)",
+                  borderColor: "var(--garde-border)",
+                  color: "var(--garde)",
+                }}
+                title="Trouver la pharmacie de garde la plus proche par GPS — أقرب صيدلية حراسة"
+              >
+                <Navigation
+                  className={`h-3.5 w-3.5 ${locating ? "animate-pulse" : ""}`}
+                  aria-hidden="true"
+                />
+                <span>Garde la plus proche</span>
+                <span className="hidden md:inline opacity-80" dir="rtl">
+                  · أقرب حراسة
+                </span>
+              </button>
+            )
           )}
         </div>
 

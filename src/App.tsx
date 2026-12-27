@@ -17,6 +17,7 @@ import {
   computeQuartierCounts,
   filterAndSortPharmacies,
   findNearestGarde,
+  findNearestParapharmacy,
   formatDistance,
   recordsToCsv,
 } from "./lib/filters";
@@ -25,6 +26,7 @@ import type {
   CategoryFilter,
   EnrichedPharmacy,
   FilterState,
+  PharmacyRecord,
   ShiftFilter,
   SortMode,
 } from "./types/pharmacy";
@@ -224,12 +226,19 @@ export function App() {
     });
   };
 
-  const handleNearestGarde = () => {
+  const handleNearestByCategory = (
+    targetCategory: "pharmacy_de_garde" | "parapharmacy",
+    finder: (
+      recs: PharmacyRecord[],
+      coords: NonNullable<typeof userCoords>
+    ) => EnrichedPharmacy | null,
+    emptyMessage: string
+  ) => {
     const applyNearest = (coords: NonNullable<typeof userCoords>) => {
-      const nearest = findNearestGarde(records, coords);
+      const nearest = finder(records, coords);
       setFilters((f) => ({
         ...f,
-        category: "pharmacy_de_garde",
+        category: targetCategory,
         shift: "all",
         quartiers: [],
         search: "",
@@ -244,7 +253,7 @@ export function App() {
         );
       } else {
         setSelectedId(null);
-        showToast("Aucune pharmacie de garde géolocalisée trouvée");
+        showToast(emptyMessage);
       }
     };
 
@@ -254,6 +263,20 @@ export function App() {
       requestLocation((coords) => applyNearest(coords));
     }
   };
+
+  const handleNearestGarde = () =>
+    handleNearestByCategory(
+      "pharmacy_de_garde",
+      findNearestGarde,
+      "Aucune pharmacie de garde géolocalisée trouvée"
+    );
+
+  const handleNearestParapharmacy = () =>
+    handleNearestByCategory(
+      "parapharmacy",
+      findNearestParapharmacy,
+      "Aucune parapharmacie géolocalisée trouvée"
+    );
 
   const handleClearLocation = () => {
     clearLocation();
@@ -358,6 +381,7 @@ export function App() {
         onShiftChange={(shift) => setFilters((f) => ({ ...f, shift }))}
         shiftCounts={shiftCounts}
         onNearestGarde={handleNearestGarde}
+        onNearestParapharmacy={handleNearestParapharmacy}
         locating={locating}
       />
 

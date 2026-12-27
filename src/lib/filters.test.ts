@@ -5,6 +5,7 @@ import {
   distanceKm,
   filterAndSortPharmacies,
   findNearestGarde,
+  findNearestParapharmacy,
   normalizeText,
   recordsToCsv,
 } from "./filters";
@@ -209,5 +210,62 @@ describe("Saydalia Casa filters & geospatial helpers", () => {
         { lat: 33.597, lon: -7.638 }
       )
     ).toBeNull();
+  });
+
+  it("finds nearest parapharmacy with valid coordinates and ignores non-parapharmacy or null coords", () => {
+    const extra: PharmacyRecord[] = [
+      ...SAMPLE,
+      {
+        id: "CASA-PARA-NULL",
+        name: "Para Sans GPS",
+        name_ar: "",
+        category: "parapharmacy",
+        garde_shift: "",
+        garde_date: "",
+        garde_sources: "",
+        quartier: "Maârif",
+        address: "Rue Z",
+        city: "Casablanca",
+        phone: "",
+        lat: null,
+        lon: null,
+        has_exact_gps: false,
+        google_maps_url: "https://www.google.com/maps",
+        sources: "Telecontact",
+        source_url: "",
+      },
+      {
+        id: "CASA-PARA-NEAR",
+        name: "Para Maârif Proche",
+        name_ar: "",
+        category: "parapharmacy",
+        garde_shift: "",
+        garde_date: "",
+        garde_sources: "",
+        quartier: "Maârif",
+        address: "Bd Zerktouni",
+        city: "Casablanca",
+        phone: "",
+        lat: 33.58,
+        lon: -7.633,
+        has_exact_gps: true,
+        google_maps_url: "https://www.google.com/maps",
+        sources: "Telecontact",
+        source_url: "",
+      },
+    ];
+    // User is in Maârif right next to CASA-PARA-NEAR, closer than CASA-0002 (Bourgogne)
+    const nearest = findNearestParapharmacy(extra, { lat: 33.5795, lon: -7.6335 });
+    expect(nearest).not.toBeNull();
+    expect(nearest?.id).toBe("CASA-PARA-NEAR");
+    expect(nearest?.distanceKm).toBeGreaterThan(0);
+    expect(nearest?.distanceKm).toBeLessThan(0.5);
+  });
+
+  it("returns null from findNearestParapharmacy when no parapharmacy has coordinates", () => {
+    const noParaGps = SAMPLE.filter(
+      (r) => r.category !== "parapharmacy" || r.lat == null
+    );
+    expect(findNearestParapharmacy(noParaGps, { lat: 33.597, lon: -7.638 })).toBeNull();
   });
 });

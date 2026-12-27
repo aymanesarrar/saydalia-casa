@@ -44,7 +44,7 @@ def main():
         u_locs = [x.text for x in el.iter() if x.tag.endswith("loc")]
         assert len(u_locs) > 0, f"Empty sitemap {sm}"
         total_urls += len(u_locs)
-    assert total_urls >= 2000, f"Expected >= 2000 indexed URLs, got {total_urls}"
+    assert total_urls >= 2040, f"Expected >= 2040 indexed URLs, got {total_urls}"
 
     # 2B. Verify National Morocco 15-city data integrity (zero junk names, all cities > 0)
     morocco_json_path = os.path.join(ROOT, "public", "data", "morocco_cities_garde.json")
@@ -135,6 +135,10 @@ def main():
         ("ar/urgences-casablanca/index.html", "ar", "rtl", False),
         ("partenaires-parapharmacie/index.html", "fr", "ltr", True),
         ("ar/partenaires-parapharmacie/index.html", "ar", "rtl", True),
+        ("parapharmacie-autour-de-moi/index.html", "fr", "ltr", True),
+        ("ar/parapharmacie-autour-de-moi/index.html", "ar", "rtl", True),
+        ("pharmacie-de-garde-autour-de-moi/index.html", "fr", "ltr", True),
+        ("ar/pharmacie-de-garde-autour-de-moi/index.html", "ar", "rtl", True),
     ]
     for rel, lang, direction, need_ld in samples:
         html = check_file(rel)
@@ -178,6 +182,33 @@ def main():
         title_txt = tm.group(1)
         assert "مفتوح الآن" in title_txt, f"{rel}: missing 'مفتوح الآن' in <title>: {title_txt}"
         assert len(title_txt) <= 75, f"{rel}: <title> exceeds 75 chars ({len(title_txt)}): {title_txt}"
+
+    # 5C. Bilingual GPS "Autour de moi" Near-Me Hubs (Schema, Hreflang, Analytics, Zero-Saydalia, Loi 17-04)
+    near_me_specs = [
+        ("parapharmacie-autour-de-moi/index.html", "fr", "ltr", "parapharmacie-autour-de-moi/", False),
+        ("ar/parapharmacie-autour-de-moi/index.html", "ar", "rtl", "parapharmacie-autour-de-moi/", False),
+        ("pharmacie-de-garde-autour-de-moi/index.html", "fr", "ltr", "pharmacie-de-garde-autour-de-moi/", True),
+        ("ar/pharmacie-de-garde-autour-de-moi/index.html", "ar", "rtl", "pharmacie-de-garde-autour-de-moi/", True),
+    ]
+    for rel, lang, direction, slug_base, forbid_partner_in_main in near_me_specs:
+        nh = check_file(rel)
+        assert f'<html lang="{lang}" dir="{direction}">' in nh, f"{rel}: wrong lang/dir"
+        expected_canon = f'https://pharmacie24.ma/{"" if lang == "fr" else "ar/"}{slug_base}'
+        assert f'rel="canonical" href="{expected_canon}"' in nh, f"{rel}: wrong canonical"
+        assert f'hreflang="fr-MA" href="https://pharmacie24.ma/{slug_base}"' in nh, f"{rel}: missing fr-MA hreflang"
+        assert f'hreflang="ar-MA" href="https://pharmacie24.ma/ar/{slug_base}"' in nh, f"{rel}: missing ar-MA hreflang"
+        assert f'hreflang="x-default" href="https://pharmacie24.ma/{slug_base}"' in nh, f"{rel}: missing x-default hreflang"
+        assert "/_vercel/insights/script.js" in nh, f"{rel}: missing analytics script"
+        assert "saydalia" not in nh.lower(), f"{rel}: legacy trademark 'saydalia' leaked"
+        assert 'id="near-me-btn"' in nh and 'id="near-me-data"' in nh, f"{rel}: missing GPS locator elements"
+        lds = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', nh, re.S)]
+        ld_types = {d.get("@type") for d in lds}
+        assert {"ItemList", "BreadcrumbList", "FAQPage"}.issubset(ld_types), f"{rel}: missing required JSON-LD types, got {ld_types}"
+        if forbid_partner_in_main:
+            nm_main = re.search(r"<main>(.*?)</main>", nh, re.S)
+            assert nm_main and "partenaires-parapharmacie" not in nm_main.group(1), (
+                f"Loi 17-04 violation: partenaires-parapharmacie inside <main> of {rel}"
+            )
 
     # Sample individual pharmacy + parapharmacy profile schemas + Loi 17-04 <main> separation
     pharma_dir = os.path.join(DIST, "pharmacie")
