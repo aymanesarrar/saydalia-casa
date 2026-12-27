@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-26T14:04:59.194244+00:00",
-  "garde_date": "2026-12-26",
+  "generated_at_utc": "2026-12-27T01:01:44.175218+00:00",
+  "garde_date": "2026-12-27",
   "city": "Casablanca, Morocco",
   "total_records": 1711,
   "by_category": {
@@ -9,10 +9,10 @@
     "pharmacy": 1503
   },
   "garde_shifts_today": {
-    "24h/24": 41,
-    "Nuit": 6,
-    "Jour (9h-23h)": 14,
-    "Garde": 2
+    "24h/24": 38,
+    "Nuit": 7,
+    "Jour (9h-23h)": 15,
+    "Garde": 3
   },
   "with_exact_gps": {
     "total": 536,
@@ -48,11 +48,11 @@
     },
     {
       "quartier": "Oulfa",
-      "count": 84
+      "count": 83
     },
     {
       "quartier": "Sidi Othmane",
-      "count": 82
+      "count": 83
     },
     {
       "quartier": "Sidi Maârouf",
@@ -80,11 +80,11 @@
     },
     {
       "quartier": "Al Fida",
-      "count": 44
+      "count": 45
     },
     {
       "quartier": "Moulay Rachid",
-      "count": 39
+      "count": 38
     },
     {
       "quartier": "Mers Sultan",
