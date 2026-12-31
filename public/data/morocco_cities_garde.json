@@ -1,8 +1,8 @@
 {
-  "generated_at_utc": "2026-12-30T14:59:33.014234+00:00",
-  "garde_date": "2026-12-30",
+  "generated_at_utc": "2026-12-31T01:56:31.824861+00:00",
+  "garde_date": "2026-12-31",
   "cities_count": 15,
-  "total_garde_outside_casablanca": 238,
+  "total_garde_outside_casablanca": 266,
   "cities": [
     {
       "slug": "rabat",
@@ -12,15 +12,15 @@
         34.0209,
         -6.8416
       ],
-      "garde_count": 17,
+      "garde_count": 24,
       "gardes": [
         {
           "name": "Pharmacie Assabah",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Yacoub El Mansour",
-          "address": "cité Yacoub El Mansour résid. Assabah",
-          "phone": "05 37 79 03 75",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
+          "address": "residence assabah ilot 7 c3 c.y.m -",
+          "phone": "",
           "lat": 33.99257,
           "lon": -6.881869,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.992570,-6.881869"
@@ -28,10 +28,10 @@
         {
           "name": "Pharmacie Bab Marrakech",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Agdal",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
           "address": "rue al achàari (face au monument bab marrakech)",
-          "phone": "05 37 77 95 00",
+          "phone": "",
           "lat": 34.007055,
           "lon": -6.848216,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.007055,-6.848216"
@@ -39,10 +39,10 @@
         {
           "name": "Pharmacie Benjelloun",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Hay Riad",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
           "address": "3 rue zerhoune souissi (prés de l’école al manbâa)",
-          "phone": "05 37 63 68 64",
+          "phone": "",
           "lat": 33.963912,
           "lon": -6.83745,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.963912,-6.837450"
@@ -59,6 +59,17 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.014196,-6.845223"
         },
         {
+          "name": "Pharmacie CHBANAT",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Yacoub El Mansour",
+          "address": "349 X hay Ach-chbanat C.y.m.",
+          "phone": "05 37 29 09 98",
+          "lat": 33.981968,
+          "lon": -6.891398,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.981968,-6.891398"
+        },
+        {
           "name": "Pharmacie des Nations Unies",
           "garde_shift": "24h/24",
           "garde_sources": "Pharmap",
@@ -70,15 +81,15 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.995739,-6.845674"
         },
         {
-          "name": "Pharmacie El Kouass",
+          "name": "Pharmacie GALIEN",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Yacoub El Mansour",
-          "address": "732 j5 boulevard al massira al khadra c.y.m -",
-          "phone": "05 37 79 40 99",
-          "lat": 33.982369,
-          "lon": -6.880946,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.982369,-6.880946"
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Takadoum & Souissi",
+          "address": "Angle Bd Med Belhassan el Ouazzani et Rue Sanhaja",
+          "phone": "05 37 75 97 47",
+          "lat": 33.972556,
+          "lon": -6.824722,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.972556,-6.824722"
         },
         {
           "name": "Pharmacie Hyper Label'vie",
@@ -94,10 +105,10 @@
         {
           "name": "Pharmacie La Muraille",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Ocean-Orangers",
-          "address": "14, Avenue Ibn Toumart",
-          "phone": "05 37 70 88 77",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
+          "address": "14,av ibn toumart",
+          "phone": "",
           "lat": 34.019651,
           "lon": -6.839998,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.019651,-6.839998"
@@ -114,6 +125,28 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.996529,-6.870952"
         },
         {
+          "name": "Pharmacie LES COLONNES",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Centre-Ville",
+          "address": "à côté de la clinique Amal-Rajae Derrière le ministère des affaires étrangères et dans la rue de l’ex. ambassade Américaine)",
+          "phone": "05 37 66 06 18",
+          "lat": 34.013179,
+          "lon": -6.822653,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.013179,-6.822653"
+        },
+        {
+          "name": "Pharmacie RELAIS DES MEDECINS",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Hay Riad",
+          "address": "Docteur Houda BENKIRANE Epouse OUALIM Rés. Ryad Al Andalous, Prestigia Al Ambra 4, Imm 35",
+          "phone": "05 37 57 01 06",
+          "lat": 33.950278,
+          "lon": -6.885417,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.950278,-6.885417"
+        },
+        {
           "name": "Pharmacie Salsabil",
           "garde_shift": "24h/24",
           "garde_sources": "Pharmap",
@@ -123,6 +156,28 @@
           "lat": 33.962975,
           "lon": -6.860711,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.962975,-6.860711"
+        },
+        {
+          "name": "Pharmacie TANSIFT",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Agdal",
+          "address": "Angle Avenue Atlass Et Rue Tansift",
+          "phone": "05 37 68 16 76",
+          "lat": 33.997606,
+          "lon": -6.8456,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.997606,-6.845600"
+        },
+        {
+          "name": "Pharmacie AL HIKMA",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Yacoub El Mansour",
+          "address": "1376 quartier Amal 5 Al Massira",
+          "phone": "05 37 29 33 92",
+          "lat": 33.970752,
+          "lon": -6.890745,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.970752,-6.890745"
         },
         {
           "name": "Pharmacie Bouitat",
@@ -138,13 +193,24 @@
         {
           "name": "Pharmacie Centre Cheques Postaux",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Centre-Ville",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
           "address": "45, av moulay ismail hassan",
-          "phone": "05 37 72 62 16",
+          "phone": "",
           "lat": 34.020941,
           "lon": -6.828914,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.020941,-6.828914"
+        },
+        {
+          "name": "Pharmacie DE LA RESISTANCE",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Akkari-Ocean-Orangers",
+          "address": "32 avenue Al Moukaouama - ex Résistance",
+          "phone": "05 37 72 40 55",
+          "lat": 34.022917,
+          "lon": -6.846202,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.022917,-6.846202"
         },
         {
           "name": "Pharmacie des Résidences",
@@ -158,15 +224,26 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.975998,-6.896536"
         },
         {
+          "name": "Pharmacie El Kouass",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
+          "address": "732 j5 boulevard al massira al khadra c.y.m -",
+          "phone": "",
+          "lat": 33.982369,
+          "lon": -6.880946,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.982369,-6.880946"
+        },
+        {
           "name": "Pharmacie L'Avenir",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Yacoub El Mansour",
-          "address": "23 avenue Al Majd imm.7 hay ElFath Massira III",
-          "phone": "05 37 79 88 71",
-          "lat": 33.971232,
-          "lon": -6.885978,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.971232,-6.885978"
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Rabat",
+          "address": "23, m3 av el majd hay el fath c.y.m",
+          "phone": "",
+          "lat": null,
+          "lon": null,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+L%27Avenir%2C+23%2C+m3+av+el+majd+hay+el+fath+c.y.m%2C+Morocco"
         },
         {
           "name": "Pharmacie L'Officine Moderne",
@@ -180,15 +257,15 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.017444,-6.825764"
         },
         {
-          "name": "Pharmacie Bismillah",
+          "name": "Pharmacie Essalam",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Rabat",
-          "address": "quartier Youssoufia rue 88 n°1 Bouregreg",
-          "phone": "05 37 63 63 75",
-          "lat": 34.000952,
-          "lon": -6.812379,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.000952,-6.812379"
+          "address": "Avenue Essalam (c.y.m.) G.2",
+          "phone": "05 37 69 14 55",
+          "lat": 33.998578,
+          "lon": -6.869838,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.998578,-6.869838"
         },
         {
           "name": "Pharmacie Nakhil",
@@ -211,7 +288,7 @@
         34.0531,
         -6.7985
       ],
-      "garde_count": 24,
+      "garde_count": 29,
       "gardes": [
         {
           "name": "Pharmacie AlHikma",
@@ -249,10 +326,10 @@
         {
           "name": "Pharmacie Annaim",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Tabriquet",
-          "address": "وسط إقامة الضحى تابريكت قرب المدرسة الغابوية للمهندسين سلا",
-          "phone": "05 37 78 63 13",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
+          "address": "29 lotiss. annaim mag. n°2 tabriquet",
+          "phone": "",
           "lat": 34.039891,
           "lon": -6.800078,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.039891,-6.800078"
@@ -269,6 +346,17 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.034567,-6.805211"
         },
         {
+          "name": "Pharmacie BELHAJ",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Tabriquet",
+          "address": "Avenue Lalla Asmae N°19 (Derrière de la perception \"Dar Dariba\" et prés du café verre d'or)",
+          "phone": "05 37 86 16 48",
+          "lat": 34.036806,
+          "lon": -6.805694,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.036806,-6.805694"
+        },
+        {
           "name": "Pharmacie du Myrte",
           "garde_shift": "24h/24",
           "garde_sources": "Pharmap",
@@ -282,21 +370,32 @@
         {
           "name": "Pharmacie Errai",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
-          "quartier": "Sala El Jadida",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
           "address": "safaa 3 n°1 route outa hssain. à côté de café el andalosse",
-          "phone": "05 37 82 97 60",
+          "phone": "",
           "lat": 34.012666,
           "lon": -6.736749,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.012666,-6.736749"
         },
         {
+          "name": "Pharmacie ESSANIA",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Sidi Moussa",
+          "address": "hay Annasr rue 15 n°79 Sidi Moussa",
+          "phone": "05 37 88 57 59",
+          "lat": 34.047432,
+          "lon": -6.812886,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.047432,-6.812886"
+        },
+        {
           "name": "Pharmacie Hamza",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
-          "quartier": "Hay Arrahma",
-          "address": "N° 526 Av. Abou Dar El Ghaffari, secteur E HAY ERRAHMA",
-          "phone": "05 37 87 31 34",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
+          "address": "hay Arrahma, sect. E n°526",
+          "phone": "",
           "lat": 34.067084,
           "lon": -6.7879,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.067084,-6.787900"
@@ -315,13 +414,24 @@
         {
           "name": "Pharmacie Ifriquia",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
-          "quartier": "EL Karia & My Ismail",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
           "address": "43 avenue ifriquia hay saffa (sect 3)",
-          "phone": "05 37 83 34 43",
+          "phone": "",
           "lat": 34.025024,
           "lon": -6.773151,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.025024,-6.773151"
+        },
+        {
+          "name": "Pharmacie OUM SALMA",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "El Mazza Sidi Abdellah",
+          "address": "29 lotiss. Oued Eddahab - Autre ville lot Salma",
+          "phone": "06 62 62 98 18",
+          "lat": 34.076507,
+          "lon": -6.760427,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.076507,-6.760427"
         },
         {
           "name": "Pharmacie Shams",
@@ -337,10 +447,10 @@
         {
           "name": "Pharmacie Sidi Abdellah",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
-          "quartier": "Al Mohit Abouab Sala",
-          "address": "صيدلية سيدي عبد الله - الڭزارة Hay Guezzara Km 66 Route de Kénitra",
-          "phone": "05 37 82 20 84",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
+          "address": "hay guezzara km 66 route de kénitra",
+          "phone": "",
           "lat": 34.082549,
           "lon": -6.778083,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.082549,-6.778083"
@@ -368,23 +478,56 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.033697,-6.770814"
         },
         {
+          "name": "Pharmacie AL OMRANE",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Bettana",
+          "address": "52, Ain Mediouna (Près de l'hôpital aktidal)",
+          "phone": "05 37 78 07 77",
+          "lat": 34.032818,
+          "lon": -6.80431,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.032818,-6.804310"
+        },
+        {
           "name": "Pharmacie Assabil",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
-          "quartier": "Sala El Jadida",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
           "address": "villa 542, lotissement des villas",
-          "phone": "05 30 00 24 34",
+          "phone": "",
           "lat": 34.000794,
           "lon": -6.731636,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.000794,-6.731636"
         },
         {
+          "name": "Pharmacie BAASSINE",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Al Mohit Abouab Sala",
+          "address": "Lot azzahra 1 Attakwa gh4 Imm3 Bouchouk",
+          "phone": "06 61 40 69 43",
+          "lat": 34.07843,
+          "lon": -6.782065,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.078430,-6.782065"
+        },
+        {
+          "name": "Pharmacie DU BOUREGREG",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Sala El Jadida",
+          "address": "Av Du Bouregreg Lot 1071 N°2 Zone Villa",
+          "phone": "05 37 53 45 24",
+          "lat": 33.994548,
+          "lon": -6.730621,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.994548,-6.730621"
+        },
+        {
           "name": "Pharmacie El Wahda",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Hay Elinbiate",
-          "address": "زنقة حسان المعروفة بزنقة الذهبية (قرب الشاطو الكبير)",
-          "phone": "05 37 81 28 93",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
+          "address": "n°70. avenue hassan. près du grand château",
+          "phone": "",
           "lat": 34.033455,
           "lon": -6.870041,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.033455,-6.870041"
@@ -403,10 +546,10 @@
         {
           "name": "Pharmacie Tajeddine",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "El Mazza Sidi Abdellah",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
           "address": "magasin c 20. résidence al amine 3. laayayda",
-          "phone": "06 12 71 92 79",
+          "phone": "",
           "lat": 34.073635,
           "lon": -6.753215,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.073635,-6.753215"
@@ -414,24 +557,13 @@
         {
           "name": "Pharmacie Touti",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Bettana",
-          "address": "7 Rue Badr Bettana -",
-          "phone": "05 37 84 37 98",
+          "garde_sources": "Annuaire-Gratuit",
+          "quartier": "Salé",
+          "address": "7 rue badr bettana",
+          "phone": "",
           "lat": 34.031413,
           "lon": -6.808539,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.031413,-6.808539"
-        },
-        {
-          "name": "Pharmacie Al Bayrouni",
-          "garde_shift": "Garde",
-          "garde_sources": "Telecontact",
-          "quartier": "Salé",
-          "address": "85 bd Ibn El Haytem rte de la base",
-          "phone": "05 37 87 03 03",
-          "lat": 34.068939,
-          "lon": -6.760507,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.068939,-6.760507"
         },
         {
           "name": "Pharmacie Dahab",
@@ -456,26 +588,26 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.062873,-6.807902"
         },
         {
-          "name": "Pharmacie Sidi Abdellah Ben Hassoun",
+          "name": "Pharmacie la Victoire",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Salé",
-          "address": "141 rue Imouzzer hay Inbiât",
-          "phone": "05 37 80 06 08",
+          "address": "52 bd Annacer Hay Oued Eddahab",
+          "phone": "05 37 87 18 69",
+          "lat": 34.067694,
+          "lon": -6.770154,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.067694,-6.770154"
+        },
+        {
+          "name": "Pharmacie Populaire de Salé",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Salé",
+          "address": "828 bd Ibn El Haytem Hay Inbiat",
+          "phone": "05 37 80 77 64",
           "lat": 34.055728,
           "lon": -6.778501,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.055728,-6.778501"
-        },
-        {
-          "name": "Pharmacie Zénata",
-          "garde_shift": "Garde",
-          "garde_sources": "Telecontact",
-          "quartier": "Salé",
-          "address": "22 X rue Zenata",
-          "phone": "05 37 88 43 72",
-          "lat": 34.042065,
-          "lon": -6.825617,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.042065,-6.825617"
         }
       ]
     },
@@ -490,26 +622,15 @@
       "garde_count": 45,
       "gardes": [
         {
-          "name": "Pharmacie Zerktouni",
+          "name": "Pharmacie Boussekri",
           "garde_shift": "24h/24",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Hay Hassani",
-          "address": "391, Massira 1 «A», près du Lycée Zerktouni et l’école privée Oum Hani, Marrakech",
-          "phone": "05 24 34 38 89",
-          "lat": 31.630283,
-          "lon": -8.054983,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.630283,-8.054983"
-        },
-        {
-          "name": "Pharmacie Zohour",
-          "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Aïn Itti",
-          "address": "Zohour 2 Aïn Itti derrière cimetière Bab Khmiss près de la nouvelle Station Total Rte Méknès MARRAKECH",
-          "phone": "05 24 32 83 42",
-          "lat": 31.642683,
-          "lon": -7.9827,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.642683,-7.982700"
+          "quartier": "Medina",
+          "address": "67, Arset Belbaraka, Av. Cadi Ayad Boussekri Trik My Ali Cherif entre Bab Aïlen et Bab Aghmat, Marrakech",
+          "phone": "05 24 37 61 26",
+          "lat": 31.627218,
+          "lon": -7.97302,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.627218,-7.973020"
         },
         {
           "name": "Pharmacie 11 Janvier",
@@ -527,11 +648,11 @@
           "garde_shift": "Nuit",
           "garde_sources": "PharmacieGarde24 + Pharmap",
           "quartier": "Hay Charaf",
-          "address": "Lot. Charaf n°300, à côté de Hammam Al Manar 3 Acharaf derrière Marjane Rte de Casa",
-          "phone": "05 24 30 91 92",
-          "lat": 31.671865,
-          "lon": -8.020142,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.671865,-8.020142"
+          "address": "Lot. Charaf n 300, à côté de Hammam Al Manar 3 Acharaf derrière Marjane Rte de Casa",
+          "phone": "06 26 71 73 68",
+          "lat": 31.671853,
+          "lon": -8.020152,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.671853,-8.020152"
         },
         {
           "name": "Pharmacie AlAkhawayne",
@@ -554,17 +675,6 @@
           "lat": 31.671865,
           "lon": -8.020142,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.671865,-8.020142"
-        },
-        {
-          "name": "Pharmacie Boussekri",
-          "garde_shift": "Nuit",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Medina",
-          "address": "67, Arset Belbaraka, Av. Cadi Ayad Boussekri Trik My Ali Cherif entre Bab Aïlen et Bab Aghmat, Marrakech MEDINA",
-          "phone": "05 24 37 61 26",
-          "lat": 31.627218,
-          "lon": -7.97302,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.627218,-7.973020"
         },
         {
           "name": "Pharmacie Chaab",
@@ -637,7 +747,7 @@
           "garde_shift": "Nuit",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Daoudiate",
-          "address": "12, Merstane3 Merchich, près de la poste et Bocadiosse Chouaib et à côté Mosquée Al Anouar Allal Fassi, Marrakech",
+          "address": "12, Merstane3 Merchich, près de la poste et Bocadiosse Chouaib et à côté Mosquée Al Anouar Allal Fassi, Marrakech DAOUDIAT",
           "phone": "05 24 30 13 27",
           "lat": 31.658567,
           "lon": -8.00435,
@@ -670,18 +780,40 @@
           "garde_shift": "Nuit",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Guéliz",
-          "address": "Av. Mohammed VI residence Meriem à côté de la Banque Populaire et Ménara Mall, Marrakech",
+          "address": "Av. Mohammed VI residence Meriem à côté de la Banque Populaire et Ménara Mall, Marrakech GRAND GUELIZ",
           "phone": "05 24 43 30 83",
           "lat": 31.619667,
           "lon": -8.010433,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.619667,-8.010433"
         },
         {
+          "name": "Pharmacie Zerktouni",
+          "garde_shift": "Nuit",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
+          "quartier": "Hay Hassani",
+          "address": "391, Massira 1 «A», près du Lycée Zerktouni et l’école privée Oum Hani, Marrakech HAY HASSANI",
+          "phone": "05 24 34 38 89",
+          "lat": 31.630283,
+          "lon": -8.054983,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.630283,-8.054983"
+        },
+        {
+          "name": "Pharmacie Zohour",
+          "garde_shift": "Nuit",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
+          "quartier": "Aïn Itti",
+          "address": "Zohour 2 Aïn Itti derrière cimetière Bab Khmiss près de la nouvelle Station Total Rte Méknès, Marrakech AÏN ITTI",
+          "phone": "05 24 32 83 42",
+          "lat": 31.642683,
+          "lon": -7.9827,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=31.642683,-7.982700"
+        },
+        {
           "name": "Pharmacie Abwab Addoha",
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Hay Hassani",
-          "address": "Les Portes de Marrakech II, zone 16 Targa Fit en direction de Al Afak le 1er feu rouge à gauche, à côté du Hammam Zerktouni et Fitness Oxygen, Marrakech",
+          "address": "Les Portes de Marrakech II, zone 16 Targa Fit en direction de Al Afak le 1er feu rouge à gauche, à côté du Hammam Zerktouni et Fitness Oxygen, Marrakech HAY HASSANI",
           "phone": "05 24 01 29 44",
           "lat": 31.727724,
           "lon": -8.091739,
@@ -703,7 +835,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Lamhamid",
-          "address": "Mhamid, Lot. Ain Raha, Av. Guemmassa projet Chaabi lilIskan, Marrakech",
+          "address": "Mhamid, Lot. Ain Raha, Av. Guemmassa projet Chaabi lilIskan, Marrakech LAMHAMID",
           "phone": "05 25 66 41 41",
           "lat": 31.58334,
           "lon": -8.04331,
@@ -714,7 +846,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Hay Hassani",
-          "address": "la rue entre Hay Bahja et Hay Targa derrière le poste (Idaâ) près piscine du Haouz en face Lot. Safsaf, Marrakech",
+          "address": "la rue entre Hay Bahja et Hay Targa derrière le poste (Idaâ) près piscine du Haouz en face Lot. Safsaf, Marrakech HAY HASSANI",
           "phone": "05 24 34 33 66",
           "lat": 31.635277,
           "lon": -8.049622,
@@ -736,7 +868,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Hay Hassani",
-          "address": "364, Bd. Laâyoune à côté de Barid Douar Iziki en direction du Souika (Douar Iziki), Marrakech",
+          "address": "364, Bd. Laâyoune à côté de Barid Douar Iziki en direction du Souika (Douar Iziki), Marrakech HAY HASSANI",
           "phone": "05 24 34 23 23",
           "lat": 31.625183,
           "lon": -8.061183,
@@ -758,7 +890,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Targa",
-          "address": "Centre Commercial Carrefour TARGA, Marrakech",
+          "address": "Centre Commercial Carrefour TARGA, Marrakech TARGA",
           "phone": "05 24 39 28 39",
           "lat": 31.650561,
           "lon": -8.059027,
@@ -769,7 +901,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Sidi Ghanem Azzouzia",
-          "address": "Op. Bab Mansour, centre Azzouzia à côté du Lycée Azzouzia, Marrakech",
+          "address": "Op. Bab Mansour, centre Azzouzia à côté du Lycée Azzouzia, Marrakech SIDI GHANEM AZZOUZIA",
           "phone": "06 22 68 45 13",
           "lat": 31.68691,
           "lon": -8.070153,
@@ -780,7 +912,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Daoudiate",
-          "address": "26, Lot Taloujt II Amerchich en face de l’hôpital Amerchich, Marrakech",
+          "address": "26, Lot Taloujt II Amerchich en face de l’hôpital Amerchich, Marrakech DAOUDIAT",
           "phone": "05 24 30 48 67",
           "lat": 31.660983,
           "lon": -7.995617,
@@ -846,7 +978,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Guéliz",
-          "address": "Rue Souraya Lot. Saâdia Résidence El Amane à côté Clinique Chifa et école ESIAG en face école des Sœurs , Marrakech",
+          "address": "Rue Souraya Lot. Saâdia Résidence El Amane à côté Clinique Chifa et école ESIAG en face école des Sœurs , Marrakech GRAND GUELIZ",
           "phone": "07 80 31 76 25",
           "lat": 31.636239,
           "lon": -8.006817,
@@ -857,7 +989,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Sidi Ghanem Azzouzia",
-          "address": "109, Quartier Industriel Sidi Ghanem à côté de l’usine Tenmar et l'Arrondissement, Marrakech",
+          "address": "109, Quartier Industriel Sidi Ghanem à côté de l’usine Tenmar et l'Arrondissement, Marrakech SIDI GHANEM AZZOUZIA",
           "phone": "05 24 33 64 92",
           "lat": 31.6696,
           "lon": -8.04275,
@@ -901,7 +1033,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Daoudiate",
-          "address": "Bd. Safi derrière Pâtisserie Kawtar et café Tigdal rte menant à l’Ecole Mimosa et Fac des Langues, Marrakech",
+          "address": "Bd. Safi derrière Pâtisserie Kawtar et café Tigdal rte menant à l’Ecole Mimosa et Fac des Langues, Marrakech DAOUDIAT",
           "phone": "05 24 29 25 25",
           "lat": 31.644733,
           "lon": -8.008067,
@@ -912,7 +1044,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Daoudiate",
-          "address": "Derrière Service des Mines (Allal El Fassi) en face Ecole Iraki Issil, Marrakech",
+          "address": "Derrière Service des Mines (Allal El Fassi) en face Ecole Iraki Issil, Marrakech DAOUDIAT",
           "phone": "05 24 31 17 19",
           "lat": 31.659367,
           "lon": -8.0088,
@@ -923,7 +1055,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Hay Hassani",
-          "address": "Massira 2 lettre D, près des terrains de proximité et derrière Imm. El Gharb, Marrakech",
+          "address": "Massira 2 lettre D, près des terrains de proximité et derrière Imm. El Gharb, Marrakech HAY HASSANI",
           "phone": "05 24 49 00 13",
           "lat": 31.618967,
           "lon": -8.064233,
@@ -934,7 +1066,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Lamhamid",
-          "address": "Rocade Massira Mhamid, Lot. Rania Askajour, Marrakech",
+          "address": "Rocade Massira Mhamid, Lot. Rania Askajour, Marrakech LAMHAMID",
           "phone": "05 24 20 91 92",
           "lat": 31.589922,
           "lon": -8.063001,
@@ -945,7 +1077,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Daoudiate",
-          "address": "185, Hay Mohammadi, Unité 2 Daoudiate à côté du Cinéma Al Massira et la Salle Couverte, Marrakech",
+          "address": "185, Hay Mohammadi, Unité 2 Daoudiate à côté du Cinéma Al Massira et la Salle Couverte, Marrakech DAOUDIAT",
           "phone": "05 24 31 17 23",
           "lat": 31.648933,
           "lon": -7.995417,
@@ -956,7 +1088,7 @@
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Guéliz",
-          "address": "Route de Safi à 500m de Mc Do, en face du cimetière Arrahma et à côté du Café Al Finjane, Marrakech",
+          "address": "Route de Safi à 500m de Mc Do, en face du cimetière Arrahma et à côté du Café Al Finjane, Marrakech GRAND GUELIZ",
           "phone": "05 24 45 72 57",
           "lat": 31.658667,
           "lon": -8.026084,
@@ -966,8 +1098,8 @@
           "name": "Pharmacie Tallaght",
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Aïn Itti",
-          "address": "Tallaght, Nakhil Sud, après Douar Lek’hili en face du Groupe des Ecoles Nakhil, Marrakech",
+          "quartier": "Nakhil Sud",
+          "address": "Tallaght, Nakhil Sud, après Douar Lek’hili en face du Groupe des Ecoles Nakhil, Marrakech NAKHIL SUD",
           "phone": "05 24 40 30 11",
           "lat": 31.625133,
           "lon": -7.934639,
@@ -994,7 +1126,7 @@
         35.7595,
         -5.834
       ],
-      "garde_count": 35,
+      "garde_count": 37,
       "gardes": [
         {
           "name": "Pharmacie al assil tanger",
@@ -1010,13 +1142,24 @@
         {
           "name": "Pharmacie Al Aziziya",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Arrondissement 2",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+          "quartier": "Tanger",
           "address": "طريق رباط مدار مكدونالدز على يمن مدخل إقامة شكيرة على يمين قرب مؤسسة سليمان الحكيم Rondpoint McDonald's Route de Rabat (entrée de la résidence shakira, près de l'établissement soliman el hakim), 90000 TANGER - Maroc",
           "phone": "06 61 06 83 79",
           "lat": 35.738765,
           "lon": -5.84028,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.738765,-5.840280"
+        },
+        {
+          "name": "Pharmacie Al Hourria",
+          "garde_shift": "24h/24",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "rue bouziane, hay assalam, el aouama, 90000 tanger - maroc",
+          "phone": "05 39 35 02 28",
+          "lat": 35.746848,
+          "lon": -5.800457,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.746848,-5.800457"
         },
         {
           "name": "Pharmacie Al Moujahidine",
@@ -1030,26 +1173,59 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.777783,-5.836847"
         },
         {
+          "name": "Pharmacie Al Yasmine",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "rue ezzahraoui mohamed 90100 tanger - maroc",
+          "phone": "05 39 31 89 09",
+          "lat": 35.757179,
+          "lon": -5.840515,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.757179,-5.840515"
+        },
+        {
           "name": "Pharmacie Anfa",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Arrondissement 2",
-          "address": "شارع هارون الرشيد قبال الفحص التقني للسيارات الصروخ السوانى",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+          "quartier": "Tanger",
+          "address": "23, avenue haroun errachid, 90000 tanger - maroc",
           "phone": "05 39 33 12 88",
           "lat": 35.768911,
           "lon": -5.817089,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.768911,-5.817089"
         },
         {
-          "name": "Pharmacie ARIMAS",
+          "name": "Pharmacie Arimas",
           "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Arrondissement 1",
-          "address": "طنجة البالية الهسكوري تجزئة أريماس",
+          "garde_sources": "PharmacieGarde24 + Pharmap",
+          "quartier": "Tanger",
+          "address": "6 hay Tanja El Balia Tanger - Maroc",
           "phone": "07 08 87 30 19",
           "lat": 35.764301,
           "lon": -5.760005,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.764301,-5.760005"
+        },
+        {
+          "name": "Pharmacie Benayad",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "mrah tanja balia 90000 tanger - maroc",
+          "phone": "05 39 34 26 35",
+          "lat": 35.778362,
+          "lon": -5.825523,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.778362,-5.825523"
+        },
+        {
+          "name": "Pharmacie Chorafa",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "avenue moulay rachid, résidence al kheir 90000 tanger - maroc",
+          "phone": "05 39 31 11 34",
+          "lat": 35.747668,
+          "lon": -5.858936,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.747668,-5.858936"
         },
         {
           "name": "Pharmacie Dar D'bagh",
@@ -1063,6 +1239,17 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Dar+D%27bagh%2C+Q5PR%2B799%2C+Rue+du+Port%2C+Tanger+90000%2C+Morocco+%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%AF%D8%A8%D8%A7%D8%BA+%D9%82%D8%B1%D8%A8+%D8%A7%D9%84%D9%85%D8%B1%D8%B3%D9%89+%D8%B1%D9%82%D9%85+34+-+%D8%B7%D9%86%D8%AC%D8%A9%2C+Morocco"
         },
         {
+          "name": "Pharmacie de la Gare Routière",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger Ville",
+          "address": "tanger ville railway station 90070 - maroc",
+          "phone": "05 39 30 19 32",
+          "lat": 35.723064,
+          "lon": -5.861078,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.723064,-5.861078"
+        },
+        {
           "name": "Pharmacie Doha Louama",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
@@ -1072,6 +1259,39 @@
           "lat": 35.724369,
           "lon": -5.806862,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.724369,-5.806862"
+        },
+        {
+          "name": "Pharmacie El Aouama",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "31, avenue royaume arabie saoudite 90000 tanger - maroc",
+          "phone": "05 39 95 98 08",
+          "lat": 35.743295,
+          "lon": -5.799696,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.743295,-5.799696"
+        },
+        {
+          "name": "Pharmacie Fahmi",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "4 q. beausejour Tanger - Maroc",
+          "phone": "06 34 34 15 63",
+          "lat": 35.759465,
+          "lon": -5.833954,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.759465,-5.833954"
+        },
+        {
+          "name": "Pharmacie Hadia",
+          "garde_shift": "24h/24",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "hay rahrah, 90000 tanger - maroc",
+          "phone": "05 39 31 30 79",
+          "lat": 35.76283,
+          "lon": -5.860842,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.762830,-5.860842"
         },
         {
           "name": "Pharmacie Hay AlBoughaz",
@@ -1098,8 +1318,8 @@
         {
           "name": "Pharmacie La Gare",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Arrondissement 1",
+          "garde_sources": "Annuaire-Gratuit + Pharmap",
+          "quartier": "Tanger",
           "address": "محطة القطار (مالاباطا) طنجة المدينة - داخل المحطة - طنجة Tanger Ville Railway Station, tgv",
           "phone": "05 39 30 19 32",
           "lat": 35.771717,
@@ -1107,21 +1327,43 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.771717,-5.786099"
         },
         {
-          "name": "Pharmacie MOULAY ISMAIL",
+          "name": "Pharmacie La Sante",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Tanger",
+          "address": "avenue tarik ibn ziad, drissia 90000 tanger - maroc",
+          "phone": "05 39 95 03 81",
+          "lat": 35.758273,
+          "lon": -5.801484,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.758273,-5.801484"
+        },
+        {
+          "name": "Pharmacie Mly Ismaïl",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
-          "quartier": "Arrondissement 2",
-          "address": "شارع مولاى اسماعيل طريق الرباط قرب القوات المساعدة",
-          "phone": "05 39 36 24 10",
-          "lat": 35.767162,
-          "lon": -5.807737,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.767162,-5.807737"
+          "quartier": "Tanger",
+          "address": "Pharmacie Mly Ismaïl TANGER",
+          "phone": "05 39 95 40 78",
+          "lat": 35.767097,
+          "lon": -5.807779,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.767097,-5.807779"
+        },
+        {
+          "name": "Pharmacie Moderne",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Tanger",
+          "address": "32, place du 9 avril 90000 tanger - maroc",
+          "phone": "05 39 93 17 90",
+          "lat": 35.78411,
+          "lon": -5.812685,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.784110,-5.812685"
         },
         {
           "name": "Pharmacie Quartier Soussi",
           "garde_shift": "24h/24",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap + Telecontact",
-          "quartier": "Arrondissement 2",
+          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Pharmap",
+          "quartier": "Tanger",
           "address": "268, rdc, lotissement andalous, derrière le complexe aïcha, al-hana 3, aouama, 90000 tanger - maroc",
           "phone": "05 31 36 16 90",
           "lat": 35.729185,
@@ -1140,15 +1382,15 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Sophia%2C+%D8%B7%D9%84%D8%B9%D8%A9+%D8%A7%D9%84%D8%B1%D9%87%D8%B1%D8%A7%D9%87+%D9%85%D9%86+%D8%AC%D9%87%D8%A9+%D8%AD%D9%85%D8%A7%D9%85+%D9%85%D8%B3%D9%86%D8%A7%D9%86%D8%A9+-+%D8%B7%D9%86%D8%AC%D8%A9+Lotissement+2432%2C+Hay+Rahrah%2C%2C+Morocco"
         },
         {
-          "name": "Pharmacie Tajeddine",
+          "name": "Pharmacie Tanger Ville",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Tanger",
-          "address": "Pharmacie Tajeddine TANGER",
-          "phone": "05 39 31 18 27",
-          "lat": 35.764723,
-          "lon": -5.834378,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.764723,-5.834378"
+          "address": "quartier bni touzine, lotissement 906 90090 tanger - maroc",
+          "phone": "05 31 06 83 23",
+          "lat": 35.73462,
+          "lon": -5.839662,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.734620,-5.839662"
         },
         {
           "name": "Pharmacie Yamania",
@@ -1162,83 +1404,6 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Pharmacie+Yamania%2C+RESIDENCE+YAMANIA%2C+Av.+des+Forces+Arm%C3%A9es+Royales%2C+%D8%B7%D8%B1%D9%8A%D9%82+%D8%A7%D9%84%D8%B1%D8%A8%D8%A7%D8%B7+%D8%A8%D9%8A%D9%86+%D8%B9%D8%B2%D9%8A%D8%A8+%D8%A7%D9%84%D8%AD%D8%A7%D8%AC+%D9%82%D8%AF%D9%88%D8%B1+%D9%88+%D8%A7%D9%84%D8%AE%D8%B1%D8%A8%D8%A9%2C+%D9%82%D8%A8%D9%84+%D9%85%D8%B1%D8%AC%D8%A7%D9%86+%D8%AD%D9%88%D9%85%D8%A9+%D8%A7%D9%84%D8%B3%D8%A7%D8%AD%D9%84%D9%8A%2C+Morocco"
         },
         {
-          "name": "Pharmacie Al Hourria",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Arrondissement 1",
-          "address": "rue bouziane, hay assalam, el aouama, 90000 tanger - maroc",
-          "phone": "05 39 35 02 28",
-          "lat": 35.746848,
-          "lon": -5.800457,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.746848,-5.800457"
-        },
-        {
-          "name": "Pharmacie Al Moustakbal",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "3, route de rabat, complexe al moustakbal, résidence al moustakbal, bloc a, 90100 tanger - maroc",
-          "phone": "05 39 31 31 42",
-          "lat": 35.733726,
-          "lon": -5.868577,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.733726,-5.868577"
-        },
-        {
-          "name": "Pharmacie Al Yasmine",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "rue ezzahraoui mohamed 90100 tanger - maroc",
-          "phone": "05 39 31 89 09",
-          "lat": 35.757146,
-          "lon": -5.84058,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.757146,-5.840580"
-        },
-        {
-          "name": "Pharmacie Aouama Gharbia",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "700, avenue kods, aouama gharbia, 90000 tanger - maroc",
-          "phone": "05 39 95 62 36",
-          "lat": 35.726042,
-          "lon": -5.803751,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.726042,-5.803751"
-        },
-        {
-          "name": "Pharmacie Bait Al Makdiss",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "route sidi driss, hay el mers, 90000 tanger - maroc",
-          "phone": "05 39 31 40 11",
-          "lat": 35.738566,
-          "lon": -5.831993,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.738566,-5.831993"
-        },
-        {
-          "name": "Pharmacie Benayad",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "mrah tanja balia, 90000 tanger - maroc",
-          "phone": "05 39 34 26 35",
-          "lat": 35.77033,
-          "lon": -5.771941,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.770330,-5.771941"
-        },
-        {
-          "name": "Pharmacie El Aouama",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "31, avenue royaume arabie saoudite 90000 tanger - maroc",
-          "phone": "05 39 95 98 08",
-          "lat": 35.743314,
-          "lon": -5.799758,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.743314,-5.799758"
-        },
-        {
           "name": "Pharmacie Fehmi",
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Annuaire-Gratuit + PharmacieGarde24",
@@ -1248,39 +1413,6 @@
           "lat": 35.75391,
           "lon": -5.780408,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.753910,-5.780408"
-        },
-        {
-          "name": "Pharmacie Hadia",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Annuaire-Gratuit + PharmacieGarde24 + Telecontact",
-          "quartier": "Arrondissement 2",
-          "address": "hay rahrah, 90000 tanger - maroc",
-          "phone": "05 39 31 30 79",
-          "lat": 35.76283,
-          "lon": -5.860842,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.762830,-5.860842"
-        },
-        {
-          "name": "Pharmacie Hay Rayhane",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "iqama al-rayhan derrière ibrahim al-khalil. la première orbite à gauche après ramban masnana, 90100 tanger - maroc",
-          "phone": "05 39 38 64 16",
-          "lat": 35.749742,
-          "lon": -5.852739,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.749742,-5.852739"
-        },
-        {
-          "name": "Pharmacie Moderne",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "32, place du 9 avril 90000 tanger - maroc",
-          "phone": "05 39 93 17 90",
-          "lat": 35.784063,
-          "lon": -5.812791,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.784063,-5.812791"
         },
         {
           "name": "Pharmacie Pharmaceie Arimas",
@@ -1294,26 +1426,37 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.764343,-5.759926"
         },
         {
-          "name": "Pharmacie Tanger Ville",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "quartier bni touzine, lotissement 906 90090 tanger - maroc",
-          "phone": "05 31 06 83 23",
-          "lat": 35.734669,
-          "lon": -5.839652,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.734669,-5.839652"
-        },
-        {
-          "name": "Pharmacie Al Faraj Rahrah",
+          "name": "Pharmacie AAZIB ABAKKIWE",
           "garde_shift": "Garde",
           "garde_sources": "PharmacieGarde24",
-          "quartier": "Autres quartiers",
-          "address": "Quartier Rahrah (en Face École Abi Houraira Et Forêt Rahrah)",
-          "phone": "05 39 31 73 73",
-          "lat": 35.765192,
-          "lon": -5.862787,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.765192,-5.862787"
+          "quartier": "Arrondissement 1",
+          "address": "حي عزيب أبقيو مغوغة قبل مرجان طريق تطوان",
+          "phone": "05 20 23 31 91",
+          "lat": 35.725499,
+          "lon": -5.771181,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.725499,-5.771181"
+        },
+        {
+          "name": "Pharmacie AIN ECHIFAE",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Arrondissement 2",
+          "address": "تجزئة العزيزية اقامة اية المجمع الحسني",
+          "phone": "05 39 38 41 45",
+          "lat": 35.735223,
+          "lon": -5.85101,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.735223,-5.851010"
+        },
+        {
+          "name": "Pharmacie AL MASJID",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Arrondissement 2",
+          "address": "عزيب حاج قدور الخليج حومة الساحلي طريق الرباط",
+          "phone": "05 39 38 65 42",
+          "lat": 35.752058,
+          "lon": -5.836961,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.752058,-5.836961"
         },
         {
           "name": "Pharmacie Alfath",
@@ -1327,48 +1470,48 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.742064,-5.812528"
         },
         {
-          "name": "Pharmacie Chorafa",
-          "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "avenue moulay rachid, résidence al kheir 90000 tanger - maroc",
-          "phone": "05 39 31 11 34",
-          "lat": 35.747751,
-          "lon": -5.858957,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.747751,-5.858957"
-        },
-        {
-          "name": "Pharmacie Fahmi",
-          "garde_shift": "Garde",
-          "garde_sources": "Telecontact",
-          "quartier": "Tanger",
-          "address": "4 q. beausejour",
-          "phone": "06 34 34 15 63",
-          "lat": 35.749271,
-          "lon": -5.831197,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.749271,-5.831197"
-        },
-        {
-          "name": "Pharmacie Hay Bouhout",
-          "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Tanger",
-          "address": "23, rue abdelkhalek toress, hay bouhout 90000 tanger - maroc",
-          "phone": "05 39 95 00 87",
-          "lat": 35.755366,
-          "lon": -5.805477,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.755366,-5.805477"
-        },
-        {
-          "name": "Pharmacie La Sante",
+          "name": "Pharmacie GRANADA",
           "garde_shift": "Garde",
           "garde_sources": "PharmacieGarde24 + Telecontact",
-          "quartier": "Tanger",
-          "address": "avenue tarik ibn ziad, drissia 90000 tanger - maroc",
-          "phone": "05 39 95 03 81",
-          "lat": 35.758129,
-          "lon": -5.801372,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.758129,-5.801372"
+          "quartier": "Arrondissement 2",
+          "address": "شارع طھران زاویة لافییت أمام أماندیس المركزیة",
+          "phone": "05 39 94 07 72",
+          "lat": 35.775912,
+          "lon": -5.807902,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.775912,-5.807902"
+        },
+        {
+          "name": "Pharmacie GRANDE PHARMACIE RIF",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Arrondissement 1",
+          "address": "شارع مولاي على الشريف بني مكادة قرب سينما طارق",
+          "phone": "05 39 36 37 31",
+          "lat": 35.753658,
+          "lon": -5.809917,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.753658,-5.809917"
+        },
+        {
+          "name": "Pharmacie MECHKOURI DHAR KANFOUD",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Arrondissement 1",
+          "address": "Cplexe El Mohammadi Makza n° 287",
+          "phone": "06 36 69 92 12",
+          "lat": 35.732842,
+          "lon": -5.815508,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.732842,-5.815508"
+        },
+        {
+          "name": "Pharmacie MEDITERRANEE",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Arrondissement 1",
+          "address": "طنجة البالية درب لي فوق التجاري وفابنك علي بعد 30 م",
+          "phone": "05 39 94 50 46",
+          "lat": 35.769196,
+          "lon": -5.767555,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.769196,-5.767555"
         },
         {
           "name": "Pharmacie Place des Nations (Sahat Oumam)",
@@ -1380,6 +1523,17 @@
           "lat": 35.77485,
           "lon": -5.805283,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.774850,-5.805283"
+        },
+        {
+          "name": "Pharmacie TINJIS",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24 + Telecontact",
+          "quartier": "Arrondissement 2",
+          "address": "شارع امام مسلم درادب قرب البنك الشعبي رقم 87",
+          "phone": "05 39 93 36 35",
+          "lat": 35.785366,
+          "lon": -5.825634,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.785366,-5.825634"
         }
       ]
     },
@@ -1397,199 +1551,199 @@
           "name": "Pharmacie Al Ahbab",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Agdal",
+          "quartier": "Fès",
           "address": "254 lot al fadila 3 route ain chkef Fes",
           "phone": "05 34 87 00 90",
-          "lat": 34.000928,
-          "lon": -5.007866,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.000928,-5.007866"
+          "lat": 33.999191,
+          "lon": -5.004443,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.999191,-5.004443"
         },
         {
           "name": "Pharmacie Azzahraouayne",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Zouagha",
+          "quartier": "Fès",
           "address": "1, bab atlas, lot n° 41 FES",
           "phone": "05 35 65 52 50",
-          "lat": 34.024734,
-          "lon": -5.042977,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.024734,-5.042977"
+          "lat": 34.024665,
+          "lon": -5.04077,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.024665,-5.040770"
+        },
+        {
+          "name": "Pharmacie bayrout",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Saiss",
+          "address": "139 bd bayrout, route sefrou a coté farina FES",
+          "phone": "05 32 11 15 37",
+          "lat": 34.007797,
+          "lon": -4.984009,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.007797,-4.984009"
+        },
+        {
+          "name": "Pharmacie Bensouda",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Zouagha",
+          "address": "hay m'cella bensouda FES",
+          "phone": "05 35 72 65 63",
+          "lat": 34.017099,
+          "lon": -5.053256,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.017099,-5.053256"
+        },
+        {
+          "name": "Pharmacie Bled Tahiriyine",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Medina Jnanat",
+          "address": "bled belmakhlouf n°46 rue1. tahiriyine Fes",
+          "phone": "05 35 63 06 82",
+          "lat": 34.047566,
+          "lon": -4.956325,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.047566,-4.956325"
         },
         {
           "name": "Pharmacie Driss",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Medina Jnanat",
-          "address": "n°02. lotissement lmsella. hay lmsella, bab ftouh",
-          "phone": "05 35 00 28 00",
-          "lat": 34.050109,
-          "lon": -4.964464,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.050109,-4.964464"
+          "quartier": "Fès",
+          "address": "2 lot. almssala, hay al mssala bab ftouh Fes",
+          "phone": "05 32 00 28 00",
+          "lat": 34.050078,
+          "lon": -4.964567,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.050078,-4.964567"
         },
         {
           "name": "Pharmacie Hay Laalou",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Les Mérinides",
+          "quartier": "Fès",
           "address": "n°30. hay laalou. hay ain haroun agadir, proche du terminus des bus 7-8-49 Fes",
           "phone": "05 35 75 19 78",
-          "lat": 34.033375,
-          "lon": -5.004445,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.033375,-5.004445"
+          "lat": 34.033333,
+          "lon": -5.0,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.033333,-5.000000"
         },
         {
-          "name": "Pharmacie Jinane Ain CHkef",
+          "name": "Pharmacie Ilya",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Agdal",
+          "address": "lot. bab elghoul a5 dher elmahraz, proche de l'hopital el ghassani Fes",
+          "phone": "06 13 91 71 79",
+          "lat": 34.045008,
+          "lon": -4.988209,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.045008,-4.988209"
+        },
+        {
+          "name": "Pharmacie Jerondi",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Aïn Chkef",
-          "address": "194 lotiss.Jinane",
-          "phone": "05 35 96 70 50",
-          "lat": 33.951899,
-          "lon": -5.028685,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.951899,-5.028685"
+          "address": "Jenane Fes Ain Chkef Fès",
+          "phone": "05 35 69 16 38",
+          "lat": 34.018125,
+          "lon": -5.007845,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.018125,-5.007845"
+        },
+        {
+          "name": "Pharmacie Mabrouka",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Les Mérinides",
+          "address": "27, lotiss. mabrouka 2, belkhayat, terminus 37 Fes",
+          "phone": "05 35 70 03 77",
+          "lat": 34.033572,
+          "lon": -5.000397,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.033572,-5.000397"
         },
         {
           "name": "Pharmacie Manabie Ain Chkef",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Aïn Chkef",
-          "address": "commune ain chkef - lotissement jnane 1",
-          "phone": "06 76 76 11 79",
-          "lat": 33.950016,
-          "lon": -5.035533,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.950016,-5.035533"
-        },
-        {
-          "name": "Pharmacie Oxygène",
-          "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24",
           "quartier": "Fès",
-          "address": "cité 2 rue tariq al moqadassa dher lmahraz Fes",
-          "phone": "06 11 70 62 72",
-          "lat": 34.036939,
-          "lon": -4.984607,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.036939,-4.984607"
+          "address": "lotiss. Jinane 2 Ain Chkef Fès - Maroc",
+          "phone": "06 76 76 11 79",
+          "lat": 33.994001,
+          "lon": -5.005959,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.994001,-5.005959"
         },
         {
           "name": "Pharmacie Youssfi",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Saiss",
+          "quartier": "Fès",
           "address": "n) 41, lotiss. lazrak, mont fleuri 2. près du mosquée saad abi waqqass et terminus du bus 23 jaune FES",
           "phone": "05 35 61 86 19",
-          "lat": 34.033298,
-          "lon": -5.0,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.033298,-5.000000"
+          "lat": 34.006028,
+          "lon": -4.98357,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.006028,-4.983570"
         },
         {
-          "name": "Pharmacie Bouramana",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Saiss",
-          "address": "29 avenue khalid ibn walid. derb cristiani, a cote de l'école mekouar, bouramana",
-          "phone": "05 35 73 33 20",
-          "lat": 34.025556,
-          "lon": -4.997201,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.025556,-4.997201"
-        },
-        {
-          "name": "Pharmacie L'avenir",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Zouagha",
-          "address": "n°122 lot. taoufik lmerja",
-          "phone": "05 35 72 82 99",
-          "lat": 34.030332,
-          "lon": -5.043538,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.030332,-5.043538"
-        },
-        {
-          "name": "Pharmacie Al Falah",
-          "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Les Mérinides",
-          "address": "lotissement 3 n°129. al hadika1. route de meknès, a coté r.a.d.e.e.f. oued fes",
-          "phone": "05 35 63 14 12",
-          "lat": 34.055427,
-          "lon": -5.029997,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.055427,-5.029997"
-        },
-        {
-          "name": "Pharmacie bayrout",
+          "name": "Pharmacie Aicha",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Fès",
-          "address": "139 bd Beyrouth Mont Fleuri 1",
-          "phone": "",
-          "lat": 34.0078,
-          "lon": -4.967333,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.007800,-4.967333"
+          "address": "204 lotiss. Al Moustakbal - Autre ville rte Ras El Ma Bensouda",
+          "phone": "05 35 68 16 50",
+          "lat": 34.011131,
+          "lon": -5.064888,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.011131,-5.064888"
         },
         {
-          "name": "Pharmacie Bensouda",
+          "name": "Pharmacie Almaz",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Fès",
-          "address": "3 hay Msallah",
-          "phone": "05 35 72 65 63",
-          "lat": 34.017133,
-          "lon": -5.053233,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.017133,-5.053233"
+          "address": "57 rte de Sefrou - Autre ville lotiss. Almaz",
+          "phone": "05 32 11 06 22",
+          "lat": 33.990453,
+          "lon": -4.977457,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.990453,-4.977457"
         },
         {
-          "name": "Pharmacie Bled Tahiriyine",
+          "name": "Pharmacie Assalamah",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Fès",
-          "address": "bled Ben Makhlouf rue 1 n°46",
-          "phone": "05 35 63 06 82",
-          "lat": 34.047571,
-          "lon": -4.956106,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.047571,-4.956106"
+          "address": "7 rue Jordanie q. Agdal",
+          "phone": "05 35 62 13 00",
+          "lat": 34.04525,
+          "lon": -5.003267,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.045250,-5.003267"
         },
         {
-          "name": "Pharmacie Ilya",
+          "name": "Pharmacie Essalam",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Fès",
-          "address": "lotiss. Bab Lghoul dhar Lmahraz A5",
-          "phone": "06 13 91 71 79",
-          "lat": 34.040606,
-          "lon": -4.989024,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.040606,-4.989024"
+          "address": "4 hay Ain Kadouss",
+          "phone": "05 35 64 51 01",
+          "lat": 34.060783,
+          "lon": -5.0123,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.060783,-5.012300"
         },
         {
-          "name": "Pharmacie Jerondi",
+          "name": "Pharmacie Oum Al Mouminine",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Fès",
-          "address": "Jenane Fes Ain Chkef",
-          "phone": "05 35 69 16 38",
-          "lat": 33.988472,
-          "lon": -4.985346,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.988472,-4.985346"
+          "address": "11 lotiss. Jinane 1 Ain Chkef",
+          "phone": "05 35 64 12 77",
+          "lat": 34.040467,
+          "lon": -4.987113,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.040467,-4.987113"
         },
         {
-          "name": "Pharmacie Kamal",
-          "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Medina Jnanat",
-          "address": "numéro 12 rue blad saadani. sehb al ward. a cote du terminus 53",
-          "phone": "05 35 76 20 65",
-          "lat": 34.057031,
-          "lon": -4.956726,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.057031,-4.956726"
-        },
-        {
-          "name": "Pharmacie Mabrouka",
+          "name": "Pharmacie Sidi Boujida",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Fès",
-          "address": "27 lotiss. Mabrouka 2 Belkhayat",
-          "phone": "05 35 70 03 77",
-          "lat": 34.071712,
-          "lon": -5.002511,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.071712,-5.002511"
+          "address": "11 Arsat Bennani",
+          "phone": "05 35 64 87 03",
+          "lat": 34.066933,
+          "lon": -4.966817,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.066933,-4.966817"
         }
       ]
     },
@@ -1630,11 +1784,11 @@
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Cité Dakhla",
-          "address": "bd ferhat hachad, en face de la grande mosquée",
+          "address": "bd ferhat hachad Agadir",
           "phone": "05 28 23 95 95",
-          "lat": 30.413066,
-          "lon": -9.55428,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.413066,-9.554280"
+          "lat": 30.413061,
+          "lon": -9.554278,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.413061,-9.554278"
         },
         {
           "name": "Pharmacie AlHanaa",
@@ -1652,11 +1806,11 @@
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Houda",
-          "address": "hay al houda bd almahdi ben abboud, en face grande mosquée",
+          "address": "hay Al Houda bd Almahdi Ben Abboud Agadir",
           "phone": "05 28 32 33 77",
-          "lat": 30.39908,
-          "lon": -9.539374,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.399080,-9.539374"
+          "lat": 30.398965,
+          "lon": -9.539593,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.398965,-9.539593"
         },
         {
           "name": "Pharmacie Assoul",
@@ -1676,9 +1830,9 @@
           "quartier": "Tilila",
           "address": "7 quartier adrar, c. commercial sela park, carrefour adrar Agadir",
           "phone": "05 28 28 85 87",
-          "lat": 30.389867,
-          "lon": -9.510646,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.389867,-9.510646"
+          "lat": 30.389386,
+          "lon": -9.511164,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.389386,-9.511164"
         },
         {
           "name": "Pharmacie El Fayd",
@@ -1720,9 +1874,9 @@
           "quartier": "Al Massira Et Dakhla",
           "address": "sidi youssef, imm. ibn zohr n°21, en face du lycée technique al idrissi AGADIR",
           "phone": "05 28 23 67 32",
-          "lat": 30.407501,
-          "lon": -9.580758,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.407501,-9.580758"
+          "lat": 30.407461,
+          "lon": -9.580839,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=30.407461,-9.580839"
         },
         {
           "name": "Pharmacie Palace",
@@ -1759,37 +1913,48 @@
       "garde_count": 27,
       "gardes": [
         {
-          "name": "Pharmacie ALLALI",
+          "name": "Pharmacie Allali",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Ismailia",
+          "quartier": "Meknès",
           "address": "476 z.i. Mejjat lot Bridiya Meknès - Maroc",
-          "phone": "05 35 45 62 35",
-          "lat": 33.840994,
-          "lon": -5.55441,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.840994,-5.554410"
+          "phone": "05 32 55 00 33",
+          "lat": 33.89645,
+          "lon": -5.546512,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.896450,-5.546512"
+        },
+        {
+          "name": "Pharmacie Arrahma",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Meknès",
+          "address": "86, lotiss. Riad Ouislane Meknes",
+          "phone": "06 25 09 42 44",
+          "lat": 33.897001,
+          "lon": -5.471022,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.897001,-5.471022"
+        },
+        {
+          "name": "Pharmacie Averroes",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Meknès",
+          "address": "hay Diour Essalam n°32 bis Riad Meknes",
+          "phone": "05 35 55 08 95",
+          "lat": 33.881822,
+          "lon": -5.573332,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.881822,-5.573332"
         },
         {
           "name": "Pharmacie Azzahra",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Toulal",
+          "quartier": "Meknès",
           "address": "25 hay Toulal - Autre ville Meknes",
           "phone": "05 35 55 83 99",
-          "lat": 33.886777,
-          "lon": -5.592585,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.886777,-5.592585"
-        },
-        {
-          "name": "Pharmacie Bahajji",
-          "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Meknès",
-          "address": "655 Bis, hay Riad, Toulal Meknes",
-          "phone": "05 35 46 01 94",
-          "lat": 33.907323,
-          "lon": -5.578032,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.907323,-5.578032"
+          "lat": 33.886337,
+          "lon": -5.592579,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.886337,-5.592579"
         },
         {
           "name": "Pharmacie Belair",
@@ -1809,9 +1974,31 @@
           "quartier": "Meknès",
           "address": "15 bd Mohammed V Meknes",
           "phone": "05 35 52 11 81",
-          "lat": 33.899393,
-          "lon": -5.546828,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.899393,-5.546828"
+          "lat": 33.89944,
+          "lon": -5.546768,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.899440,-5.546768"
+        },
+        {
+          "name": "Pharmacie Centrale Toulal",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Meknès",
+          "address": "Magasin 357 Tranche 4, Meknes 50040",
+          "phone": "05 35 55 75 76",
+          "lat": 33.875286,
+          "lon": -5.606516,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.875286,-5.606516"
+        },
+        {
+          "name": "Pharmacie de Hôpital Sidi Said",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24 + Pharmap",
+          "quartier": "Meknès",
+          "address": "Pharmacie de Hôpital Sidi Said MEKNES",
+          "phone": "05 32 45 45 00",
+          "lat": 33.892688,
+          "lon": -5.577668,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.892688,-5.577668"
         },
         {
           "name": "Pharmacie Elbassatine",
@@ -1820,42 +2007,20 @@
           "quartier": "Meknès",
           "address": "bd Ahmed Benchekroune sect. A n.9 Elbassatine Meknes",
           "phone": "05 35 50 07 23",
-          "lat": 33.893102,
-          "lon": -5.503922,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.893102,-5.503922"
+          "lat": 33.889034,
+          "lon": -5.508535,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.889034,-5.508535"
         },
         {
-          "name": "Pharmacie Hopital Sidi Said",
-          "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Ismailia",
-          "address": "Pharmacie de Hôpital Sidi Said MEKNES",
-          "phone": "05 35 55 37 05",
-          "lat": 33.894373,
-          "lon": -5.576285,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.894373,-5.576285"
-        },
-        {
-          "name": "Pharmacie Ibnou Bajaa",
+          "name": "Pharmacie ElMenzeh",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Meknès",
-          "address": "lotiss. Al Manar - Autre ville reisd Ibnou Rochd Meknes",
-          "phone": "05 35 51 63 83",
-          "lat": 33.910044,
-          "lon": -5.540172,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.910044,-5.540172"
-        },
-        {
-          "name": "Pharmacie Khalid",
-          "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Meknès",
-          "address": "hay Ouislane imm 6 El Majd 5 Meknes",
-          "phone": "05 35 54 89 00",
-          "lat": 33.903667,
-          "lon": -5.534918,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.903667,-5.534918"
+          "address": "6 bd Allal El Fassi Meknes",
+          "phone": "05 35 52 67 58",
+          "lat": 33.905111,
+          "lon": -5.529534,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.905111,-5.529534"
         },
         {
           "name": "Pharmacie La Farge",
@@ -1869,103 +2034,103 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.873016,-5.540730"
         },
         {
+          "name": "Pharmacie la Rosée",
+          "garde_shift": "24h/24",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Meknès",
+          "address": "bd Moulay Youssef ang. Abou Ali ben Rahal Meknes",
+          "phone": "05 35 52 61 41",
+          "lat": 33.894863,
+          "lon": -5.543363,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.894863,-5.543363"
+        },
+        {
           "name": "Pharmacie Meziane",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24 + Pharmap",
           "quartier": "Meknès",
           "address": "8 X derb Basidi Zitoune Meknes",
           "phone": "05 35 43 98 22",
-          "lat": 33.869089,
-          "lon": -5.551887,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.869089,-5.551887"
+          "lat": 33.869106,
+          "lon": -5.551878,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.869106,-5.551878"
         },
         {
-          "name": "Pharmacie My Hachem",
+          "name": "Pharmacie Oum El Ghait",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Meknès",
-          "address": "46 bd Bir Anzarane rte. d'ElHajeb Meknes",
-          "phone": "05 35 55 22 71",
-          "lat": 33.88739,
-          "lon": -5.541264,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.887390,-5.541264"
+          "address": "hay Al Bassatine rue 22 n°42 Olm Meknes",
+          "phone": "05 35 50 13 53",
+          "lat": 33.888237,
+          "lon": -5.499553,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.888237,-5.499553"
         },
         {
-          "name": "Pharmacie Nouvelle",
+          "name": "Pharmacie Palais AlMansour",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Meknès",
-          "address": "18 bd Hassan II Meknes",
-          "phone": "05 35 52 06 68",
-          "lat": 33.899188,
-          "lon": -5.55161,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.899188,-5.551610"
+          "address": "140 X rue Kaa Mezouad Zitoune Meknes",
+          "phone": "05 35 55 13 66",
+          "lat": 33.86908,
+          "lon": -5.558799,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.869080,-5.558799"
         },
         {
-          "name": "Pharmacie Prestige",
+          "name": "Pharmacie Riad Al Andalouss",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Meknès",
-          "address": "5 lot Taha Anassi Meknes",
-          "phone": "05 35 46 36 72",
-          "lat": 33.854108,
-          "lon": -5.563251,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.854108,-5.563251"
+          "address": "88 lotiss. yassine tranche 1 Meknes",
+          "phone": "05 35 45 08 53",
+          "lat": 33.875179,
+          "lon": -5.570234,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.875179,-5.570234"
         },
         {
-          "name": "Pharmacie Rhazzali",
+          "name": "Pharmacie Riad Assiha",
           "garde_shift": "24h/24",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Meknès",
-          "address": "104 rue Sebta q. Qods Ouislane Meknes",
-          "phone": "05 35 54 81 46",
-          "lat": 33.899396,
-          "lon": -5.545856,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.899396,-5.545856"
+          "address": "322 bd Massira El Khadra hay Riad Ouislane Meknes",
+          "phone": "05 35 54 81 37",
+          "lat": 33.915871,
+          "lon": -5.483282,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.915871,-5.483282"
         },
         {
-          "name": "Pharmacie Riad Salam",
-          "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Ismailia",
-          "address": "24, Lotiss. Fatiha, Riad I",
-          "phone": "05 35 45 49 77",
-          "lat": 33.886169,
-          "lon": -5.578557,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.886169,-5.578557"
-        },
-        {
-          "name": "Pharmacie Arrahma",
+          "name": "Pharmacie Al Madina",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "86 lotiss. Riad Ouislane - Autre ville",
-          "phone": "06 25 09 42 44",
-          "lat": 33.897286,
-          "lon": -5.470842,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.897286,-5.470842"
+          "address": "92 lotiss. Al Ouahba",
+          "phone": "05 35 54 91 52",
+          "lat": 33.918801,
+          "lon": -5.49518,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.918801,-5.495180"
         },
         {
-          "name": "Pharmacie Averroes",
+          "name": "Pharmacie Bab Berdaine",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "hay Diour Essalam n°32 bis Riad",
-          "phone": "05 35 55 08 95",
-          "lat": 33.881828,
-          "lon": -5.573414,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.881828,-5.573414"
+          "address": "6 rue Mokhtar pl.Bab Berdaine",
+          "phone": "05 35 53 37 57",
+          "lat": 33.899543,
+          "lon": -5.567511,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.899543,-5.567511"
         },
         {
-          "name": "Pharmacie Centrale Toulal",
+          "name": "Pharmacie de l'Hôtel de Ville",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "rte de Meknès - Autre ville",
-          "phone": "05 35 55 75 76",
-          "lat": 33.875303,
-          "lon": -5.606523,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.875303,-5.606523"
+          "address": "Pl. Deux Septembre",
+          "phone": "05 35 52 25 50",
+          "lat": 33.89755,
+          "lon": -5.5484,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.897550,-5.548400"
         },
         {
           "name": "Pharmacie des Urgences",
@@ -1979,81 +2144,70 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.902100,-5.544517"
         },
         {
-          "name": "Pharmacie ElMenzeh",
+          "name": "Pharmacie Dyar Toulal",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "6 bd Allal El Fassi",
-          "phone": "05 35 52 67 58",
-          "lat": 33.905167,
-          "lon": -5.529817,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.905167,-5.529817"
+          "address": "10 rue Lakrai q. adm Toulal",
+          "phone": "05 35 43 35 26",
+          "lat": 33.870724,
+          "lon": -5.524634,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.870724,-5.524634"
         },
         {
-          "name": "Pharmacie Izdihar",
-          "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Menzeh",
-          "address": "Hay El Izdihar, Sect 10 Nr 4 Bmo",
-          "phone": "05 35 52 45 49",
-          "lat": 33.905523,
-          "lon": -5.523255,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.905523,-5.523255"
-        },
-        {
-          "name": "Pharmacie la Rosée",
+          "name": "Pharmacie Granada",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "bd Moulay Youssef ang. Abou Ali ben Rahal",
-          "phone": "05 35 52 61 41",
-          "lat": 33.894767,
-          "lon": -5.543217,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.894767,-5.543217"
+          "address": "rte Agourai marjane II n° 1314",
+          "phone": "05 35 46 75 56",
+          "lat": 33.862667,
+          "lon": -5.576783,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.862667,-5.576783"
         },
         {
-          "name": "Pharmacie Oum El Ghait",
+          "name": "Pharmacie Hay Laawija",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "hay Al Bassatine rue 22 n°42 Olm",
-          "phone": "05 35 50 13 53",
-          "lat": 33.8934,
-          "lon": -5.503917,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.893400,-5.503917"
+          "address": "hay Al Azhar rue 5 n°14 Lamssalah",
+          "phone": "05 35 55 27 18",
+          "lat": 33.865923,
+          "lon": -5.560792,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.865923,-5.560792"
         },
         {
-          "name": "Pharmacie Palais AlMansour",
+          "name": "Pharmacie Ibn Khaldoun",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "140 X rue Kaa Mezouad Zitoune",
-          "phone": "05 35 55 13 66",
-          "lat": 33.86925,
-          "lon": -5.558883,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.869250,-5.558883"
+          "address": "176 bd des F.a.r.",
+          "phone": "05 35 52 47 48",
+          "lat": 33.8986,
+          "lon": -5.529683,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.898600,-5.529683"
         },
         {
-          "name": "Pharmacie Riad Al Andalouss",
+          "name": "Pharmacie Israe",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "88 lotiss. Yassine tranche 1",
-          "phone": "06 13 53 35 33",
-          "lat": 33.875101,
-          "lon": -5.570298,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.875101,-5.570298"
+          "address": "88 bd Essaadiyine",
+          "phone": "05 35 52 88 88",
+          "lat": 33.892567,
+          "lon": -5.528967,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.892567,-5.528967"
         },
         {
-          "name": "Pharmacie Riad Assiha",
+          "name": "Pharmacie Riad El Ghali",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Meknès",
-          "address": "322 bd Massira El Khadra hay Riad Ouislane",
-          "phone": "05 35 54 81 37",
-          "lat": 33.915817,
-          "lon": -5.48215,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.915817,-5.482150"
+          "address": "16 rue Palestine - Autre ville",
+          "phone": "05 35 05 53 42",
+          "lat": 33.888697,
+          "lon": -5.571056,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.888697,-5.571056"
         }
       ]
     },
@@ -2107,9 +2261,9 @@
           "quartier": "Oujda",
           "address": "1 Rte. Bouknadel Oujda",
           "phone": "05 36 68 04 04",
-          "lat": 34.67825,
-          "lon": -1.905133,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.678250,-1.905133"
+          "lat": 34.678205,
+          "lon": -1.905251,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.678205,-1.905251"
         },
         {
           "name": "Pharmacie Zone Industrielle",
@@ -2132,62 +2286,128 @@
         34.261,
         -6.5802
       ],
-      "garde_count": 5,
+      "garde_count": 11,
       "gardes": [
         {
-          "name": "Pharmacie Riad",
+          "name": "Pharmacie Al Khabbazat Populaire",
           "garde_shift": "24h/24",
-          "garde_sources": "PharmacieGarde24 + Pharmap",
-          "quartier": "Medina",
-          "address": "137, bd palestine Kenitra",
-          "phone": "05 37 36 28 07",
-          "lat": 34.265512,
-          "lon": -6.561633,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.265512,-6.561633"
+          "garde_sources": "Pharmap",
+          "quartier": "Kénitra",
+          "address": "33 rue John Kennedy Kenitra",
+          "phone": "05 37 36 59 23",
+          "lat": 34.264637,
+          "lon": -6.567773,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.264637,-6.567773"
+        },
+        {
+          "name": "Pharmacie Fouarat",
+          "garde_shift": "24h/24",
+          "garde_sources": "Pharmap",
+          "quartier": "Kénitra",
+          "address": "439 lotiss. El Menzeh sect. B Kenitra",
+          "phone": "05 37 38 00 32",
+          "lat": 34.252776,
+          "lon": -6.521686,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.252776,-6.521686"
+        },
+        {
+          "name": "Pharmacie Hind",
+          "garde_shift": "24h/24",
+          "garde_sources": "Pharmap",
+          "quartier": "Kénitra",
+          "address": "81 X rue Oued Sebou Kénitra",
+          "phone": "05 37 36 12 96",
+          "lat": 34.256347,
+          "lon": -6.576468,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.256347,-6.576468"
+        },
+        {
+          "name": "Pharmacie Ibn Baytar",
+          "garde_shift": "24h/24",
+          "garde_sources": "Pharmap",
+          "quartier": "Kénitra",
+          "address": "1399, lotiss. hadada Kenitra",
+          "phone": "05 37 35 70 22",
+          "lat": 34.264178,
+          "lon": -6.625004,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.264178,-6.625004"
+        },
+        {
+          "name": "Pharmacie Masjid Palestine",
+          "garde_shift": "24h/24",
+          "garde_sources": "Pharmap",
+          "quartier": "Kénitra",
+          "address": "1, lotiss. el menzeh, bir rami est KENITRA",
+          "phone": "05 37 36 44 06",
+          "lat": 34.257394,
+          "lon": -6.590154,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.257394,-6.590154"
+        },
+        {
+          "name": "Pharmacie Ain Sebaâ",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Kénitra",
+          "address": "119 bd Massira El Khadra",
+          "phone": "05 37 38 06 44",
+          "lat": 34.243974,
+          "lon": -6.550916,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.243974,-6.550916"
         },
         {
           "name": "Pharmacie Arsat Elcadi",
           "garde_shift": "Garde",
-          "garde_sources": "Telecontact",
-          "quartier": "Kénitra",
-          "address": "bd Mohammed V lot n°4",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Medina",
+          "address": "bd mohammed v, lot n°4 Kenitra",
           "phone": "05 37 38 23 09",
-          "lat": 34.263136,
-          "lon": -6.57383,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263136,-6.573830"
+          "lat": 34.26313,
+          "lon": -6.573883,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.263130,-6.573883"
         },
         {
           "name": "Pharmacie de la Gare",
           "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Ville Nouvelle",
+          "address": "162 bd Mohamed Diouri Kenitra",
+          "phone": "05 37 37 61 75",
+          "lat": 34.254696,
+          "lon": -6.581879,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.254696,-6.581879"
+        },
+        {
+          "name": "Pharmacie Falh",
+          "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Kénitra",
-          "address": "162 bd Mohamed Diouri",
-          "phone": "05 37 37 61 75",
-          "lat": 34.254533,
-          "lon": -6.582567,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.254533,-6.582567"
+          "address": "hay Bir Rami douar El Hancha n° 3",
+          "phone": "06 38 92 66 50",
+          "lat": 34.223204,
+          "lon": -6.627451,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.223204,-6.627451"
         },
         {
-          "name": "Pharmacie De La Ville Haute",
-          "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
-          "quartier": "Kenitra",
-          "address": "50m du dadibenet 100mdu mosquée achaabi",
-          "phone": "05 37 37 04 53",
-          "lat": 34.262259,
-          "lon": -6.588855,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.262259,-6.588855"
-        },
-        {
-          "name": "Pharmacie GOLF",
+          "name": "Pharmacie MEHDIA",
           "garde_shift": "Garde",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Kasba Mehdia",
-          "address": "قرب مسجد الأنوار وقرب بيم القجيم الهاتف. 14 80 38 0537",
-          "phone": "05 37 38 80 14",
-          "lat": 34.262428,
-          "lon": -6.642843,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.262428,-6.642843"
+          "address": "شارع مولاي إسماعيل على بعد 300م من قصر مولاي إسماعيل قرب المدرسة الإبتدائية أحمد عثمان بن دلة الإدريسي الهاتف. 74 82 33 0537",
+          "phone": "05 37 33 82 74",
+          "lat": 34.264891,
+          "lon": -6.652018,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.264891,-6.652018"
+        },
+        {
+          "name": "Pharmacie Riad",
+          "garde_shift": "Garde",
+          "garde_sources": "PharmacieGarde24",
+          "quartier": "Kénitra & Mehdia",
+          "address": "137, bd palestine Kenitra",
+          "phone": "05 37 36 28 07",
+          "lat": 34.265427,
+          "lon": -6.56169,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=34.265427,-6.561690"
         }
       ]
     },
@@ -2208,9 +2428,9 @@
           "quartier": "Tétouan",
           "address": "6 rue Prince Héritier Tétouan - Maroc",
           "phone": "05 39 96 74 58",
-          "lat": 35.57066,
-          "lon": -5.371509,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.570660,-5.371509"
+          "lat": 35.57067,
+          "lon": -5.37147,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.570670,-5.371470"
         },
         {
           "name": "Pharmacie Mall Tétouan",
@@ -2226,46 +2446,46 @@
         {
           "name": "Pharmacie Boussafou",
           "garde_shift": "Garde",
-          "garde_sources": "Telecontact",
+          "garde_sources": "PharmacieGarde24",
           "quartier": "Tétouan",
-          "address": "150 av Haj Mohamed Benouna Touila",
+          "address": "150 av haj mohamed benouna touila TETOUAN",
           "phone": "05 39 97 32 32",
-          "lat": 35.594083,
-          "lon": -5.3487,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.594083,-5.348700"
+          "lat": 35.594261,
+          "lon": -5.348489,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.594261,-5.348489"
         },
         {
-          "name": "Pharmacie Dar Mourssia",
+          "name": "Pharmacie El Feddane",
           "garde_shift": "Garde",
           "garde_sources": "PharmacieGarde24",
           "quartier": "Tétouan",
-          "address": "Av Amed Albakal",
-          "phone": "05 39 96 89 10",
-          "lat": 35.585286,
-          "lon": -5.371416,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.585286,-5.371416"
+          "address": "2, bd. Mohammed V Tetouan",
+          "phone": "05 39 96 74 61",
+          "lat": 35.570336,
+          "lon": -5.374773,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.570336,-5.374773"
         },
         {
-          "name": "Pharmacie ElFeddane",
+          "name": "Pharmacie Haoumat Issaoua",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Tétouan",
-          "address": "2 bd. Mohammed V",
-          "phone": "05 39 96 74 61",
-          "lat": 35.5701,
-          "lon": -5.369517,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.570100,-5.369517"
+          "address": "84 av. Otman Ibn Affan",
+          "phone": "05 39 71 33 55",
+          "lat": 35.5779,
+          "lon": -5.37715,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.577900,-5.377150"
         },
         {
-          "name": "Pharmacie Khandak Zerbouh",
+          "name": "Pharmacie Wilaya Center",
           "garde_shift": "Garde",
-          "garde_sources": "PharmacieGarde24",
+          "garde_sources": "Telecontact",
           "quartier": "Tétouan",
-          "address": "96 av. Abdellah Chefchaouni Tétouan",
-          "phone": "05 39 71 42 91",
-          "lat": 35.566488,
-          "lon": -5.39579,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.566488,-5.395790"
+          "address": "5 rue Caire - Autre ville imm Nouria",
+          "phone": "08 08 51 94 68",
+          "lat": 35.587288,
+          "lon": -5.341887,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.587288,-5.341887"
         }
       ]
     },
@@ -2277,41 +2497,8 @@
         33.6866,
         -7.383
       ],
-      "garde_count": 12,
+      "garde_count": 19,
       "gardes": [
-        {
-          "name": "Pharmacie Al Akssa",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
-          "quartier": "Mohammedia",
-          "address": "bd palestine, lotiss. ben hamdoun n°5 Mohammedia",
-          "phone": "05 23 28 10 80",
-          "lat": 33.688027,
-          "lon": -7.374009,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.688027,-7.374009"
-        },
-        {
-          "name": "Pharmacie Al Fath",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
-          "quartier": "Mohammedia",
-          "address": "hay hassania i, rue g n°586 Mohammedia",
-          "phone": "05 23 28 09 71",
-          "lat": 33.66141,
-          "lon": -7.365445,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.661410,-7.365445"
-        },
-        {
-          "name": "Pharmacie AlQods",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
-          "quartier": "Mohammedia",
-          "address": "400, bd Onze Janvier, hay El Qods, la Colline Mohammedia",
-          "phone": "05 23 30 19 57",
-          "lat": 33.698253,
-          "lon": -7.36877,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.698253,-7.368770"
-        },
         {
           "name": "Pharmacie Chifa",
           "garde_shift": "Jour (9h-23h)",
@@ -2322,6 +2509,17 @@
           "lat": 33.683509,
           "lon": -7.384855,
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.683509,-7.384855"
+        },
+        {
+          "name": "Pharmacie de la Colline",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "Pharmap",
+          "quartier": "Mohammedia",
+          "address": "196, bd Al Moukaouama Mohammedia",
+          "phone": "05 23 32 60 16",
+          "lat": 33.694818,
+          "lon": -7.372797,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.694818,-7.372797"
         },
         {
           "name": "Pharmacie De La Piscine",
@@ -2335,17 +2533,6 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.695576,-7.390421"
         },
         {
-          "name": "Pharmacie El Ahl",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
-          "quartier": "Mohammedia",
-          "address": "394, bd la liberté lot. al houria Mohammedia",
-          "phone": "05 23 32 77 56",
-          "lat": 33.691472,
-          "lon": -7.381825,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.691472,-7.381825"
-        },
-        {
           "name": "Pharmacie ElWahda",
           "garde_shift": "Jour (9h-23h)",
           "garde_sources": "Pharmap + Telecontact",
@@ -2357,59 +2544,169 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.678860,-7.387007"
         },
         {
-          "name": "Pharmacie Ibn Rochd",
+          "name": "Pharmacie Kaddioui",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
+          "garde_sources": "Pharmap",
           "quartier": "Mohammedia",
-          "address": "501, bd Abdelkrim Khattabi, El Alia Mohammedia",
-          "phone": "05 23 32 31 29",
-          "lat": 33.690137,
-          "lon": -7.387349,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.690137,-7.387349"
+          "address": "Douar Essafi, 81 lot.Oued Eddahab, Mohammédia",
+          "phone": "05 23 28 71 70",
+          "lat": 33.687255,
+          "lon": -7.366742,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.687255,-7.366742"
         },
         {
-          "name": "Pharmacie Jardin Des Orchidées",
+          "name": "Pharmacie Karama",
           "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
+          "garde_sources": "Pharmap",
           "quartier": "Mohammedia",
-          "address": "résidence les orchidées 4, bd mohamed vi Mohammedia",
+          "address": "douar El Haj , n°1 Mohammedia",
+          "phone": "05 23 32 62 72",
+          "lat": 33.678709,
+          "lon": -7.412484,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.678709,-7.412484"
+        },
+        {
+          "name": "Pharmacie la santé",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "Pharmap",
+          "quartier": "Mohammedia",
+          "address": "Lotissement Essedik 2 N° 107 El Alia Mohammadia",
+          "phone": "05 23 32 26 07",
+          "lat": 33.69605,
+          "lon": -7.357656,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.696050,-7.357656"
+        },
+        {
+          "name": "Pharmacie Mesk Ellil",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "Pharmap",
+          "quartier": "Mohammedia",
+          "address": "39 lotiss. Mesk Ellil Mohammedia - Maroc",
+          "phone": "05 23 32 54 54",
+          "lat": 33.692218,
+          "lon": -7.387557,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.692218,-7.387557"
+        },
+        {
+          "name": "Pharmacie Yasmina",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "Pharmap",
+          "quartier": "Mohammedia",
+          "address": "136 Bis, bd Hassan II, lotiss. Soleil Mohammedia",
+          "phone": "05 23 30 56 89",
+          "lat": 33.707894,
+          "lon": -7.360518,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.707894,-7.360518"
+        },
+        {
+          "name": "Pharmacie Zeyneb",
+          "garde_shift": "Jour (9h-23h)",
+          "garde_sources": "Pharmap",
+          "quartier": "Mohammedia",
+          "address": "hay Bradaa, rue 9 n°300 Mohammedia",
+          "phone": "05 23 23 32 05",
+          "lat": 33.701949,
+          "lon": -7.366561,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.701949,-7.366561"
+        },
+        {
+          "name": "Pharmacie AlAkssa",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Mohammedia",
+          "address": "bd Palestine lotiss. Ben Hamdoun n°5 El Alia",
+          "phone": "05 23 28 10 80",
+          "lat": 33.689581,
+          "lon": -7.373924,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.689581,-7.373924"
+        },
+        {
+          "name": "Pharmacie AlFath",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Mohammedia",
+          "address": "Hay Hassania I rue G n°586 El Alia",
+          "phone": "05 23 28 09 71",
+          "lat": 33.681817,
+          "lon": -7.391233,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.681817,-7.391233"
+        },
+        {
+          "name": "Pharmacie AlQods",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Mohammedia",
+          "address": "400 bd Onze Janvier hay El Qods la Colline",
+          "phone": "05 23 30 19 57",
+          "lat": 33.6983,
+          "lon": -7.36885,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.698300,-7.368850"
+        },
+        {
+          "name": "Pharmacie ElAhl",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Mohammedia",
+          "address": "394 bd El Houria",
+          "phone": "05 23 32 77 56",
+          "lat": 33.69305,
+          "lon": -7.380033,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.693050,-7.380033"
+        },
+        {
+          "name": "Pharmacie Ibn Rochd",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Mohammedia",
+          "address": "501 bd Abdelkrim Khattabi El Alia",
+          "phone": "05 23 32 31 29",
+          "lat": 33.690167,
+          "lon": -7.38745,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.690167,-7.387450"
+        },
+        {
+          "name": "Pharmacie Jardin des Orchidées",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Mohammedia",
+          "address": "4 bd Mohammed VI - Autre ville resid. les orchidées",
           "phone": "05 23 30 12 36",
-          "lat": 33.711237,
-          "lon": -7.345222,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.711237,-7.345222"
+          "lat": 33.711175,
+          "lon": -7.345254,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.711175,-7.345254"
         },
         {
           "name": "Pharmacie la Corniche",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
           "quartier": "Mohammedia",
-          "address": "bd Moulay Youssef, résid. Bella Costa Mohammedia",
+          "address": "bd Moulay Youssef résid. Bella Costa",
           "phone": "05 23 32 91 99",
-          "lat": 33.703618,
-          "lon": -7.386602,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.703618,-7.386602"
+          "lat": 33.7037,
+          "lon": -7.38605,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.703700,-7.386050"
         },
         {
-          "name": "Pharmacie La Ville Des Fleurs",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
+          "name": "Pharmacie La Ville des Fleurs",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
           "quartier": "Mohammedia",
-          "address": "hay riad essalam, bloc ac n° 132 Mohammedia",
+          "address": "hay Riad Essalam bloc AC n° 132",
           "phone": "05 23 30 84 85",
-          "lat": 33.702368,
-          "lon": -7.358702,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.702368,-7.358702"
+          "lat": 33.70243,
+          "lon": -7.358691,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.702430,-7.358691"
         },
         {
           "name": "Pharmacie Palmier",
-          "garde_shift": "Jour (9h-23h)",
-          "garde_sources": "Pharmap + Telecontact",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
           "quartier": "Mohammedia",
-          "address": "bd Mohamed Zerktouni ang. bd Abdelmoumen résid. Palmier imm. B n°4 Mohammedia",
+          "address": "bd Mohamed Zerktouni ang. bd Abdelmoumen résid. Palmier imm. B n°4",
           "phone": "05 23 32 98 95",
-          "lat": 33.705405,
-          "lon": -7.397222,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.705405,-7.397222"
+          "lat": 33.70555,
+          "lon": -7.39725,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.705550,-7.397250"
         }
       ]
     },
@@ -2441,9 +2738,9 @@
           "quartier": "El Jadida",
           "address": "lotiss. Al Irfane, n°3 El jadida",
           "phone": "05 23 37 11 71",
-          "lat": 33.232794,
-          "lon": -8.481823,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.232794,-8.481823"
+          "lat": 33.232695,
+          "lon": -8.481853,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.232695,-8.481853"
         },
         {
           "name": "Pharmacie Amwaj",
@@ -2463,9 +2760,9 @@
           "quartier": "El Jadida",
           "address": "1 hay Al Matar résid. Assad El Jadida - Maroc",
           "phone": "05 21 03 85 42",
-          "lat": 33.232158,
-          "lon": -8.522027,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.232158,-8.522027"
+          "lat": 33.234646,
+          "lon": -8.522881,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.234646,-8.522881"
         },
         {
           "name": "Pharmacie Commerciale",
@@ -2474,9 +2771,9 @@
           "quartier": "El Jadida",
           "address": "lotiss. Ennajd I, imm. E n°4, bd de la Gare El jadida",
           "phone": "05 23 37 08 25",
-          "lat": 33.228717,
-          "lon": -8.50735,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.228717,-8.507350"
+          "lat": 33.228629,
+          "lon": -8.507528,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.228629,-8.507528"
         },
         {
           "name": "Pharmacie Jinane El Matar",
@@ -2540,9 +2837,9 @@
           "quartier": "El Jadida",
           "address": "14, bd Moulay Abdelhafid El jadida",
           "phone": "05 23 35 34 48",
-          "lat": 33.259367,
-          "lon": -8.50635,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.259367,-8.506350"
+          "lat": 33.259315,
+          "lon": -8.506225,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=33.259315,-8.506225"
         },
         {
           "name": "Pharmacie Tissir",
@@ -2614,14 +2911,14 @@
       "gardes": [
         {
           "name": "Pharmacie Alimane",
-          "garde_shift": "24h/24",
+          "garde_shift": "Nuit",
           "garde_sources": "PharmacieGarde24 + Pharmap + Telecontact",
           "quartier": "Safi",
           "address": "Jnane Zitoune , rue 16, n°104 bis Safi",
           "phone": "05 24 62 47 88",
-          "lat": 32.298157,
-          "lon": -9.219313,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=32.298157,-9.219313"
+          "lat": 32.298188,
+          "lon": -9.21939,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=32.298188,-9.219390"
         },
         {
           "name": "Pharmacie AlJamiaa",
@@ -2652,9 +2949,9 @@
           "quartier": "Safi",
           "address": "160, rue Omar , ElQors Safi",
           "phone": "05 24 65 15 77",
-          "lat": 32.286322,
-          "lon": -9.229278,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=32.286322,-9.229278"
+          "lat": 32.300815,
+          "lon": -9.227203,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=32.300815,-9.227203"
         },
         {
           "name": "Pharmacie Charadi",
@@ -2663,9 +2960,9 @@
           "quartier": "Safi",
           "address": "259, av. Ibn Battouta, Azib Draï Safi",
           "phone": "05 24 62 22 04",
-          "lat": 32.293767,
-          "lon": -9.221633,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=32.293767,-9.221633"
+          "lat": 32.309897,
+          "lon": -9.232274,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=32.309897,-9.232274"
         },
         {
           "name": "Pharmacie Karim",
@@ -2699,7 +2996,7 @@
         35.1681,
         -2.9335
       ],
-      "garde_count": 9,
+      "garde_count": 10,
       "gardes": [
         {
           "name": "Pharmacie Alikhlass",
@@ -2768,37 +3065,48 @@
           "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.165505,-2.925755"
         },
         {
-          "name": "Pharmacie Achergui",
+          "name": "Pharmacie Al Hikma",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Nador",
-          "address": "bd Toum rte Taouima",
-          "phone": "05 36 33 70 33",
-          "lat": 35.1744,
-          "lon": -2.9285,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.174400,-2.928500"
+          "address": "294 bd. Mohammed V Jaadar",
+          "phone": "05 36 35 33 38",
+          "lat": 35.15457,
+          "lon": -2.97977,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.154570,-2.979770"
         },
         {
-          "name": "Pharmacie Al Kadaoui",
+          "name": "Pharmacie Dar El Makhzen",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Nador",
-          "address": "K050 Rte de Zegangan km 5 Ihdadden",
-          "phone": "05 36 35 19 95",
-          "lat": 35.174677,
-          "lon": -2.923315,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.174677,-2.923315"
+          "address": "Douar Bouyzarzaren",
+          "phone": "05 36 33 03 61",
+          "lat": 35.162917,
+          "lon": -2.969766,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.162917,-2.969766"
         },
         {
-          "name": "Pharmacie Ouled Lahcen",
+          "name": "Pharmacie Marchica",
           "garde_shift": "Garde",
           "garde_sources": "Telecontact",
           "quartier": "Nador",
-          "address": "quartier Ouled Lahcen",
-          "phone": "05 36 32 05 41",
-          "lat": 35.162806,
-          "lon": -2.940373,
-          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.162806,-2.940373"
+          "address": "5 Hay Chaala",
+          "phone": "05 36 33 43 81",
+          "lat": 35.17551,
+          "lon": -2.9111,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.175510,-2.911100"
+        },
+        {
+          "name": "Pharmacie Naanaa",
+          "garde_shift": "Garde",
+          "garde_sources": "Telecontact",
+          "quartier": "Nador",
+          "address": "39 Route de Taouima",
+          "phone": "05 36 38 04 05",
+          "lat": 35.159125,
+          "lon": -2.930093,
+          "google_maps_url": "https://www.google.com/maps/search/?api=1&query=35.159125,-2.930093"
         }
       ]
     }
