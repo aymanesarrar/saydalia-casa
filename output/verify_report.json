@@ -1,25 +1,25 @@
 {
-  "generated_at_utc": "2027-01-01T15:43:50.443107+00:00",
-  "garde_date": "2027-01-01",
+  "generated_at_utc": "2027-01-02T02:12:45.224889+00:00",
+  "garde_date": "2027-01-02",
   "city": "Casablanca, Morocco",
   "total_records": 1717,
   "by_category": {
-    "pharmacy_de_garde": 63,
+    "pharmacy_de_garde": 65,
     "parapharmacy": 145,
-    "pharmacy": 1509
+    "pharmacy": 1507
   },
   "garde_shifts_today": {
-    "24h/24": 38,
-    "Nuit": 6,
-    "Jour (9h-23h)": 17,
+    "24h/24": 35,
+    "Nuit": 9,
+    "Jour (9h-23h)": 19,
     "Garde": 2
   },
   "with_exact_gps": {
     "total": 579,
     "by_category": {
-      "pharmacy_de_garde": 61,
+      "pharmacy_de_garde": 62,
       "parapharmacy": 24,
-      "pharmacy": 494
+      "pharmacy": 493
     }
   },
   "with_phone": 1311,
